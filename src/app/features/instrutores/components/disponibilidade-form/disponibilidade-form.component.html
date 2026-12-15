@@ -1,0 +1,62 @@
+<h2 mat-dialog-title>
+  {{ isEdit ? 'Editar disponibilidade' : 'Nova disponibilidade' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dia da semana</mat-label>
+      <mat-select formControlName="diaSemana">
+        @for (dia of diasSemana; track dia.valor) {
+          <mat-option [value]="dia.valor">{{ dia.rotulo }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.diaSemana.hasError('required')) {
+        <mat-error>Selecione o dia da semana</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Período</mat-label>
+      <mat-select formControlName="periodoDia">
+        @for (periodo of periodosDia; track periodo.valor) {
+          <mat-option [value]="periodo.valor">{{ periodo.rotulo }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.periodoDia.hasError('required')) {
+        <mat-error>Selecione o período</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Hora de início</mat-label>
+      <input matInput type="time" formControlName="horaInicio" />
+      @if (form.controls.horaInicio.hasError('required')) {
+        <mat-error>Informe a hora de início</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Hora de término</mat-label>
+      <input matInput type="time" formControlName="horaFim" />
+      @if (form.controls.horaFim.hasError('required')) {
+        <mat-error>Informe a hora de término</mat-error>
+      }
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

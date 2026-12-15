@@ -1,0 +1,33 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.5rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+.empty-hint {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.loading-inline {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+button[mat-flat-button] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}

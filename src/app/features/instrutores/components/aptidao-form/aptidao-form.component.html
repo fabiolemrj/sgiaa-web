@@ -1,0 +1,46 @@
+<h2 mat-dialog-title>Nova aptidão</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    @if (carregandoDisciplinas()) {
+      <div class="loading-inline">
+        <mat-spinner diameter="24" />
+      </div>
+    } @else {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Disciplina</mat-label>
+        <mat-select formControlName="disciplinaId">
+          @for (disciplina of disciplinas(); track disciplina.id) {
+            <mat-option [value]="disciplina.id">{{ disciplina.nome }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.disciplinaId.hasError('required')) {
+          <mat-error>Selecione a disciplina</mat-error>
+        }
+      </mat-form-field>
+
+      @if (disciplinas().length === 0) {
+        <p class="empty-hint">Nenhuma disciplina ativa disponível para vínculo.</p>
+      }
+    }
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="loading() || carregandoDisciplinas() || disciplinas().length === 0"
+    (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>Criar</span>
+    }
+  </button>
+</mat-dialog-actions>

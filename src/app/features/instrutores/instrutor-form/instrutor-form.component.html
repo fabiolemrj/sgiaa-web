@@ -1,0 +1,61 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar instrutor' : 'Novo instrutor' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome completo</mat-label>
+      <input matInput formControlName="nomeCompleto" maxlength="200" />
+      @if (form.controls.nomeCompleto.hasError('required')) {
+        <mat-error>Informe o nome completo</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>E-mail corporativo</mat-label>
+      <input matInput type="email" formControlName="emailCorporativo" />
+      @if (form.controls.emailCorporativo.hasError('email')) {
+        <mat-error>E-mail inválido</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>E-mail pessoal</mat-label>
+      <input matInput type="email" formControlName="emailPessoal" />
+      @if (form.controls.emailPessoal.hasError('email')) {
+        <mat-error>E-mail inválido</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Telefone pessoal</mat-label>
+      <input matInput formControlName="telefonePessoal" maxlength="20" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Telefone adicional</mat-label>
+      <input matInput formControlName="telefoneAdicional" maxlength="20" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Escolaridade</mat-label>
+      <input matInput formControlName="escolaridade" maxlength="100" />
+    </mat-form-field>
+
+    <mat-checkbox formControlName="possuiCertificacoes">Possui certificações</mat-checkbox>
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

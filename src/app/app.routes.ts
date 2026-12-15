@@ -24,7 +24,22 @@ export const routes: Routes = [
           import('./features/dashboard/dashboard.component').then((m) => m.DashboardComponent),
         data: { title: 'Início' }
       },
-      { path: 'instrutores', loadComponent: placeholder, data: { title: 'Instrutores' } },
+      {
+        path: 'instrutores',
+        loadComponent: () =>
+          import('./features/instrutores/instrutores-list/instrutores-list.component').then(
+            (m) => m.InstrutoresListComponent
+          ),
+        data: { title: 'Instrutores' }
+      },
+      {
+        path: 'instrutores/:id',
+        loadComponent: () =>
+          import('./features/instrutores/instrutor-detalhes/instrutor-detalhes.component').then(
+            (m) => m.InstrutorDetalhesComponent
+          ),
+        data: { title: 'Detalhes do instrutor' }
+      },
       {
         path: 'cursos',
         loadComponent: () =>

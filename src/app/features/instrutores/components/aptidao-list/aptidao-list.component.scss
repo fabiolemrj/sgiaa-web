@@ -1,0 +1,44 @@
+.subheader {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.table-wrap {
+  position: relative;
+}
+
+table {
+  width: 100%;
+}
+
+.badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.apto {
+    background: #e6f4ea;
+    color: #137333;
+  }
+
+  &.nao-apto {
+    background: #fce8e6;
+    color: #b3261e;
+  }
+
+  &.pendente {
+    background: #fef7e0;
+    color: #b06000;
+  }
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+}

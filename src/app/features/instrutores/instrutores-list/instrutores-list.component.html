@@ -1,0 +1,84 @@
+<div class="page">
+  <div class="header">
+    <h2>Instrutores</h2>
+    <button mat-flat-button color="primary" (click)="novoInstrutor()">
+      <mat-icon>add</mat-icon>
+      Novo instrutor
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="filter">
+    <mat-label>Buscar</mat-label>
+    <input matInput #filtro (keyup)="aplicarFiltro(filtro.value)" placeholder="Filtrar por nome ou e-mail" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2">
+      <ng-container matColumnDef="nomeCompleto">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+        <td mat-cell *matCellDef="let instrutor">{{ instrutor.nomeCompleto }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>E-mail</th>
+        <td mat-cell *matCellDef="let instrutor">
+          {{ instrutor.emailCorporativo || instrutor.emailPessoal || '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="telefonePessoal">
+        <th mat-header-cell *matHeaderCellDef>Telefone</th>
+        <td mat-cell *matCellDef="let instrutor">{{ instrutor.telefonePessoal || '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="escolaridade">
+        <th mat-header-cell *matHeaderCellDef>Escolaridade</th>
+        <td mat-cell *matCellDef="let instrutor">{{ instrutor.escolaridade || '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="situacao">
+        <th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let instrutor">
+          <span class="badge" [class.ativo]="instrutor.situacao === 1" [class.inativo]="instrutor.situacao === 2">
+            {{ instrutor.situacao === 1 ? 'Ativo' : 'Inativo' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let instrutor">
+          <button mat-icon-button matTooltip="Detalhes" (click)="verDetalhes(instrutor)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Editar" (click)="editar(instrutor)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          @if (instrutor.situacao === 1) {
+            <button mat-icon-button matTooltip="Inativar" (click)="inativar(instrutor)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          } @else {
+            <button mat-icon-button matTooltip="Ativar" (click)="ativar(instrutor)">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhum instrutor encontrado.</td>
+      </tr>
+    </table>
+
+    @if (loading()) {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</div>

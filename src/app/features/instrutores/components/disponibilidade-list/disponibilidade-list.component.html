@@ -1,0 +1,55 @@
+<div class="subheader">
+  <button mat-flat-button color="primary" (click)="novo()">
+    <mat-icon>add</mat-icon>
+    Nova disponibilidade
+  </button>
+</div>
+
+<div class="table-wrap">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+    <ng-container matColumnDef="diaSemana">
+      <th mat-header-cell *matHeaderCellDef>Dia</th>
+      <td mat-cell *matCellDef="let item">{{ diaSemanaRotulo(item.diaSemana) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="periodoDia">
+      <th mat-header-cell *matHeaderCellDef>Período</th>
+      <td mat-cell *matCellDef="let item">{{ periodoDiaRotulo(item.periodoDia) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="horaInicio">
+      <th mat-header-cell *matHeaderCellDef>Início</th>
+      <td mat-cell *matCellDef="let item">{{ horaFormatada(item.horaInicio) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="horaFim">
+      <th mat-header-cell *matHeaderCellDef>Fim</th>
+      <td mat-cell *matCellDef="let item">{{ horaFormatada(item.horaFim) }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acoes">
+      <th mat-header-cell *matHeaderCellDef>Ações</th>
+      <td mat-cell *matCellDef="let item">
+        <button mat-icon-button matTooltip="Editar" (click)="editar(item)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button matTooltip="Remover" (click)="remover(item)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhuma disponibilidade cadastrada.</td>
+    </tr>
+  </table>
+
+  @if (loading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40" />
+    </div>
+  }
+</div>

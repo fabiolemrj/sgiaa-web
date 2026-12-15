@@ -1,0 +1,65 @@
+<div class="page">
+  @if (loading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (instrutor(); as instrutor) {
+    <div class="detail-header">
+      <div class="detail-info">
+        <h2>{{ instrutor.nomeCompleto }}</h2>
+        <p class="subtitle">
+          {{ instrutor.emailCorporativo || instrutor.emailPessoal || 'Sem e-mail' }}
+          @if (instrutor.telefonePessoal) {
+            <span>· {{ instrutor.telefonePessoal }}</span>
+          }
+          @if (instrutor.escolaridade) {
+            <span>· {{ instrutor.escolaridade }}</span>
+          }
+        </p>
+        <span class="badge" [class.ativo]="instrutor.situacao === 1" [class.inativo]="instrutor.situacao === 2">
+          {{ instrutor.situacao === 1 ? 'Ativo' : 'Inativo' }}
+        </span>
+      </div>
+
+      <div class="detail-actions">
+        <button mat-button (click)="editar()">
+          <mat-icon>edit</mat-icon>
+          Editar
+        </button>
+        <a mat-button routerLink="/instrutores">
+          <mat-icon>arrow_back</mat-icon>
+          Voltar
+        </a>
+      </div>
+    </div>
+
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="Qualificações">
+        <app-curriculo-item-list [instrutorId]="instrutorId" [tipo]="'qualificacoes'" />
+      </mat-tab>
+      <mat-tab label="Formações">
+        <app-curriculo-item-list [instrutorId]="instrutorId" [tipo]="'formacoes'" />
+      </mat-tab>
+      <mat-tab label="Cursos">
+        <app-curriculo-item-list [instrutorId]="instrutorId" [tipo]="'cursos'" />
+      </mat-tab>
+      <mat-tab label="Certificações">
+        <app-curriculo-item-list [instrutorId]="instrutorId" [tipo]="'certificacoes'" />
+      </mat-tab>
+      <mat-tab label="Experiências">
+        <app-curriculo-item-list [instrutorId]="instrutorId" [tipo]="'experiencias'" />
+      </mat-tab>
+      <mat-tab label="Disponibilidade">
+        <app-disponibilidade-list [instrutorId]="instrutorId" />
+      </mat-tab>
+      <mat-tab label="Aptidões">
+        <app-aptidao-list [instrutorId]="instrutorId" />
+      </mat-tab>
+    </mat-tab-group>
+  } @else {
+    <div class="not-found">
+      <p>Instrutor não encontrado.</p>
+      <a mat-button routerLink="/instrutores">Voltar para instrutores</a>
+    </div>
+  }
+</div>
