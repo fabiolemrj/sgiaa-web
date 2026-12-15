@@ -249,3 +249,34 @@
   font-size: 0.8rem;
   text-align: center;
 }
+
+/* ---- Visão em lista (tabela) ---- */
+.table-wrap {
+  position: relative;
+
+  table {
+    width: 100%;
+  }
+}
+
+.badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.realizada {
+    background: #e6f4ea;
+    color: #137333;
+  }
+
+  &.cancelada {
+    background: #fce8e6;
+    color: #b3261e;
+  }
+
+  &.programada {
+    background: #e8f0fe;
+    color: #1a56b0;
+  }
+}

@@ -2,24 +2,48 @@
   <div class="header">
     <h2>Agenda</h2>
     <div class="nav">
-      <mat-button-toggle-group [value]="modo()" (change)="mudarModo($event.value)">
-        <mat-button-toggle value="dia">Dia</mat-button-toggle>
-        <mat-button-toggle value="semana">Semana</mat-button-toggle>
-        <mat-button-toggle value="mes">Mês</mat-button-toggle>
+      <mat-button-toggle-group [value]="exibicao()" (change)="mudarExibicao($event.value)">
+        <mat-button-toggle value="calendario">Calendário</mat-button-toggle>
+        <mat-button-toggle value="lista">Lista</mat-button-toggle>
       </mat-button-toggle-group>
 
-      <button mat-icon-button matTooltip="Anterior" (click)="anterior()">
-        <mat-icon>chevron_left</mat-icon>
-      </button>
-      <span class="periodo-rotulo">{{ periodo().rotulo }}</span>
-      <button mat-icon-button matTooltip="Próximo" (click)="proximo()">
-        <mat-icon>chevron_right</mat-icon>
-      </button>
-      <button mat-stroked-button (click)="hoje()">Hoje</button>
+      @if (exibicao() === 'calendario') {
+        <mat-button-toggle-group [value]="modo()" (change)="mudarModo($event.value)">
+          <mat-button-toggle value="dia">Dia</mat-button-toggle>
+          <mat-button-toggle value="semana">Semana</mat-button-toggle>
+          <mat-button-toggle value="mes">Mês</mat-button-toggle>
+        </mat-button-toggle-group>
+
+        <button mat-icon-button matTooltip="Anterior" (click)="anterior()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span class="periodo-rotulo">{{ periodo().rotulo }}</span>
+        <button mat-icon-button matTooltip="Próximo" (click)="proximo()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+        <button mat-stroked-button (click)="hoje()">Hoje</button>
+      }
     </div>
   </div>
 
-  <form [formGroup]="filtros" class="filters">
+  <form [formGroup]="filtros" class="filters" (ngSubmit)="carregar()">
+    @if (exibicao() === 'lista') {
+      <mat-form-field appearance="outline">
+        <mat-label>Início</mat-label>
+        <input matInput type="date" formControlName="dataInicio" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fim</mat-label>
+        <input matInput type="date" formControlName="dataFim" />
+      </mat-form-field>
+
+      <button mat-stroked-button type="button" (click)="hojeLista()">Hoje</button>
+      <button mat-stroked-button type="button" (click)="semanaLista()">Semana</button>
+      <button mat-stroked-button type="button" (click)="mesLista()">Mês</button>
+      <button mat-flat-button color="primary" type="submit">Filtrar</button>
+    }
+
     <mat-form-field appearance="outline">
       <mat-label>Curso</mat-label>
       <mat-select formControlName="cursoId" (selectionChange)="carregar()">
@@ -70,7 +94,8 @@
       </div>
     }
 
-    @switch (modo()) {
+    @if (exibicao() === 'calendario') {
+      @switch (modo()) {
       @case ('dia') {
         <div class="dia-view">
           @for (celula of celulas(); track celula.chave) {
@@ -161,6 +186,68 @@
           }
         </div>
       }
+    }
+    } @else {
+      <div class="table-wrap">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+          <ng-container matColumnDef="data">
+            <th mat-header-cell *matHeaderCellDef>Data</th>
+            <td mat-cell *matCellDef="let item">{{ item.data }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="horario">
+            <th mat-header-cell *matHeaderCellDef>Horário</th>
+            <td mat-cell *matCellDef="let item">
+              {{ hora(item.horaInicio) }} – {{ hora(item.horaFim) }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="curso">
+            <th mat-header-cell *matHeaderCellDef>Curso</th>
+            <td mat-cell *matCellDef="let item">{{ item.cursoNome || '—' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="disciplina">
+            <th mat-header-cell *matHeaderCellDef>Disciplina</th>
+            <td mat-cell *matCellDef="let item">{{ item.disciplinaNome || '—' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="turma">
+            <th mat-header-cell *matHeaderCellDef>Turma</th>
+            <td mat-cell *matCellDef="let item">{{ item.turmaCodigo || '—' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="instrutor">
+            <th mat-header-cell *matHeaderCellDef>Instrutor</th>
+            <td mat-cell *matCellDef="let item">{{ item.instrutorNome || '—' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="ambiente">
+            <th mat-header-cell *matHeaderCellDef>Ambiente</th>
+            <td mat-cell *matCellDef="let item">{{ item.ambienteNome || '—' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="situacao">
+            <th mat-header-cell *matHeaderCellDef>Situação</th>
+            <td mat-cell *matCellDef="let item">
+              <span
+                class="badge"
+                [class.realizada]="item.situacao === 2"
+                [class.cancelada]="item.situacao === 3"
+                [class.programada]="item.situacao === 1 || item.situacao === 4 || item.situacao === 5">
+                {{ situacaoRotulo(item.situacao) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhum encontro encontrado.</td>
+          </tr>
+        </table>
+      </div>
     }
   </div>
 </div>

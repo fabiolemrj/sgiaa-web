@@ -6,9 +6,11 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { Curso } from '../../cursos/models/curso.models';
 import { CursoService } from '../../cursos/services/curso.service';
@@ -18,7 +20,7 @@ import { Instrutor } from '../../instrutores/models/instrutor.models';
 import { InstrutorService } from '../../instrutores/services/instrutor.service';
 import { Turma } from '../../turmas/models/turma.models';
 import { TurmaService } from '../../turmas/services/turma.service';
-import { AgendaItem, formatarHora } from '../models/agenda.models';
+import { AgendaItem, formatarHora, rotuloSituacaoEncontro } from '../models/agenda.models';
 import { AgendaService } from '../services/agenda.service';
 import { AgendaEventoDialogComponent } from './agenda-evento-dialog.component';
 
@@ -43,9 +45,11 @@ const DIAS_SEMANA_CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
     MatDialogModule,
     MatFormFieldModule,
     MatIconModule,
+    MatInputModule,
     MatProgressSpinnerModule,
     MatSelectModule,
     MatSnackBarModule,
+    MatTableModule,
     MatTooltipModule
   ],
   templateUrl: './agenda-list.component.html',
@@ -62,8 +66,21 @@ export class AgendaListComponent implements OnInit {
 
   readonly loading = signal(true);
   readonly itens = signal<AgendaItem[]>([]);
+  readonly exibicao = signal<'calendario' | 'lista'>('calendario');
   readonly modo = signal<ModoAgenda>('mes');
   readonly ancora = signal<Date>(new Date());
+
+  readonly dataSource = new MatTableDataSource<AgendaItem>([]);
+  readonly displayedColumns = [
+    'data',
+    'horario',
+    'curso',
+    'disciplina',
+    'turma',
+    'instrutor',
+    'ambiente',
+    'situacao'
+  ];
 
   readonly cursos = signal<Curso[]>([]);
   readonly disciplinas = signal<Disciplina[]>([]);
@@ -71,6 +88,8 @@ export class AgendaListComponent implements OnInit {
   readonly turmas = signal<Turma[]>([]);
 
   readonly filtros = new FormGroup({
+    dataInicio: new FormControl(''),
+    dataFim: new FormControl(''),
     cursoId: new FormControl<number | null>(null),
     disciplinaId: new FormControl<number | null>(null),
     instrutorId: new FormControl<number | null>(null),
@@ -79,6 +98,7 @@ export class AgendaListComponent implements OnInit {
 
   readonly diasSemanaCurto = DIAS_SEMANA_CURTO;
   readonly hora = formatarHora;
+  readonly situacaoRotulo = rotuloSituacaoEncontro;
 
   ngOnInit(): void {
     forkJoin({
@@ -123,6 +143,33 @@ export class AgendaListComponent implements OnInit {
 
   mudarModo(modo: ModoAgenda): void {
     this.modo.set(modo);
+    this.carregar();
+  }
+
+  mudarExibicao(exibicao: 'calendario' | 'lista'): void {
+    this.exibicao.set(exibicao);
+    this.carregar();
+  }
+
+  hojeLista(): void {
+    const hoje = new Date();
+    this.filtros.patchValue({ dataInicio: this.dataISO(hoje), dataFim: this.dataISO(hoje) });
+    this.carregar();
+  }
+
+  semanaLista(): void {
+    const seg = this.inicioSemana(new Date());
+    const dom = new Date(seg);
+    dom.setDate(seg.getDate() + 6);
+    this.filtros.patchValue({ dataInicio: this.dataISO(seg), dataFim: this.dataISO(dom) });
+    this.carregar();
+  }
+
+  mesLista(): void {
+    const hoje = new Date();
+    const primeiro = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+    const ultimo = new Date(hoje.getFullYear(), hoje.getMonth() + 1, 0);
+    this.filtros.patchValue({ dataInicio: this.dataISO(primeiro), dataFim: this.dataISO(ultimo) });
     this.carregar();
   }
 
@@ -220,13 +267,17 @@ export class AgendaListComponent implements OnInit {
 
   carregar(): void {
     this.loading.set(true);
-    const { inicio, fim } = this.periodo();
     const f = this.filtros.value;
+
+    const dataInicio =
+      this.exibicao() === 'calendario' ? this.dataISO(this.periodo().inicio) : f.dataInicio || null;
+    const dataFim =
+      this.exibicao() === 'calendario' ? this.dataISO(this.periodo().fim) : f.dataFim || null;
 
     this.agendaService
       .consultar({
-        dataInicio: this.dataISO(inicio),
-        dataFim: this.dataISO(fim),
+        dataInicio,
+        dataFim,
         cursoId: f.cursoId ?? null,
         disciplinaId: f.disciplinaId ?? null,
         instrutorId: f.instrutorId ?? null,
@@ -235,6 +286,7 @@ export class AgendaListComponent implements OnInit {
       .subscribe({
         next: (itens) => {
           this.itens.set(itens);
+          this.dataSource.data = itens;
           this.loading.set(false);
         },
         error: (err) => {
