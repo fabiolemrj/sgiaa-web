@@ -82,6 +82,8 @@ export class AgendaListComponent implements OnInit {
     'situacao'
   ];
 
+  private primeiraCarga = true;
+
   readonly cursos = signal<Curso[]>([]);
   readonly disciplinas = signal<Disciplina[]>([]);
   readonly instrutores = signal<Instrutor[]>([]);
@@ -288,12 +290,36 @@ export class AgendaListComponent implements OnInit {
           this.itens.set(itens);
           this.dataSource.data = itens;
           this.loading.set(false);
+
+          if (this.primeiraCarga) {
+            this.primeiraCarga = false;
+            if (itens.length === 0) {
+              this.pularParaEncontros();
+            }
+          }
         },
         error: (err) => {
           this.loading.set(false);
           this.mostrarErro('Não foi possível consultar a agenda.', err);
         }
       });
+  }
+
+  private pularParaEncontros(): void {
+    this.agendaService.consultar({}).subscribe({
+      next: (todos) => {
+        if (todos.length === 0) {
+          return;
+        }
+        const primeira = todos.map((t) => t.data).sort()[0];
+        const [ano, mes, dia] = primeira.split('-').map(Number);
+        this.ancora.set(new Date(ano, mes - 1, dia));
+        this.carregar();
+      },
+      error: () => {
+        // mantém o período atual se não for possível descobrir a data
+      }
+    });
   }
 
   private deslocar(direcao: 1 | -1): void {

@@ -94,6 +94,10 @@
       </div>
     }
 
+    @if (exibicao() === 'calendario' && !loading() && itens().length === 0) {
+      <p class="vazio">Nenhum encontro no período exibido. Navegue com ‹ › ou ajuste os filtros.</p>
+    }
+
     @if (exibicao() === 'calendario') {
       @switch (modo()) {
       @case ('dia') {
