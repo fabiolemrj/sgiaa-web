@@ -1,0 +1,62 @@
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { map } from 'rxjs';
+import { AuthService } from '../services/auth.service';
+
+interface NavItem {
+  path: string;
+  label: string;
+  icon: string;
+}
+
+@Component({
+  selector: 'app-shell',
+  imports: [
+    MatSidenavModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    MatListModule,
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive
+  ],
+  templateUrl: './shell.component.html',
+  styleUrl: './shell.component.scss'
+})
+export class ShellComponent {
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
+  readonly isHandset = toSignal(
+    inject(BreakpointObserver)
+      .observe([Breakpoints.Handset])
+      .pipe(map((result) => result.matches)),
+    { initialValue: false }
+  );
+
+  readonly navItems: NavItem[] = [
+    { path: '/inicio', label: 'Início', icon: 'home' },
+    { path: '/instrutores', label: 'Instrutores', icon: 'people' },
+    { path: '/cursos', label: 'Cursos', icon: 'school' },
+    { path: '/disciplinas', label: 'Disciplinas', icon: 'menu_book' },
+    { path: '/ambientes', label: 'Ambientes', icon: 'meeting_room' },
+    { path: '/turmas', label: 'Turmas', icon: 'groups' },
+    { path: '/agenda', label: 'Agenda', icon: 'calendar_month' },
+    { path: '/usuarios', label: 'Usuários', icon: 'admin_panel_settings' },
+    { path: '/auditoria', label: 'Auditoria', icon: 'receipt_long' },
+    { path: '/comunicacao', label: 'Comunicação', icon: 'email' }
+  ];
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+}
