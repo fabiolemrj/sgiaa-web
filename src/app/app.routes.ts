@@ -96,7 +96,30 @@ export const routes: Routes = [
           ).then((m) => m.FeriadosRecessosListComponent),
         data: { title: 'Feriados/Recessos' }
       },
-      { path: 'agenda', loadComponent: placeholder, data: { title: 'Agenda' } },
+      {
+        path: 'agenda',
+        loadComponent: () =>
+          import('./features/agenda/agenda-list/agenda-list.component').then(
+            (m) => m.AgendaListComponent
+          ),
+        data: { title: 'Agenda' }
+      },
+      {
+        path: 'programacoes',
+        loadComponent: () =>
+          import('./features/agenda/programacoes/programacoes-list.component').then(
+            (m) => m.ProgramacoesListComponent
+          ),
+        data: { title: 'Programações' }
+      },
+      {
+        path: 'programacoes/:id',
+        loadComponent: () =>
+          import('./features/agenda/programacao-detalhes/programacao-detalhes.component').then(
+            (m) => m.ProgramacaoDetalhesComponent
+          ),
+        data: { title: 'Detalhes da programação' }
+      },
       { path: 'usuarios', loadComponent: placeholder, data: { title: 'Usuários' } },
       { path: 'auditoria', loadComponent: placeholder, data: { title: 'Auditoria' } },
       { path: 'comunicacao', loadComponent: placeholder, data: { title: 'Comunicação' } },

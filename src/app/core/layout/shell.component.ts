@@ -52,6 +52,7 @@ export class ShellComponent {
     { path: '/turmas', label: 'Turmas', icon: 'groups' },
     { path: '/periodos-letivos', label: 'Períodos Letivos', icon: 'date_range' },
     { path: '/feriados-recessos', label: 'Feriados/Recessos', icon: 'event_busy' },
+    { path: '/programacoes', label: 'Programações', icon: 'event_note' },
     { path: '/agenda', label: 'Agenda', icon: 'calendar_month' },
     { path: '/usuarios', label: 'Usuários', icon: 'admin_panel_settings' },
     { path: '/auditoria', label: 'Auditoria', icon: 'receipt_long' },

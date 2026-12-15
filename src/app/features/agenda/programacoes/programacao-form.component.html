@@ -1,0 +1,148 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar programação' : 'Nova programação' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    @if (carregando()) {
+      <div class="loading-inline">
+        <mat-spinner diameter="24" />
+      </div>
+    } @else {
+      @if (!isEdit) {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Curso</mat-label>
+          <mat-select formControlName="cursoId" (selectionChange)="aoMudarCurso()">
+            @for (curso of cursos(); track curso.id) {
+              <mat-option [value]="curso.id">{{ curso.nome }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.cursoId.hasError('required')) {
+            <mat-error>Selecione o curso</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Módulo</mat-label>
+          <mat-select formControlName="moduloId" (selectionChange)="aoMudarModulo()">
+            @for (modulo of modulosFiltrados; track modulo.id) {
+              <mat-option [value]="modulo.id">{{ modulo.nome }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.moduloId.hasError('required')) {
+            <mat-error>Selecione o módulo</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Disciplina</mat-label>
+          <mat-select formControlName="disciplinaId">
+            @for (disciplina of disciplinasFiltradas; track disciplina.id) {
+              <mat-option [value]="disciplina.id">{{ disciplina.nome }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.disciplinaId.hasError('required')) {
+            <mat-error>Selecione a disciplina</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Turma</mat-label>
+          <mat-select formControlName="turmaId">
+            @for (turma of turmas(); track turma.id) {
+              <mat-option [value]="turma.id">{{ turma.codigo }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.turmaId.hasError('required')) {
+            <mat-error>Selecione a turma</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Instrutor (opcional)</mat-label>
+        <mat-select formControlName="instrutorId">
+          <mat-option [value]="null">Sem instrutor</mat-option>
+          @for (instrutor of instrutores(); track instrutor.id) {
+            <mat-option [value]="instrutor.id">{{ instrutor.nomeCompleto }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Ambiente (opcional)</mat-label>
+        <mat-select formControlName="ambienteId">
+          <mat-option [value]="null">Sem ambiente</mat-option>
+          @for (ambiente of ambientes(); track ambiente.id) {
+            <mat-option [value]="ambiente.id">{{ ambiente.nome }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Data inicial</mat-label>
+          <input matInput type="date" formControlName="dataInicial" />
+          @if (form.controls.dataInicial.hasError('required')) {
+            <mat-error>Obrigatória</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Data final</mat-label>
+          <input matInput type="date" formControlName="dataFinal" />
+          @if (form.controls.dataFinal.hasError('required')) {
+            <mat-error>Obrigatória</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Hora de início</mat-label>
+          <input matInput type="time" formControlName="horaInicio" />
+          @if (form.controls.horaInicio.hasError('required')) {
+            <mat-error>Obrigatória</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Hora de término</mat-label>
+          <input matInput type="time" formControlName="horaFim" />
+          @if (form.controls.horaFim.hasError('required')) {
+            <mat-error>Obrigatória</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="dias">
+        <span class="dias-label">Dias da semana</span>
+        <div class="dias-options">
+          @for (dia of diasSemana; track dia.valor) {
+            <mat-checkbox
+              [checked]="form.controls.diasSemana.value.includes(dia.valor)"
+              (change)="alternarDia(dia.valor, $event.checked)">
+              {{ dia.rotulo }}
+            </mat-checkbox>
+          }
+        </div>
+        @if (form.controls.diasSemana.hasError('required')) {
+          <p class="error">Selecione ao menos um dia da semana</p>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <div class="error">{{ errorMessage() }}</div>
+      }
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading() || carregando()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

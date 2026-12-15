@@ -1,0 +1,85 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Remanejar encontro' : 'Novo encontro' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    @if (carregando()) {
+      <div class="loading-inline">
+        <mat-spinner diameter="24" />
+      </div>
+    } @else {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Data</mat-label>
+        <input matInput type="date" formControlName="data" />
+        @if (form.controls.data.hasError('required')) {
+          <mat-error>Informe a data</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Hora de início</mat-label>
+          <input matInput type="time" formControlName="horaInicio" />
+          @if (form.controls.horaInicio.hasError('required')) {
+            <mat-error>Obrigatória</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Hora de término</mat-label>
+          <input matInput type="time" formControlName="horaFim" />
+          @if (form.controls.horaFim.hasError('required')) {
+            <mat-error>Obrigatória</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      @if (!isEdit) {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Duração (minutos)</mat-label>
+          <input matInput type="number" min="1" formControlName="duracaoMinutos" />
+          @if (form.controls.duracaoMinutos.hasError('required')) {
+            <mat-error>Informe a duração</mat-error>
+          }
+          @if (form.controls.duracaoMinutos.hasError('min')) {
+            <mat-error>Deve ser maior que zero</mat-error>
+          }
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Instrutor (opcional)</mat-label>
+        <mat-select formControlName="instrutorId">
+          <mat-option [value]="null">Sem instrutor</mat-option>
+          @for (instrutor of instrutores(); track instrutor.id) {
+            <mat-option [value]="instrutor.id">{{ instrutor.nomeCompleto }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Ambiente (opcional)</mat-label>
+        <mat-select formControlName="ambienteId">
+          <mat-option [value]="null">Sem ambiente</mat-option>
+          @for (ambiente of ambientes(); track ambiente.id) {
+            <mat-option [value]="ambiente.id">{{ ambiente.nome }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (errorMessage()) {
+        <div class="error">{{ errorMessage() }}</div>
+      }
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading() || carregando()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

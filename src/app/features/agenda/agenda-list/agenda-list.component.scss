@@ -1,0 +1,73 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+
+  mat-form-field {
+    flex: 1 1 180px;
+  }
+}
+
+.table-wrap {
+  position: relative;
+}
+
+table {
+  width: 100%;
+}
+
+.badge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+
+  &.realizada {
+    background: #e6f4ea;
+    color: #137333;
+  }
+
+  &.cancelada {
+    background: #fce8e6;
+    color: #b3261e;
+  }
+
+  &.programada {
+    background: #e8f0fe;
+    color: #1a56b0;
+  }
+}
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+}

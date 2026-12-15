@@ -1,0 +1,83 @@
+<div class="page">
+  <div class="header">
+    <h2>Programações</h2>
+    <button mat-flat-button color="primary" (click)="novo()">
+      <mat-icon>add</mat-icon>
+      Nova programação
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+      <ng-container matColumnDef="disciplina">
+        <th mat-header-cell *matHeaderCellDef>Disciplina</th>
+        <td mat-cell *matCellDef="let programacao">{{ nomeDisciplina(programacao.disciplinaId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="turma">
+        <th mat-header-cell *matHeaderCellDef>Turma</th>
+        <td mat-cell *matCellDef="let programacao">{{ codigoTurma(programacao.turmaId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="instrutor">
+        <th mat-header-cell *matHeaderCellDef>Instrutor</th>
+        <td mat-cell *matCellDef="let programacao">{{ nomeInstrutor(programacao.instrutorId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="periodo">
+        <th mat-header-cell *matHeaderCellDef>Período</th>
+        <td mat-cell *matCellDef="let programacao">
+          {{ programacao.dataInicial }} a {{ programacao.dataFinal }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="dias">
+        <th mat-header-cell *matHeaderCellDef>Dias</th>
+        <td mat-cell *matCellDef="let programacao">{{ diasRotulo(programacao.diasSemana) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="horario">
+        <th mat-header-cell *matHeaderCellDef>Horário</th>
+        <td mat-cell *matCellDef="let programacao">
+          {{ programacao.horaInicio.slice(0, 5) }} – {{ programacao.horaFim.slice(0, 5) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let programacao">
+          <button mat-icon-button matTooltip="Detalhes" (click)="verDetalhes(programacao)">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Editar" (click)="editar(programacao)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Remover" (click)="remover(programacao)">
+            <mat-icon>delete</mat-icon>
+          </button>
+          <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Geração">
+            <mat-icon>auto_awesome</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="gerarPrevia(programacao)">Gerar prévia</button>
+            <button mat-menu-item (click)="confirmarGeracao(programacao)">Confirmar geração</button>
+            <button mat-menu-item (click)="recalcular(programacao)">Recalcular</button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhuma programação encontrada.</td>
+      </tr>
+    </table>
+
+    @if (loading()) {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</div>
