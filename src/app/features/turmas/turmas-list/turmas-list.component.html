@@ -1,0 +1,87 @@
+<div class="page">
+  <div class="header">
+    <h2>Turmas</h2>
+    <button mat-flat-button color="primary" (click)="novaTurma()">
+      <mat-icon>add</mat-icon>
+      Nova turma
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="filter">
+    <mat-label>Buscar</mat-label>
+    <input matInput #filtro (keyup)="aplicarFiltro(filtro.value)" placeholder="Filtrar por código" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2">
+      <ng-container matColumnDef="codigo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Código</th>
+        <td mat-cell *matCellDef="let turma">{{ turma.codigo }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="curso">
+        <th mat-header-cell *matHeaderCellDef>Curso</th>
+        <td mat-cell *matCellDef="let turma">{{ nomeCurso(turma.cursoId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="periodoLetivo">
+        <th mat-header-cell *matHeaderCellDef>Período letivo</th>
+        <td mat-cell *matCellDef="let turma">{{ nomePeriodo(turma.periodoLetivoId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dataInicio">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Início</th>
+        <td mat-cell *matCellDef="let turma">{{ turma.dataInicio }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dataFim">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Fim</th>
+        <td mat-cell *matCellDef="let turma">{{ turma.dataFim }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="quantidadeAlunos">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Alunos</th>
+        <td mat-cell *matCellDef="let turma">{{ turma.quantidadeAlunos }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="situacao">
+        <th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let turma">
+          <span class="badge" [class]="rotuloSituacao(turma.situacao).classe">
+            {{ rotuloSituacao(turma.situacao).texto }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let turma">
+          <button mat-icon-button matTooltip="Editar" (click)="editar(turma)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            matTooltip="Cancelar"
+            [disabled]="turma.situacao === 3"
+            (click)="cancelar(turma)">
+            <mat-icon>block</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhuma turma encontrada.</td>
+      </tr>
+    </table>
+
+    @if (loading()) {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</div>

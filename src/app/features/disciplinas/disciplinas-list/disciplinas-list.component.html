@@ -1,0 +1,82 @@
+<div class="page">
+  <div class="header">
+    <h2>Disciplinas</h2>
+    <button mat-flat-button color="primary" (click)="novaDisciplina()">
+      <mat-icon>add</mat-icon>
+      Nova disciplina
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="filter">
+    <mat-label>Buscar</mat-label>
+    <input matInput #filtro (keyup)="aplicarFiltro(filtro.value)" placeholder="Filtrar por nome" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2">
+      <ng-container matColumnDef="nome">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+        <td mat-cell *matCellDef="let disciplina">{{ disciplina.nome }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="modulo">
+        <th mat-header-cell *matHeaderCellDef>Módulo</th>
+        <td mat-cell *matCellDef="let disciplina">{{ nomeModulo(disciplina.moduloId) }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="cargaHoraria">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Carga horária</th>
+        <td mat-cell *matCellDef="let disciplina">{{ disciplina.cargaHoraria }} h</td>
+      </ng-container>
+
+      <ng-container matColumnDef="duracaoPadraoMinutos">
+        <th mat-header-cell *matHeaderCellDef>Duração padrão</th>
+        <td mat-cell *matCellDef="let disciplina">
+          {{ disciplina.duracaoPadraoMinutos ? disciplina.duracaoPadraoMinutos + ' min' : '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="situacao">
+        <th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let disciplina">
+          <span
+            class="badge"
+            [class.ativo]="disciplina.situacao === 1"
+            [class.inativo]="disciplina.situacao === 2">
+            {{ disciplina.situacao === 1 ? 'Ativo' : 'Inativo' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let disciplina">
+          <button mat-icon-button matTooltip="Editar" (click)="editar(disciplina)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            matTooltip="Inativar"
+            [disabled]="disciplina.situacao === 2"
+            (click)="inativar(disciplina)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhuma disciplina encontrada.</td>
+      </tr>
+    </table>
+
+    @if (loading()) {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</div>

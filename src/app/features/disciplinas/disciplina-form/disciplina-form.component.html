@@ -1,0 +1,66 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar disciplina' : 'Nova disciplina' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Módulo</mat-label>
+      <mat-select formControlName="moduloId" [disabled]="isEdit">
+        @for (modulo of modulos(); track modulo.id) {
+          <mat-option [value]="modulo.id">{{ modulo.nome }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.moduloId.hasError('required')) {
+        <mat-error>Selecione o módulo</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome" maxlength="200" />
+      @if (form.controls.nome.hasError('required')) {
+        <mat-error>Informe o nome</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Carga horária (horas)</mat-label>
+      <input matInput type="number" min="1" formControlName="cargaHoraria" />
+      @if (form.controls.cargaHoraria.hasError('required')) {
+        <mat-error>Informe a carga horária</mat-error>
+      }
+      @if (form.controls.cargaHoraria.hasError('min')) {
+        <mat-error>A carga horária deve ser maior que zero</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Duração padrão (minutos, opcional)</mat-label>
+      <input matInput type="number" min="1" formControlName="duracaoPadraoMinutos" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Duração específica (minutos, opcional)</mat-label>
+      <input matInput type="number" min="1" formControlName="duracaoEspecificaMinutos" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput rows="3" maxlength="1000" formControlName="descricao"></textarea>
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

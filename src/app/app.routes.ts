@@ -33,8 +33,22 @@ export const routes: Routes = [
           ),
         data: { title: 'Cursos' }
       },
-      { path: 'modulos', loadComponent: placeholder, data: { title: 'Módulos' } },
-      { path: 'disciplinas', loadComponent: placeholder, data: { title: 'Disciplinas' } },
+      {
+        path: 'modulos',
+        loadComponent: () =>
+          import('./features/modulos/modulos-list/modulos-list.component').then(
+            (m) => m.ModulosListComponent
+          ),
+        data: { title: 'Módulos' }
+      },
+      {
+        path: 'disciplinas',
+        loadComponent: () =>
+          import('./features/disciplinas/disciplinas-list/disciplinas-list.component').then(
+            (m) => m.DisciplinasListComponent
+          ),
+        data: { title: 'Disciplinas' }
+      },
       {
         path: 'ambientes',
         loadComponent: () =>
@@ -43,7 +57,14 @@ export const routes: Routes = [
           ),
         data: { title: 'Ambientes' }
       },
-      { path: 'turmas', loadComponent: placeholder, data: { title: 'Turmas' } },
+      {
+        path: 'turmas',
+        loadComponent: () =>
+          import('./features/turmas/turmas-list/turmas-list.component').then(
+            (m) => m.TurmasListComponent
+          ),
+        data: { title: 'Turmas' }
+      },
       {
         path: 'periodos-letivos',
         loadComponent: () =>

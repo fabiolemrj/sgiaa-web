@@ -1,0 +1,56 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar módulo' : 'Novo módulo' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Curso</mat-label>
+      <mat-select formControlName="cursoId" [disabled]="isEdit">
+        @for (curso of cursos(); track curso.id) {
+          <mat-option [value]="curso.id">{{ curso.nome }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.cursoId.hasError('required')) {
+        <mat-error>Selecione o curso</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome" maxlength="200" />
+      @if (form.controls.nome.hasError('required')) {
+        <mat-error>Informe o nome</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Ordem</mat-label>
+      <input matInput type="number" min="1" formControlName="ordem" />
+      @if (form.controls.ordem.hasError('required')) {
+        <mat-error>Informe a ordem</mat-error>
+      }
+      @if (form.controls.ordem.hasError('min')) {
+        <mat-error>A ordem deve ser maior que zero</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput rows="3" maxlength="1000" formControlName="descricao"></textarea>
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>
