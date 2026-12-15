@@ -9,17 +9,23 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
 
   h2 {
     margin: 0;
   }
 }
 
-.quick-actions {
+.nav {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.5rem;
+}
+
+.periodo-rotulo {
+  font-weight: 600;
+  min-width: 200px;
+  text-align: center;
 }
 
 .filters {
@@ -33,34 +39,9 @@
   }
 }
 
-.table-wrap {
+.calendario {
   position: relative;
-}
-
-table {
-  width: 100%;
-}
-
-.badge {
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-
-  &.realizada {
-    background: #e6f4ea;
-    color: #137333;
-  }
-
-  &.cancelada {
-    background: #fce8e6;
-    color: #b3261e;
-  }
-
-  &.programada {
-    background: #e8f0fe;
-    color: #1a56b0;
-  }
+  min-height: 320px;
 }
 
 .loading-overlay {
@@ -70,4 +51,201 @@ table {
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.7);
+  z-index: 1;
+}
+
+/* ---- Visão diária ---- */
+.dia-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 760px;
+}
+
+/* ---- Visão semanal ---- */
+.semana-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.semana-col {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &.hoje {
+    border-color: #1a56b0;
+    background: #f6f9ff;
+  }
+}
+
+.semana-cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.4rem;
+  background: #f5f5f5;
+
+  .dia-semana {
+    font-size: 0.75rem;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .dia-num {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+}
+
+.semana-corpo {
+  flex: 1;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  overflow-y: auto;
+}
+
+/* ---- Visão mensal ---- */
+.mes-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  background: #e0e0e0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mes-cab {
+  background: #f5f5f5;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+  padding: 0.4rem;
+}
+
+.mes-celula {
+  background: #fff;
+  min-height: 110px;
+  padding: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  &.fora {
+    background: #fafafa;
+
+    .mes-dia {
+      color: #bbb;
+    }
+  }
+
+  &.hoje {
+    background: #f6f9ff;
+
+    .mes-dia {
+      color: #1a56b0;
+    }
+  }
+}
+
+.mes-dia {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+.mes-eventos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+/* ---- Evento ---- */
+.evento-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  border-left: 4px solid #1a56b0;
+  border-radius: 6px;
+  background: #eef3fb;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+
+  &:hover {
+    background: #e2ebf9;
+  }
+
+  &.realizada {
+    border-left-color: #137333;
+    background: #eef7f0;
+  }
+
+  &.cancelada {
+    border-left-color: #b3261e;
+    background: #fbecea;
+    opacity: 0.7;
+  }
+
+  .hora {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.7);
+    font-size: 0.72rem;
+  }
+
+  .titulo {
+    font-weight: 500;
+  }
+
+  .sub {
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 0.72rem;
+  }
+
+  &.compacto {
+    flex-direction: row;
+    gap: 0.4rem;
+    align-items: baseline;
+    padding: 0.2rem 0.4rem;
+    border-left-width: 3px;
+  }
+}
+
+.mais {
+  border: none;
+  background: none;
+  color: #1a56b0;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  font-family: inherit;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.vazio {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+
+.vazio-pequeno {
+  color: #ccc;
+  font-size: 0.8rem;
+  text-align: center;
 }

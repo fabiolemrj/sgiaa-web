@@ -92,6 +92,10 @@ export class AgendaService {
     return this.http.get<Encontro[]>(`${this.base}/encontros`, { params });
   }
 
+  obterEncontro(id: number): Observable<Encontro> {
+    return this.http.get<Encontro>(`${this.base}/encontros/${id}`);
+  }
+
   criarEncontro(payload: CriarEncontroPayload): Observable<Encontro> {
     return this.http.post<Encontro>(`${this.base}/encontros`, payload);
   }
