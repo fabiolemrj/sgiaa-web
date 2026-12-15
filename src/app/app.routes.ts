@@ -25,7 +25,14 @@ export const routes: Routes = [
         data: { title: 'Início' }
       },
       { path: 'instrutores', loadComponent: placeholder, data: { title: 'Instrutores' } },
-      { path: 'cursos', loadComponent: placeholder, data: { title: 'Cursos' } },
+      {
+        path: 'cursos',
+        loadComponent: () =>
+          import('./features/cursos/cursos-list/cursos-list.component').then(
+            (m) => m.CursosListComponent
+          ),
+        data: { title: 'Cursos' }
+      },
       { path: 'disciplinas', loadComponent: placeholder, data: { title: 'Disciplinas' } },
       { path: 'ambientes', loadComponent: placeholder, data: { title: 'Ambientes' } },
       { path: 'turmas', loadComponent: placeholder, data: { title: 'Turmas' } },
