@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar período letivo' : 'Novo período letivo' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome" maxlength="150" />
+      @if (form.controls.nome.hasError('required')) {
+        <mat-error>Informe o nome</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Data inicial</mat-label>
+      <input matInput type="date" formControlName="dataInicial" />
+      @if (form.controls.dataInicial.hasError('required')) {
+        <mat-error>Informe a data inicial</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Data final</mat-label>
+      <input matInput type="date" formControlName="dataFinal" />
+      @if (form.controls.dataFinal.hasError('required')) {
+        <mat-error>Informe a data final</mat-error>
+      }
+    </mat-form-field>
+
+    @if (form.hasError('intervaloInvalido')) {
+      <div class="error">A data final deve ser igual ou posterior à data inicial.</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

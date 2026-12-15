@@ -1,0 +1,64 @@
+<div class="page">
+  <div class="header">
+    <h2>Feriados e Recessos</h2>
+    <button mat-flat-button color="primary" (click)="novoFeriado()">
+      <mat-icon>add</mat-icon>
+      Novo feriado/recesso
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" class="filter">
+    <mat-label>Buscar</mat-label>
+    <input matInput #filtro (keyup)="aplicarFiltro(filtro.value)" placeholder="Filtrar por nome" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z2">
+      <ng-container matColumnDef="nome">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+        <td mat-cell *matCellDef="let feriado">{{ feriado.nome }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dataInicio">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Início</th>
+        <td mat-cell *matCellDef="let feriado">{{ feriado.dataInicio }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="dataFim">
+        <th mat-header-cell *matHeaderCellDef>Fim</th>
+        <td mat-cell *matCellDef="let feriado">{{ feriado.dataFim || '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="descricao">
+        <th mat-header-cell *matHeaderCellDef>Descrição</th>
+        <td mat-cell *matCellDef="let feriado">{{ feriado.descricao || '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let feriado">
+          <button mat-icon-button matTooltip="Editar" (click)="editar(feriado)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Remover" (click)="remover(feriado)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhum feriado/recesso encontrado.</td>
+      </tr>
+    </table>
+
+    @if (loading()) {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</div>

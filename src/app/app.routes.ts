@@ -33,9 +33,33 @@ export const routes: Routes = [
           ),
         data: { title: 'Cursos' }
       },
+      { path: 'modulos', loadComponent: placeholder, data: { title: 'Módulos' } },
       { path: 'disciplinas', loadComponent: placeholder, data: { title: 'Disciplinas' } },
-      { path: 'ambientes', loadComponent: placeholder, data: { title: 'Ambientes' } },
+      {
+        path: 'ambientes',
+        loadComponent: () =>
+          import('./features/ambientes/ambientes-list/ambientes-list.component').then(
+            (m) => m.AmbientesListComponent
+          ),
+        data: { title: 'Ambientes' }
+      },
       { path: 'turmas', loadComponent: placeholder, data: { title: 'Turmas' } },
+      {
+        path: 'periodos-letivos',
+        loadComponent: () =>
+          import(
+            './features/periodos-letivos/periodos-letivos-list/periodos-letivos-list.component'
+          ).then((m) => m.PeriodosLetivosListComponent),
+        data: { title: 'Períodos Letivos' }
+      },
+      {
+        path: 'feriados-recessos',
+        loadComponent: () =>
+          import(
+            './features/feriados-recessos/feriados-recessos-list/feriados-recessos-list.component'
+          ).then((m) => m.FeriadosRecessosListComponent),
+        data: { title: 'Feriados/Recessos' }
+      },
       { path: 'agenda', loadComponent: placeholder, data: { title: 'Agenda' } },
       { path: 'usuarios', loadComponent: placeholder, data: { title: 'Usuários' } },
       { path: 'auditoria', loadComponent: placeholder, data: { title: 'Auditoria' } },
