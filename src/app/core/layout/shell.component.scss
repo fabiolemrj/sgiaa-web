@@ -11,6 +11,25 @@
   width: 250px;
 }
 
+.brand {
+  gap: 0.5rem;
+
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.toolbar-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-left: 0.25rem;
+}
+
 .spacer {
   flex: 1 1 auto;
 }

@@ -4,7 +4,10 @@
     [mode]="isHandset() ? 'over' : 'side'"
     [opened]="!isHandset()"
     class="sidenav">
-    <mat-toolbar color="primary">SGIAA</mat-toolbar>
+    <mat-toolbar color="primary" class="brand">
+      <img src="assets/branding/logo-192.png" alt="SGIAA" class="brand-logo" />
+      <span>SGIAA</span>
+    </mat-toolbar>
 
     <mat-nav-list>
       @for (item of navItems; track item.path) {
@@ -26,6 +29,7 @@
       <button mat-icon-button (click)="sidenav.toggle()" aria-label="Alternar menu">
         <mat-icon>menu</mat-icon>
       </button>
+      <img src="assets/branding/logo-192.png" alt="SGIAA" class="toolbar-logo" />
       <span class="toolbar-title">Sistema de Gestão de Instrutores e Agenda Acadêmica</span>
       <span class="spacer"></span>
       <button mat-button (click)="logout()">
