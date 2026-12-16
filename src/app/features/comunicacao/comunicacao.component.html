@@ -1,0 +1,201 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Comunicação</h2>
+      <p class="hint">Envio manual de e-mails a instrutores. Nenhum e-mail é enviado automaticamente.</p>
+    </div>
+  </div>
+
+  <div class="panel mat-elevation-z2">
+    <h3>Preparar envio</h3>
+    <form [formGroup]="selecaoForm" class="form-grid" (ngSubmit)="prepararPrevia()">
+      <mat-form-field appearance="outline">
+        <mat-label>Instrutor</mat-label>
+        <mat-select formControlName="instrutorId" (selectionChange)="aoAlterarInstrutor()">
+          @for (instrutor of instrutores(); track instrutor.id) {
+            <mat-option [value]="instrutor.id">{{ instrutor.nomeCompleto }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Programação</mat-label>
+        <mat-select formControlName="programacaoId">
+          @for (programacao of programacoesDoInstrutor; track programacao.id) {
+            <mat-option [value]="programacao.id">{{ rotuloProgramacao(programacao) }}</mat-option>
+          }
+        </mat-select>
+        @if (selecaoForm.controls.instrutorId.value == null) {
+          <mat-hint>Selecione um instrutor primeiro.</mat-hint>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full">
+        <mat-label>Observações (opcional)</mat-label>
+        <textarea
+          matInput
+          formControlName="observacoes"
+          rows="2"
+          maxlength="1000"
+          placeholder="Informações adicionais para o instrutor"></textarea>
+      </mat-form-field>
+
+      <div class="actions full">
+        <button
+          mat-flat-button
+          color="primary"
+          type="submit"
+          [disabled]="selecaoForm.invalid || carregandoPrevia()">
+          @if (carregandoPrevia()) {
+            <mat-spinner diameter="18" />
+          } @else {
+            <mat-icon>preview</mat-icon>
+          }
+          Preparar prévia
+        </button>
+      </div>
+    </form>
+  </div>
+
+  @if (previa(); as previa) {
+    <div class="panel mat-elevation-z2">
+      <h3>Revisar e confirmar</h3>
+      <p class="hint">
+        Destinatário: <strong>{{ previa.instrutorNome }}</strong> · Disciplina:
+        <strong>{{ previa.disciplinaNome }}</strong>
+      </p>
+
+      <form [formGroup]="revisaoForm" class="form-grid" (ngSubmit)="confirmarEnvio()">
+        <mat-form-field appearance="outline">
+          <mat-label>E-mail de destino</mat-label>
+          <input matInput formControlName="enderecoDestino" type="email" maxlength="255" />
+          @if (previa.emailCorporativo || previa.emailPessoal) {
+            <mat-hint>
+              Cadastrados: {{ previa.emailCorporativo || '—' }} / {{ previa.emailPessoal || '—' }}
+            </mat-hint>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Assunto</mat-label>
+          <input matInput formControlName="assunto" maxlength="300" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Mensagem</mat-label>
+          <textarea matInput formControlName="corpo" rows="10"></textarea>
+        </mat-form-field>
+
+        <div class="actions full">
+          <button mat-button type="button" [disabled]="enviando()" (click)="cancelarPrevia()">
+            Cancelar
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            [disabled]="revisaoForm.invalid || enviando()">
+            @if (enviando()) {
+              <mat-spinner diameter="18" />
+            } @else {
+              <mat-icon>send</mat-icon>
+            }
+            Confirmar envio
+          </button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <div class="panel mat-elevation-z2">
+    <div class="history-header">
+      <h3>Histórico de envios</h3>
+      <button mat-icon-button matTooltip="Atualizar histórico" (click)="recarregarHistorico()">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table mat-table [dataSource]="historico()" class="full-table">
+        <ng-container matColumnDef="dataHora">
+          <th mat-header-cell *matHeaderCellDef>Data/hora</th>
+          <td mat-cell *matCellDef="let envio">{{ formatarDataHora(envio.dataHoraUtc) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="instrutor">
+          <th mat-header-cell *matHeaderCellDef>Instrutor</th>
+          <td mat-cell *matCellDef="let envio">{{ envio.instrutorNome }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="enderecoDestino">
+          <th mat-header-cell *matHeaderCellDef>E-mail</th>
+          <td mat-cell *matCellDef="let envio">{{ envio.enderecoDestino }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="disciplina">
+          <th mat-header-cell *matHeaderCellDef>Disciplina</th>
+          <td mat-cell *matCellDef="let envio">
+            {{ envio.disciplinaNome }}
+            @if (envio.programacaoId != null) {
+              <span class="hint">(programação #{{ envio.programacaoId }})</span>
+            }
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="assunto">
+          <th mat-header-cell *matHeaderCellDef>Assunto</th>
+          <td mat-cell *matCellDef="let envio">{{ envio.assunto }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="responsavel">
+          <th mat-header-cell *matHeaderCellDef>Responsável</th>
+          <td mat-cell *matCellDef="let envio">
+            {{ envio.usuarioResponsavelNome || (envio.usuarioResponsavelId ? '#' + envio.usuarioResponsavelId : '—') }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="resultado">
+          <th mat-header-cell *matHeaderCellDef>Resultado</th>
+          <td mat-cell *matCellDef="let envio">
+            <span class="badge" [class.enviado]="envio.resultado === 1" [class.falha]="envio.resultado === 2">
+              {{ rotuloResultado(envio.resultado) }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="detalhe">
+          <th mat-header-cell *matHeaderCellDef>Detalhe da falha</th>
+          <td mat-cell *matCellDef="let envio">{{ envio.detalheFalha || '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let envio">
+            <button
+              mat-icon-button
+              matTooltip="Preparar novo envio para esta programação"
+              [disabled]="envio.programacaoId == null"
+              (click)="reenviar(envio)">
+              <mat-icon>replay</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            Nenhum envio de e-mail registrado.
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40" />
+    </div>
+  }
+</div>

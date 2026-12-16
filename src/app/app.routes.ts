@@ -122,7 +122,12 @@ export const routes: Routes = [
       },
       { path: 'usuarios', loadComponent: placeholder, data: { title: 'Usuários' } },
       { path: 'auditoria', loadComponent: placeholder, data: { title: 'Auditoria' } },
-      { path: 'comunicacao', loadComponent: placeholder, data: { title: 'Comunicação' } },
+      {
+        path: 'comunicacao',
+        loadComponent: () =>
+          import('./features/comunicacao/comunicacao.component').then((m) => m.ComunicacaoComponent),
+        data: { title: 'Comunicação' }
+      },
       { path: '**', redirectTo: 'inicio' }
     ]
   },
