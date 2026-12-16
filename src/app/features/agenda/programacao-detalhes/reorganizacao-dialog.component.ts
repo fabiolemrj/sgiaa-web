@@ -46,7 +46,7 @@ export interface ReorganizacaoDialogData {
       <button
         mat-flat-button
         color="primary"
-        [disabled]="carregando() || confirmando() || !previa()"
+        [disabled]="confirmarDesabilitado"
         (click)="confirmar()">
         @if (confirmando()) {
           <mat-spinner diameter="20" />
@@ -93,6 +93,11 @@ export class ReorganizacaoDialogComponent implements OnInit {
   readonly carregando = signal(true);
   readonly confirmando = signal(false);
   readonly previa = signal<PreviaReorganizacao | null>(null);
+
+  get confirmarDesabilitado(): boolean {
+    const previa = this.previa();
+    return this.carregando() || this.confirmando() || !previa || previa.erros.length > 0;
+  }
 
   ngOnInit(): void {
     this.agendaService.reorganizarPrevia(this.data.programacaoId).subscribe({
