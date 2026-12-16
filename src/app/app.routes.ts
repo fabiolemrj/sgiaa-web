@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 
-const placeholder = () =>
-  import('./shared/components/feature-placeholder/feature-placeholder.component').then(
-    (m) => m.FeaturePlaceholderComponent
-  );
-
 export const routes: Routes = [
   {
     path: 'login',
@@ -120,13 +115,32 @@ export const routes: Routes = [
           ),
         data: { title: 'Detalhes da programação' }
       },
-      { path: 'usuarios', loadComponent: placeholder, data: { title: 'Usuários' } },
-      { path: 'auditoria', loadComponent: placeholder, data: { title: 'Auditoria' } },
+      {
+        path: 'usuarios',
+        loadComponent: () =>
+          import('./features/usuarios/usuarios-page/usuarios-page.component').then(
+            (m) => m.UsuariosPageComponent
+          ),
+        data: { title: 'Usuários' }
+      },
+      {
+        path: 'auditoria',
+        loadComponent: () =>
+          import('./features/auditoria/auditoria-list/auditoria-list.component').then(
+            (m) => m.AuditoriaListComponent
+          ),
+        data: { title: 'Auditoria' }
+      },
       {
         path: 'comunicacao',
         loadComponent: () =>
           import('./features/comunicacao/comunicacao.component').then((m) => m.ComunicacaoComponent),
         data: { title: 'Comunicação' }
+      },
+      {
+        path: 'sobre',
+        loadComponent: () => import('./features/sobre/sobre.component').then((m) => m.SobreComponent),
+        data: { title: 'Sobre o SGIAA' }
       },
       { path: '**', redirectTo: 'inicio' }
     ]

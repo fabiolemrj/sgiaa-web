@@ -44,7 +44,10 @@
 }
 
 .content {
+  min-height: calc(100vh - 64px);
   padding: 1.5rem;
+  background: #f4f6fb;
+  box-sizing: border-box;
 }
 
 .active-link {

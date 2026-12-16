@@ -1,4 +1,184 @@
-<h1>Bem-vindo</h1>
-<p>
-  Você está autenticado. Use o menu lateral para navegar pelos módulos do sistema.
-</p>
+<div class="dashboard">
+  <section class="hero" aria-labelledby="dashboard-title">
+    <div class="hero-content">
+      <span class="eyebrow">
+        <mat-icon aria-hidden="true">calendar_month</mat-icon>
+        Painel de gestão acadêmica
+      </span>
+      <h1 id="dashboard-title">{{ saudacao }}, {{ primeiroNome() }}</h1>
+      <p class="hero-subtitle">
+        {{ dataExtensa }} · Acompanhe agenda, instrutores, turmas e cursos em um só lugar.
+      </p>
+      <div class="hero-actions">
+        <a mat-flat-button routerLink="/agenda" class="hero-btn primary">
+          <mat-icon aria-hidden="true">event_available</mat-icon>
+          Abrir agenda
+        </a>
+        <a mat-stroked-button routerLink="/programacoes" class="hero-btn secondary">
+          <mat-icon aria-hidden="true">event_note</mat-icon>
+          Programações
+        </a>
+        <button mat-stroked-button type="button" class="hero-btn secondary" (click)="carregar()">
+          <mat-icon aria-hidden="true">refresh</mat-icon>
+          Atualizar
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="hero-date" aria-label="Data atual">
+        <span class="hero-date-day">{{ hojeDia }}</span>
+        <span class="hero-date-month">{{ hojeMes }}</span>
+        <span class="hero-date-weekday">{{ hojeSemana }}</span>
+      </div>
+      <img src="assets/branding/logo-192.png" alt="SGIAA" class="hero-logo" />
+    </div>
+  </section>
+
+  @if (erro()) {
+    <div class="alert" role="alert">
+      <mat-icon aria-hidden="true">warning_amber</mat-icon>
+      <span>Alguns dados não puderam ser carregados. Verifique a conexão com a API.</span>
+      <button mat-button type="button" (click)="carregar()">Tentar novamente</button>
+    </div>
+  }
+
+  <section class="kpis" aria-label="Indicadores da gestão acadêmica">
+    @if (loading()) {
+      @for (item of skeletonItems; track item) {
+        <div class="kpi-card skeleton-card" aria-hidden="true"></div>
+      }
+    } @else {
+      <a class="kpi-card" routerLink="/agenda">
+        <span class="kpi-icon blue"><mat-icon aria-hidden="true">event_available</mat-icon></span>
+        <span class="kpi-body">
+          <span class="kpi-label">Próximos 7 dias</span>
+          <strong class="kpi-value">{{ totalEncontros() }}</strong>
+          <span class="kpi-hint">
+            {{ encontrosHoje() }} {{ encontrosHoje() === 1 ? 'encontro hoje' : 'encontros hoje' }}
+          </span>
+        </span>
+        <mat-icon class="kpi-arrow" aria-hidden="true">chevron_right</mat-icon>
+      </a>
+
+      <a class="kpi-card" routerLink="/instrutores">
+        <span class="kpi-icon green"><mat-icon aria-hidden="true">people</mat-icon></span>
+        <span class="kpi-body">
+          <span class="kpi-label">Instrutores ativos</span>
+          <strong class="kpi-value">{{ instrutoresAtivos() }}</strong>
+          <span class="kpi-hint">de {{ instrutores().length }} cadastrados</span>
+        </span>
+        <mat-icon class="kpi-arrow" aria-hidden="true">chevron_right</mat-icon>
+      </a>
+
+      <a class="kpi-card" routerLink="/turmas">
+        <span class="kpi-icon orange"><mat-icon aria-hidden="true">groups</mat-icon></span>
+        <span class="kpi-body">
+          <span class="kpi-label">Turmas ativas</span>
+          <strong class="kpi-value">{{ turmasAtivas() }}</strong>
+          <span class="kpi-hint">de {{ turmas().length }} cadastradas</span>
+        </span>
+        <mat-icon class="kpi-arrow" aria-hidden="true">chevron_right</mat-icon>
+      </a>
+
+      <a class="kpi-card" routerLink="/cursos">
+        <span class="kpi-icon purple"><mat-icon aria-hidden="true">school</mat-icon></span>
+        <span class="kpi-body">
+          <span class="kpi-label">Cursos ativos</span>
+          <strong class="kpi-value">{{ cursosAtivos() }}</strong>
+          <span class="kpi-hint">de {{ cursos().length }} cadastrados</span>
+        </span>
+        <mat-icon class="kpi-arrow" aria-hidden="true">chevron_right</mat-icon>
+      </a>
+    }
+  </section>
+
+  <div class="main-grid">
+    <section class="panel" aria-labelledby="upcoming-title">
+      <header class="panel-header">
+        <div>
+          <h2 id="upcoming-title">Próximos encontros</h2>
+          <p>Agenda dos próximos 7 dias</p>
+        </div>
+        <a mat-button routerLink="/agenda">
+          Ver agenda
+          <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+        </a>
+      </header>
+
+      <div class="panel-body">
+        @if (loading()) {
+          @for (item of skeletonRows; track item) {
+            <div class="skeleton-row" aria-hidden="true"></div>
+          }
+        } @else if (proximosEncontros().length === 0) {
+          <div class="empty-state">
+            <mat-icon aria-hidden="true">event_busy</mat-icon>
+            <strong>Nenhum encontro programado</strong>
+            <p>Não há encontros na agenda para os próximos 7 dias.</p>
+            <a routerLink="/agenda">Ir para a agenda</a>
+          </div>
+        } @else {
+          <ul class="event-list">
+            @for (evento of proximosEncontros(); track evento.encontroId) {
+              <li>
+                <a class="event-item" [routerLink]="['/programacoes', evento.programacaoId]">
+                  <span class="event-date">
+                    <span class="event-day">{{ diaEncontro(evento.data) }}</span>
+                    <span class="event-month">{{ mesEncontro(evento.data) }}</span>
+                  </span>
+
+                  <span class="event-main">
+                    <span class="event-title-row">
+                      <span class="event-title">{{ evento.disciplinaNome || 'Encontro' }}</span>
+                      <span [class]="classeSituacao(evento.situacao)">{{ situacao(evento.situacao) }}</span>
+                    </span>
+                    <span class="event-meta">
+                      <mat-icon aria-hidden="true">schedule</mat-icon>
+                      {{ horaEncontro(evento.horaInicio) }}–{{ horaEncontro(evento.horaFim) }}
+                      @if (evento.turmaCodigo) {
+                        <span class="dot">·</span> Turma {{ evento.turmaCodigo }}
+                      }
+                      @if (evento.instrutorNome) {
+                        <span class="dot">·</span> {{ evento.instrutorNome }}
+                      }
+                    </span>
+                    @if (evento.cursoNome) {
+                      <span class="event-course">{{ evento.cursoNome }}</span>
+                    }
+                  </span>
+
+                  <mat-icon class="event-arrow" aria-hidden="true">chevron_right</mat-icon>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+
+    <aside class="panel" aria-labelledby="shortcuts-title">
+      <header class="panel-header">
+        <div>
+          <h2 id="shortcuts-title">Acesso rápido</h2>
+          <p>Atalhos para os módulos principais</p>
+        </div>
+      </header>
+
+      <nav class="shortcut-grid" aria-label="Atalhos do sistema">
+        @for (atalho of atalhos; track atalho.path) {
+          <a class="shortcut" [routerLink]="atalho.path">
+            <span class="shortcut-icon">
+              <mat-icon aria-hidden="true">{{ atalho.icon }}</mat-icon>
+            </span>
+            <span class="shortcut-text">
+              <strong>{{ atalho.label }}</strong>
+              <small>{{ atalho.descricao }}</small>
+            </span>
+            <mat-icon class="shortcut-arrow" aria-hidden="true">chevron_right</mat-icon>
+          </a>
+        }
+      </nav>
+    </aside>
+  </div>
+</div>

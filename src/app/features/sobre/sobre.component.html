@@ -1,0 +1,87 @@
+<div class="sobre-page">
+  <header class="sobre-hero">
+    <div class="sobre-hero-main">
+      <img src="assets/branding/logo-192.png" alt="SGIAA" class="sobre-logo" />
+      <div>
+        <span class="sobre-eyebrow">Sobre o sistema</span>
+        <h1>{{ appInfo.nome }}</h1>
+        <p>{{ appInfo.descricao }}</p>
+        <div class="sobre-chips">
+          <span class="chip">Versão do frontend {{ appInfo.versao }}</span>
+          <span class="chip">Licença {{ licenca().identificador }}</span>
+        </div>
+      </div>
+    </div>
+
+    <a mat-stroked-button routerLink="/inicio" class="sobre-back">
+      <mat-icon aria-hidden="true">arrow_back</mat-icon>
+      Voltar ao início
+    </a>
+  </header>
+
+  <section class="sobre-grid" aria-label="Direitos autorais e licença">
+    <article class="sobre-card">
+      <header>
+        <span class="card-icon green"><mat-icon aria-hidden="true">copyright</mat-icon></span>
+        <div>
+          <h2>Direitos autorais</h2>
+          <p>Titularidade do sistema</p>
+        </div>
+      </header>
+
+      <p class="card-text">{{ direitosTexto() }}</p>
+      <dl class="info-list">
+        <div>
+          <dt>Titular</dt>
+          <dd>{{ direitosTitular() }}</dd>
+        </div>
+        @if (direitosAno(); as ano) {
+          <div>
+            <dt>Ano</dt>
+            <dd>{{ ano }}</dd>
+          </div>
+        }
+      </dl>
+    </article>
+
+    <article class="sobre-card">
+      <header>
+        <span class="card-icon orange"><mat-icon aria-hidden="true">gavel</mat-icon></span>
+        <div>
+          <h2>Licença</h2>
+          <p>{{ licenca().nome }}</p>
+        </div>
+      </header>
+
+      <p class="card-text">{{ licenca().resumo }}</p>
+
+      <div class="license-actions">
+        <a
+          mat-flat-button
+          color="primary"
+          [href]="appInfo.licenca.arquivo"
+          target="_blank"
+          rel="noopener noreferrer">
+          <mat-icon aria-hidden="true">description</mat-icon>
+          Ver licença completa
+        </a>
+        <a mat-stroked-button [href]="licenca().url" target="_blank" rel="noopener noreferrer">
+          <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          Site oficial
+        </a>
+        @if (repositorioUrl(); as repositorio) {
+          <a mat-stroked-button [href]="repositorio" target="_blank" rel="noopener noreferrer">
+            <mat-icon aria-hidden="true">code</mat-icon>
+            Código-fonte
+          </a>
+        }
+      </div>
+
+      @if (!repositorioUrl()) {
+        <p class="license-note">
+          Para obter o código-fonte, entre em contato com o responsável pelo sistema.
+        </p>
+      }
+    </article>
+  </section>
+</div>

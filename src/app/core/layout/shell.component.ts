@@ -56,7 +56,8 @@ export class ShellComponent {
     { path: '/agenda', label: 'Agenda', icon: 'calendar_month' },
     { path: '/usuarios', label: 'Usuários', icon: 'admin_panel_settings' },
     { path: '/auditoria', label: 'Auditoria', icon: 'receipt_long' },
-    { path: '/comunicacao', label: 'Comunicação', icon: 'email' }
+    { path: '/comunicacao', label: 'Comunicação', icon: 'email' },
+    { path: '/sobre', label: 'Sobre', icon: 'info' }
   ];
 
   logout(): void {

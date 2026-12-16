@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar usuário' : 'Novo usuário' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome" maxlength="200" />
+      @if (form.controls.nome.hasError('required')) {
+        <mat-error>Informe o nome</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>E-mail</mat-label>
+      <input matInput type="email" formControlName="email" maxlength="200" />
+      @if (form.controls.email.hasError('required')) {
+        <mat-error>Informe o e-mail</mat-error>
+      }
+      @if (form.controls.email.hasError('email')) {
+        <mat-error>Informe um e-mail válido</mat-error>
+      }
+    </mat-form-field>
+
+    @if (!isEdit) {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Senha</mat-label>
+        <input matInput type="password" formControlName="senha" autocomplete="new-password" />
+        @if (form.controls.senha.hasError('required')) {
+          <mat-error>Informe a senha</mat-error>
+        }
+      </mat-form-field>
+    }
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>

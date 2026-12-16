@@ -1,0 +1,74 @@
+<div class="secao">
+  <div class="header">
+    <mat-form-field appearance="outline" class="filter">
+      <mat-label>Buscar</mat-label>
+      <input matInput #filtro (keyup)="aplicarFiltro(filtro.value)" placeholder="Nome ou e-mail" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" (click)="novo()">
+      <mat-icon>add</mat-icon>
+      Novo usuário
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z2">
+      <ng-container matColumnDef="nome">
+        <th mat-header-cell *matHeaderCellDef>Nome</th>
+        <td mat-cell *matCellDef="let usuario">{{ usuario.nome }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>E-mail</th>
+        <td mat-cell *matCellDef="let usuario">{{ usuario.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="situacao">
+        <th mat-header-cell *matHeaderCellDef>Situação</th>
+        <td mat-cell *matCellDef="let usuario">
+          <span class="badge" [class.ativo]="usuario.ativo" [class.inativo]="!usuario.ativo">
+            {{ usuario.ativo ? 'Ativo' : 'Inativo' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acoes">
+        <th mat-header-cell *matHeaderCellDef>Ações</th>
+        <td mat-cell *matCellDef="let usuario">
+          <button mat-icon-button matTooltip="Perfis" (click)="perfis(usuario)">
+            <mat-icon>badge</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Alterar senha" (click)="alterarSenha(usuario)">
+            <mat-icon>key</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Editar" (click)="editar(usuario)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          @if (usuario.ativo) {
+            <button mat-icon-button matTooltip="Inativar" (click)="inativar(usuario)">
+              <mat-icon>block</mat-icon>
+            </button>
+          } @else {
+            <button mat-icon-button matTooltip="Ativar" (click)="ativar(usuario)">
+              <mat-icon>check_circle</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhum usuário encontrado.</td>
+      </tr>
+    </table>
+
+    @if (loading()) {
+      <div class="loading-overlay">
+        <mat-spinner diameter="40" />
+      </div>
+    }
+  </div>
+</div>

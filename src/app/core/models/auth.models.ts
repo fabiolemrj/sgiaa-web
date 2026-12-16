@@ -8,3 +8,10 @@ export interface TokenResponse {
   refreshToken: string;
   expiraEm: string;
 }
+
+export interface UsuarioAtual {
+  id: string | null;
+  nome: string;
+  email: string;
+  permissoes: string[];
+}

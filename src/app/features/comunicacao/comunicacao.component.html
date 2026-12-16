@@ -25,7 +25,7 @@
             <mat-option [value]="programacao.id">{{ rotuloProgramacao(programacao) }}</mat-option>
           }
         </mat-select>
-        @if (selecaoForm.controls.instrutorId.value == null) {
+        @if (selecaoForm.controls.instrutorId.value === null) {
           <mat-hint>Selecione um instrutor primeiro.</mat-hint>
         }
       </mat-form-field>
@@ -136,7 +136,7 @@
           <th mat-header-cell *matHeaderCellDef>Disciplina</th>
           <td mat-cell *matCellDef="let envio">
             {{ envio.disciplinaNome }}
-            @if (envio.programacaoId != null) {
+            @if (envio.programacaoId !== null) {
               <span class="hint">(programação #{{ envio.programacaoId }})</span>
             }
           </td>
@@ -174,7 +174,7 @@
             <button
               mat-icon-button
               matTooltip="Preparar novo envio para esta programação"
-              [disabled]="envio.programacaoId == null"
+              [disabled]="envio.programacaoId === null"
               (click)="reenviar(envio)">
               <mat-icon>replay</mat-icon>
             </button>
