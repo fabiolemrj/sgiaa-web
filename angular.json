@@ -33,7 +33,7 @@
               },
               {
                 "glob": "**/*",
-                "input": "../../../assets/branding",
+                "input": "assets/branding",
                 "output": "/assets/branding"
               }
             ],
@@ -103,7 +103,7 @@
               },
               {
                 "glob": "**/*",
-                "input": "../../../assets/branding",
+                "input": "assets/branding",
                 "output": "/assets/branding"
               }
             ],

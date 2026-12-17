@@ -1,59 +1,67 @@
-# SgiaaWeb
+# SGIAA — Frontend Web
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+Aplicação Angular 20 do SGIAA — Sistema de Gestão de Instrutores e Agenda Acadêmica.
 
-## Development server
+Este repositório foi extraído do monorepo `fabiolemrj/SGIAA`, que permanece como versão de referência.
 
-To start a local development server, run:
+## Estrutura
 
-```bash
-ng serve
+```text
+Dockerfile              # build local/Compose (raiz da solution)
+Dockerfile.render       # build Render (raiz da solution)
+angular.json
+package.json
+assets/branding/        # identidade visual copiada do monorepo
+public/
+src/                    # código Angular
+deploy/docker/
+  nginx.conf
+  nginx.render.conf
+render.yaml
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Requisitos
 
-## Code scaffolding
+- Node.js 24 LTS
+- npm
+- Chrome/Chromium (testes Karma headless)
+- Docker (opcional)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Desenvolvimento
 
-```bash
-ng generate component component-name
+```powershell
+npm ci
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+A aplicação estará disponível em `http://localhost:4200/`. A URL da API é configurada em `src/environments/environment.ts` (desenvolvimento) e `src/environments/environment.prod.ts` (`/api/v1`, relativo para uso com o proxy Nginx).
 
-```bash
-ng generate --help
+## Qualidade e build
+
+```powershell
+npm run lint
+npm run build -- --configuration production
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-## Building
+O build de produção gera `dist/sgiaa-web/browser`.
 
-To build the project run:
+## Docker
 
-```bash
-ng build
+Os Dockerfiles ficam na raiz do repositório:
+
+```powershell
+docker build -f Dockerfile -t sgiaa-web:local .
+docker build -f Dockerfile.render -t sgiaa-web:render .
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- `Dockerfile`: Nginx com `deploy/docker/nginx.conf` (proxy para `api:8080`, uso em Compose).
+- `Dockerfile.render`: template Nginx `deploy/docker/nginx.render.conf` com variáveis `PORT` (padrão `8080`), `API_HOST` (padrão `sgiaa-api`) e `API_PORT` (padrão `10000`).
 
-## Running unit tests
+## Deploy no Render
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+O `render.yaml` define o serviço `sgiaa-web` com `dockerfilePath: ./Dockerfile.render` e escuta na porta indicada por `PORT`.
 
-```bash
-ng test
-```
+## Documentação
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+A documentação funcional, técnica, contrato da API e manuais permanecem no repositório de referência `fabiolemrj/SGIAA` (`docs/`).

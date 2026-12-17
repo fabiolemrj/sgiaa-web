@@ -1,0 +1,20 @@
+name: docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Web image (local)
+        run: docker build -f Dockerfile -t sgiaa-web:ci .
+
+      - name: Build Web image (Render)
+        run: docker build -f Dockerfile.render -t sgiaa-web:render-ci .

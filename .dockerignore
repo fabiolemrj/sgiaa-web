@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+.vs
+.angular
+node_modules
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.md

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sgiaa-web
+    runtime: docker
+    region: ohio
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /
