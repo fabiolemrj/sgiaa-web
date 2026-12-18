@@ -62,6 +62,18 @@ docker build -f Dockerfile.render -t sgiaa-web:render .
 
 O `render.yaml` define o serviço `sgiaa-web` com `dockerfilePath: ./Dockerfile.render` e escuta na porta indicada por `PORT`.
 
+## Manual do usuário
+
+O Manual do Usuário é publicado junto com o frontend em `/manual/index.html` (link na página **Sobre**), gerado com MkDocs Material a partir de `docs/manual` do repositório de referência `fabiolemrj/SGIAA`.
+
+Para atualizar, rode na raiz de `fabiolemrj/SGIAA`:
+
+```powershell
+mkdocs build --strict --site-dir site
+```
+
+E copie o conteúdo de `site/` para `public/manual/` neste repositório.
+
 ## Documentação
 
 A documentação funcional, técnica, contrato da API e manuais permanecem no repositório de referência `fabiolemrj/SGIAA` (`docs/`).

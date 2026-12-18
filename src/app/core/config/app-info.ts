@@ -2,6 +2,7 @@ export const APP_INFO = {
   nome: 'SGIAA',
   descricao: 'Sistema de Gestão de Instrutores e Agenda Acadêmica',
   versao: '1.0.0',
+  manualUsuarioUrl: '/manual/index.html',
   licenca: {
     nome: 'GNU Affero General Public License v3.0',
     identificador: 'AGPL-3.0',

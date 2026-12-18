@@ -1,0 +1,2740 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manual do usuário dos módulos Web e Mobile do SGIAA">
+      
+      
+      
+        <link rel="canonical" href="https://sgiaa-web.onrender.com/plan/plano-separacao-repositorios/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Plano de separação dos repositórios — Backend, Frontend e Mobile - Manual do Usuário — SGIAA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plano-de-separacao-dos-repositorios-backend-frontend-e-mobile" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-header__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual do Usuário — SGIAA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plano de separação dos repositórios — Backend, Frontend e Mobile
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-nav__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Manual do Usuário — SGIAA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do Usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do Usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/sumario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sumário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/primeiro-acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeiro acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfis e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/problemas-comuns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problemas comuns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perguntas frequentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frontend Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/visao-geral-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/instrutores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instrutores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/cursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/modulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/disciplinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/ambientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/turmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turmas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/periodos-letivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Períodos Letivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/feriados-recessos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feriados/Recessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/reorganizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorganização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comunicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/sobre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/visao-geral-mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/login-e-inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Login e Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/cadastros-consulta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta de cadastros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/sobre-e-licenca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre e licença
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/solucao-problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/assets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governança
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governança
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/matriz-rastreabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/publicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publicação e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/assets/checklist-capturas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de capturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/_template-secao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template de seção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivos-e-nao-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivos e não objetivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Objetivos e não objetivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Objetivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-nao-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Não objetivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-premissas-e-decisoes-propostas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Premissas e decisões propostas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inventario-atual-e-destino-dos-arquivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inventário atual e destino dos arquivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inventário atual e destino dos arquivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-mapa-de-origem-destino" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Mapa de origem → destino
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-acoplamentos-atuais-a-resolver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Acoplamentos atuais a resolver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-arquitetura-alvo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Arquitetura alvo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Arquitetura alvo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-estrutura-proposta-sgiaa-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Estrutura proposta — sgiaa-api
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-estrutura-proposta-sgiaa-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Estrutura proposta — sgiaa-web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-estrutura-proposta-sgiaa-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Estrutura proposta — sgiaa-mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-estrategia-de-replicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Estratégia de replicação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Estratégia de replicação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-opcao-recomendada-preservar-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Opção recomendada — preservar histórico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-opcao-alternativa-snapshot-sem-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Opção alternativa — snapshot sem histórico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-ajustes-e-validacao-por-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Ajustes e validação por repositório
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Ajustes e validação por repositório">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-backend-sgiaa-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Backend (sgiaa-api)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-frontend-sgiaa-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Frontend (sgiaa-web)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-mobile-sgiaa-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Mobile (sgiaa-mobile)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-configuracao-entre-repositorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Configuração entre repositórios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-plano-de-execucao-fases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Plano de execução (fases)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-checklist-de-validacao-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Checklist de validação final
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-riscos-e-mitigacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Riscos e mitigação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Rollback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-decisoes-abertas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Decisões abertas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="plano-de-separacao-dos-repositorios-backend-frontend-e-mobile">Plano de separação dos repositórios — Backend, Frontend e Mobile<a class="headerlink" href="#plano-de-separacao-dos-repositorios-backend-frontend-e-mobile" title="Permanent link">&para;</a></h1>
+<p><strong>Versão:</strong> 1.1 (implementado)
+<strong>Data:</strong> 2026-12-17
+<strong>Status:</strong> Implementado — repositórios <code>fabiolemrj/sgiaa-api</code>, <code>fabiolemrj/sgiaa-web</code> e <code>fabiolemrj/sgiaa-mobile</code> criados e publicados; monorepo mantido como legado.
+<strong>Relacionado:</strong> <a href="../../deployment/render/"><code>docs/deployment/render.md</code></a>, <a href="../../deployment/render-manual/"><code>docs/deployment/render-manual.md</code></a>, <a href="../../deployment/implantacao/"><code>docs/deployment/implantacao.md</code></a>, ADR-001.</p>
+<p>Este plano descreve a replicação do repositório atual <code>fabiolemrj/SGIAA</code> em três repositórios independentes — backend, frontend e mobile — cada um com sua própria solution/workspace, histórico de CI/CD e projeto no GitHub. O repositório atual <strong>será mantido</strong> como versão de referência (monolito legado).</p>
+<hr />
+<h2 id="1-objetivos-e-nao-objetivos">1. Objetivos e não objetivos<a class="headerlink" href="#1-objetivos-e-nao-objetivos" title="Permanent link">&para;</a></h2>
+<h3 id="11-objetivos">1.1 Objetivos<a class="headerlink" href="#11-objetivos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Separar o SGIAA em três repositórios GitHub independentes:</li>
+<li><strong>Backend:</strong> <code>fabiolemrj/sgiaa-api</code> (ou <code>sgiaa-backend</code>) — solução .NET com <code>SGIAA.sln</code>, projetos de domínio, aplicação, infraestrutura, API e testes.</li>
+<li><strong>Frontend:</strong> <code>fabiolemrj/sgiaa-web</code> — workspace Angular autônomo (<code>package.json</code>, <code>angular.json</code>, <code>src/</code>).</li>
+<li><strong>Mobile:</strong> <code>fabiolemrj/sgiaa-mobile</code> — solução <code>SGIAA.Mobile.sln</code> com o projeto .NET MAUI.</li>
+<li>Cada repositório deve compilar, testar e publicar de forma autônoma, sem referências a caminhos do monorepo.</li>
+<li>Preservar rastreabilidade: histórico Git relevante (ou snapshot versionado), tags de release e compatibilidade da API (<code>/api/v1</code>).</li>
+<li>Manter o repositório atual <code>fabiolemrj/SGIAA</code> intacto como versão legada (código, documentação, site MkDocs e deploy existente), sem novas funcionalidades.</li>
+</ul>
+<h3 id="12-nao-objetivos">1.2 Não objetivos<a class="headerlink" href="#12-nao-objetivos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Não reescrever regras de negócio, contratos de API ou comportamento da aplicação nesta etapa.</li>
+<li>Não dividir a documentação (<code>docs/</code>) nem o site MkDocs em um repositório próprio agora (permanecem no repositório legado <code>SGIAA</code>).</li>
+<li>Não unificar o deploy dos três repositórios em um único pipeline.</li>
+<li>Não alterar a stack ou versões (ADR-001: .NET 10, Angular 20/Node 24, MySQL 8.4, MAUI 10).</li>
+</ul>
+<hr />
+<h2 id="2-premissas-e-decisoes-propostas">2. Premissas e decisões propostas<a class="headerlink" href="#2-premissas-e-decisoes-propostas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Decisão proposta</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nomes dos repositórios</td>
+<td><code>sgiaa-api</code>, <code>sgiaa-web</code>, <code>sgiaa-mobile</code></td>
+<td>Alinhados aos nomes dos serviços Render (<code>sgiaa-api</code>, <code>sgiaa-web</code>). Confirmar antes de criar.</td>
+</tr>
+<tr>
+<td>Repositório legado</td>
+<td><code>fabiolemrj/SGIAA</code> permanece no ar, mantido como versão atual</td>
+<td>Após validação, receber aviso no README e, opcionalmente, ser arquivado no GitHub (somente leitura).</td>
+</tr>
+<tr>
+<td>Preservação de histórico</td>
+<td>Recomendado: extrair histórico por <code>git filter-repo</code></td>
+<td>Alternativa mais simples: replicação por snapshot (sem histórico) — ver §3.2.</td>
+</tr>
+<tr>
+<td>Solution do backend</td>
+<td><code>SGIAA.sln</code> na raiz do <code>sgiaa-api</code>, contendo apenas backend + testes</td>
+<td>O <code>SGIAA.sln</code> atual já inclui somente backend e testes.</td>
+</tr>
+<tr>
+<td>Solution do frontend</td>
+<td>Workspace Angular na raiz do <code>sgiaa-web</code> (não há <code>.sln</code>)</td>
+<td>O equivalente à solution é o workspace <code>package.json</code>/<code>angular.json</code>.</td>
+</tr>
+<tr>
+<td>Solution do mobile</td>
+<td><code>SGIAA.Mobile.sln</code> na raiz do <code>sgiaa-mobile</code></td>
+<td>O mobile já possui solution própria.</td>
+</tr>
+<tr>
+<td>Dockerfiles</td>
+<td>Todos os Dockerfiles ficam na raiz da solution/workspace de cada repositório</td>
+<td><code>sgiaa-api/Dockerfile</code>; <code>sgiaa-web/Dockerfile</code> (local/Compose) e <code>sgiaa-web/Dockerfile.render</code> (Render); <code>sgiaa-mobile</code> não usa Docker. Evita divergência com cópias em <code>deploy/docker/</code>.</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>Render (Blueprint ou manual) por repositório; GHCR/SSH legado permanece apenas no repositório <code>SGIAA</code></td>
+<td>O <code>deploy.yml</code> atual publica API e Web juntos; deve ser dividido ou substituído pelo deploy do Render.</td>
+</tr>
+<tr>
+<td>Documentação</td>
+<td>Permanece no repositório <code>SGIAA</code></td>
+<td>Links e URLs dos novos repositórios serão atualizados na documentação legada.</td>
+</tr>
+<tr>
+<td>Licença</td>
+<td>Copiar <code>LICENSE.txt</code> (AGPL-3.0) para cada novo repositório</td>
+<td>Obrigatório para preservar a licença.</td>
+</tr>
+<tr>
+<td>Segredos</td>
+<td>Nunca replicar <code>.env</code>, <code>senha.txt</code> ou credenciais</td>
+<td>Remover <code>senha.txt</code>, rotacionar credenciais e revisar <code>.env.example</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-inventario-atual-e-destino-dos-arquivos">3. Inventário atual e destino dos arquivos<a class="headerlink" href="#3-inventario-atual-e-destino-dos-arquivos" title="Permanent link">&para;</a></h2>
+<h3 id="31-mapa-de-origem-destino">3.1 Mapa de origem → destino<a class="headerlink" href="#31-mapa-de-origem-destino" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Origem no monorepo</th>
+<th>Repositório de destino</th>
+<th>Caminho de destino</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/backend/SGIAA.Domain/</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>src/SGIAA.Domain/</code></td>
+</tr>
+<tr>
+<td><code>src/backend/SGIAA.Application/</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>src/SGIAA.Application/</code></td>
+</tr>
+<tr>
+<td><code>src/backend/SGIAA.Infrastructure/</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>src/SGIAA.Infrastructure/</code></td>
+</tr>
+<tr>
+<td><code>src/backend/SGIAA.Api/</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>src/SGIAA.Api/</code></td>
+</tr>
+<tr>
+<td><code>tests/SGIAA.*.Tests/</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>tests/SGIAA.*.Tests/</code></td>
+</tr>
+<tr>
+<td><code>SGIAA.sln</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>SGIAA.sln</code> (ajustar caminhos dos projetos)</td>
+</tr>
+<tr>
+<td><code>Dockerfile</code> / <code>deploy/docker/backend.Dockerfile</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>Dockerfile</code> (canônico na raiz)</td>
+</tr>
+<tr>
+<td><code>deploy/docker/backend-entrypoint.sh</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>deploy/docker/backend-entrypoint.sh</code></td>
+</tr>
+<tr>
+<td><code>deploy/scripts/seed-demo.ps1</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>deploy/scripts/seed-demo.ps1</code></td>
+</tr>
+<tr>
+<td><code>docker-compose.yml</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>docker-compose.yml</code> reduzido (serviços <code>mysql</code> + <code>api</code>)</td>
+</tr>
+<tr>
+<td><code>render.yaml</code> (serviços MySQL/API)</td>
+<td><code>sgiaa-api</code></td>
+<td><code>render.yaml</code> (somente <code>sgiaa-mysql</code> + <code>sgiaa-api</code>)</td>
+</tr>
+<tr>
+<td><code>.env.example</code> (variáveis de API/MySQL)</td>
+<td><code>sgiaa-api</code></td>
+<td><code>.env.example</code> reduzido</td>
+</tr>
+<tr>
+<td><code>.github/workflows/backend.yml</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>.github/workflows/backend.yml</code> (sem prefixos <code>src/backend</code>)</td>
+</tr>
+<tr>
+<td><code>.github/workflows/docker.yml</code> (parte da API)</td>
+<td><code>sgiaa-api</code></td>
+<td><code>.github/workflows/docker.yml</code></td>
+</tr>
+<tr>
+<td><code>.github/workflows/deploy.yml</code> (parte da API)</td>
+<td><code>sgiaa-api</code></td>
+<td><code>.github/workflows/deploy.yml</code> (ou substituído por deploy Render)</td>
+</tr>
+<tr>
+<td><code>global.json</code></td>
+<td><code>sgiaa-api</code></td>
+<td><code>global.json</code></td>
+</tr>
+<tr>
+<td><code>src/web/sgiaa-web/</code></td>
+<td><code>sgiaa-web</code></td>
+<td>raiz do repositório</td>
+</tr>
+<tr>
+<td><code>assets/branding/</code></td>
+<td><code>sgiaa-web</code></td>
+<td><code>assets/branding/</code> (ajustar <code>angular.json</code> e Dockerfile)</td>
+</tr>
+<tr>
+<td><code>deploy/docker/frontend.Dockerfile</code></td>
+<td><code>sgiaa-web</code></td>
+<td><code>Dockerfile</code> (raiz da solution)</td>
+</tr>
+<tr>
+<td><code>deploy/docker/frontend.render.Dockerfile</code></td>
+<td><code>sgiaa-web</code></td>
+<td><code>Dockerfile.render</code> (raiz da solution)</td>
+</tr>
+<tr>
+<td><code>deploy/docker/nginx.conf</code> / <code>nginx.render.conf</code></td>
+<td><code>sgiaa-web</code></td>
+<td><code>deploy/docker/nginx.conf</code> / <code>nginx.render.conf</code></td>
+</tr>
+<tr>
+<td><code>render.yaml</code> (serviço Web)</td>
+<td><code>sgiaa-web</code></td>
+<td><code>render.yaml</code> (somente <code>sgiaa-web</code>)</td>
+</tr>
+<tr>
+<td><code>docker-compose.yml</code> (parte Web)</td>
+<td><code>sgiaa-web</code></td>
+<td><code>docker-compose.yml</code> próprio (opcional)</td>
+</tr>
+<tr>
+<td><code>.github/workflows/frontend.yml</code></td>
+<td><code>sgiaa-web</code></td>
+<td><code>.github/workflows/frontend.yml</code> (sem prefixos <code>src/web/sgiaa-web</code>)</td>
+</tr>
+<tr>
+<td><code>.github/workflows/docker.yml</code> (parte Web)</td>
+<td><code>sgiaa-web</code></td>
+<td><code>.github/workflows/docker.yml</code></td>
+</tr>
+<tr>
+<td><code>src/mobile/SGIAA.Mobile.sln</code></td>
+<td><code>sgiaa-mobile</code></td>
+<td><code>SGIAA.Mobile.sln</code> (ajustar caminho)</td>
+</tr>
+<tr>
+<td><code>src/mobile/SGIAA.Mobile/</code></td>
+<td><code>sgiaa-mobile</code></td>
+<td><code>src/SGIAA.Mobile/</code></td>
+</tr>
+<tr>
+<td><code>Resources/</code> (branding já embutido)</td>
+<td><code>sgiaa-mobile</code></td>
+<td><code>src/SGIAA.Mobile/Resources/</code></td>
+</tr>
+<tr>
+<td><code>global.json</code></td>
+<td><code>sgiaa-mobile</code></td>
+<td><code>global.json</code></td>
+</tr>
+<tr>
+<td><code>.github/workflows/mobile.yml</code> (novo)</td>
+<td><code>sgiaa-mobile</code></td>
+<td><code>.github/workflows/mobile.yml</code></td>
+</tr>
+<tr>
+<td><code>docs/</code>, <code>mkdocs.yml</code>, <code>.github/workflows/manual.yml</code></td>
+<td><code>SGIAA</code> (legado)</td>
+<td>permanecem inalterados</td>
+</tr>
+<tr>
+<td><code>senha.txt</code>, <code>.env</code></td>
+<td>—</td>
+<td><strong>não replicar</strong>; remover <code>senha.txt</code> e rotacionar credenciais</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-acoplamentos-atuais-a-resolver">3.2 Acoplamentos atuais a resolver<a class="headerlink" href="#32-acoplamentos-atuais-a-resolver" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Acoplamento</th>
+<th>Situação atual</th>
+<th>Ação na separação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branding Web</td>
+<td><code>angular.json</code> usa <code>input: "../../../assets/branding"</code>; Dockerfiles copiam <code>assets/branding</code></td>
+<td>Copiar <code>assets/branding</code> para o repositório <code>sgiaa-web</code> (ex.: <code>public/assets/branding</code> ou <code>assets/branding</code>) e ajustar <code>angular.json</code> e Dockerfiles para caminhos relativos à raiz do workspace.</td>
+</tr>
+<tr>
+<td>Branding Mobile</td>
+<td>Ícones/splash já estão em <code>Resources/</code> derivados de <code>assets/branding</code></td>
+<td>Manter em <code>Resources/</code>; registrar a origem e o procedimento de atualização.</td>
+</tr>
+<tr>
+<td>URL da API no Mobile</td>
+<td><code>ApiConfig.cs</code> com <code>localhost</code> e <code>10.0.2.2</code></td>
+<td>Tornar configurável por build/ambiente e definir a URL HTTPS de produção (PT-08).</td>
+</tr>
+<tr>
+<td>URL da API no Web</td>
+<td><code>environment.prod.ts</code> usa <code>/api/v1</code> relativo</td>
+<td>Manter relativo no Web com proxy Nginx; em desenvolvimento local, configurar proxy ou <code>environment.ts</code>.</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td><code>Cors__Origins__0</code> no backend aponta para o domínio do Web</td>
+<td>Configurar no <code>sgiaa-api</code> a URL pública do <code>sgiaa-web</code>.</td>
+</tr>
+<tr>
+<td>Rede privada Render</td>
+<td><code>sgiaa-web</code> → <code>sgiaa-api</code> via <code>API_HOST</code>/<code>API_PORT</code></td>
+<td>Serviços continuam na mesma conta/região Render; validar após criar os repositórios.</td>
+</tr>
+<tr>
+<td>Contrato da API</td>
+<td><code>docs/api/contrato-api.md</code> no monorepo</td>
+<td>Permanece no repositório legado; versionar API (<code>/api/v1</code>) e registrar matriz de compatibilidade entre versões dos três repositórios.</td>
+</tr>
+<tr>
+<td>Workflows</td>
+<td>Triggers disparam em qualquer push do monorepo</td>
+<td>Cada workflow passa a rodar apenas no repositório do componente, sem <code>working-directory</code>/prefixos do monorepo.</td>
+</tr>
+<tr>
+<td>Deploy GHCR/SSH</td>
+<td><code>deploy.yml</code> publica <code>sgiaa-api</code> e <code>sgiaa-web</code> juntos</td>
+<td>Dividir por repositório ou substituir pelo deploy Render de cada repositório; manter o legado intacto no <code>SGIAA</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-arquitetura-alvo">4. Arquitetura alvo<a class="headerlink" href="#4-arquitetura-alvo" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">fabiolemrj/SGIAA                 (legado, mantido; docs + MkDocs + referência)
+fabiolemrj/sgiaa-api             (backend .NET 10 + testes + Docker + Render API/MySQL)
+fabiolemrj/sgiaa-web             (frontend Angular 20 + Nginx + Docker + Render Web)
+fabiolemrj/sgiaa-mobile          (.NET MAUI + solution própria + CI de build)
+</code></pre>
+<h3 id="41-estrutura-proposta-sgiaa-api">4.1 Estrutura proposta — <code>sgiaa-api</code><a class="headerlink" href="#41-estrutura-proposta-sgiaa-api" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">sgiaa-api/
+├── SGIAA.sln
+├── global.json
+├── Dockerfile                  # canônico (baseado no Dockerfile atual da raiz)
+├── docker-compose.yml          # mysql + api
+├── render.yaml                 # sgiaa-mysql + sgiaa-api
+├── .env.example
+├── .dockerignore
+├── .gitignore
+├── .editorconfig
+├── LICENSE.txt
+├── deploy/
+│   ├── docker/backend-entrypoint.sh
+│   └── scripts/seed-demo.ps1
+├── src/
+│   ├── SGIAA.Domain/
+│   ├── SGIAA.Application/
+│   ├── SGIAA.Infrastructure/
+│   └── SGIAA.Api/
+├── tests/
+│   ├── SGIAA.Domain.Tests/
+│   ├── SGIAA.Application.Tests/
+│   ├── SGIAA.Infrastructure.Tests/
+│   └── SGIAA.Api.Tests/
+└── .github/workflows/
+    ├── backend.yml
+    ├── docker.yml
+    └── deploy.yml
+</code></pre>
+<h3 id="42-estrutura-proposta-sgiaa-web">4.2 Estrutura proposta — <code>sgiaa-web</code><a class="headerlink" href="#42-estrutura-proposta-sgiaa-web" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">sgiaa-web/
+├── package.json
+├── package-lock.json
+├── angular.json
+├── tsconfig*.json
+├── eslint.config.js
+├── .editorconfig
+├── .gitignore
+├── LICENSE.txt
+├── README.md
+├── Dockerfile                  # build local/Compose (raiz da solution)
+├── Dockerfile.render           # build Render (raiz da solution)
+├── assets/branding/            # cópia da identidade visual
+├── public/
+├── src/                        # código Angular (ex-src/web/sgiaa-web/src)
+├── deploy/
+│   └── docker/
+│       ├── nginx.conf
+│       └── nginx.render.conf
+├── render.yaml                 # sgiaa-web (dockerfilePath: ./Dockerfile.render)
+└── .github/workflows/
+    ├── frontend.yml
+    └── docker.yml
+</code></pre>
+<h3 id="43-estrutura-proposta-sgiaa-mobile">4.3 Estrutura proposta — <code>sgiaa-mobile</code><a class="headerlink" href="#43-estrutura-proposta-sgiaa-mobile" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">sgiaa-mobile/
+├── SGIAA.Mobile.sln
+├── global.json
+├── .gitignore
+├── LICENSE.txt
+├── README.md
+├── src/
+│   └── SGIAA.Mobile/
+│       ├── SGIAA.Mobile.csproj
+│       ├── Services/ApiConfig.cs
+│       ├── Resources/          # ícones, splash, fontes
+│       └── ...
+└── .github/workflows/
+    └── mobile.yml
+</code></pre>
+<hr />
+<h2 id="5-estrategia-de-replicacao">5. Estratégia de replicação<a class="headerlink" href="#5-estrategia-de-replicacao" title="Permanent link">&para;</a></h2>
+<p>O processo de replicação é o mesmo para os três repositórios e será executado como um <strong>playbook</strong> repetível:</p>
+<ol>
+<li>Criar o repositório vazio no GitHub (privado ou público, conforme decisão), com branch <code>main</code> e proteção de branch.</li>
+<li>Extrair o conteúdo do monorepo (<code>git filter-repo</code> para preservar histórico ou cópia por snapshot — §5.1/§5.2).</li>
+<li>Reorganizar os caminhos conforme §4.</li>
+<li>Copiar arquivos de governança (<code>.gitignore</code>, <code>.editorconfig</code>, <code>LICENSE.txt</code>, <code>README.md</code> próprio).</li>
+<li>Ajustar referências internas (solution, <code>ProjectReference</code>, <code>angular.json</code>, Dockerfiles, workflows).</li>
+<li>Validar localmente com os comandos de §6.</li>
+<li>Publicar o repositório no GitHub e executar o workflow de CI.</li>
+<li>Configurar o deploy (Render) e os segredos no painel.</li>
+<li>Registrar a release <code>v1.0.0</code> e a matriz de compatibilidade em <code>docs/</code>.</li>
+</ol>
+<h3 id="51-opcao-recomendada-preservar-historico">5.1 Opção recomendada — preservar histórico<a class="headerlink" href="#51-opcao-recomendada-preservar-historico" title="Permanent link">&para;</a></h3>
+<p>Requer <code>git filter-repo</code> (<code>pip install git-filter-repo</code>). Executar sempre em um clone novo, nunca no monorepo de trabalho.</p>
+<p>Exemplo para o backend:</p>
+<pre><code class="language-powershell">git clone https://github.com/fabiolemrj/SGIAA.git sgiaa-api
+cd sgiaa-api
+git filter-repo `
+  --path src/backend `
+  --path tests `
+  --path Dockerfile `
+  --path deploy/docker/backend-entrypoint.sh `
+  --path deploy/docker/backend.Dockerfile `
+  --path deploy/scripts/seed-demo.ps1 `
+  --path global.json `
+  --path .gitignore `
+  --path .dockerignore `
+  --path LICENSE.txt `
+  --path .github/workflows/backend.yml `
+  --path-rename src/backend/:src/ `
+  --path-rename deploy/docker/backend.Dockerfile:Dockerfile
+</code></pre>
+<blockquote>
+<p>Após o filtro, revisar <code>SGIAA.sln</code> e os <code>ProjectReference</code> dos projetos de teste (o <code>src/backend/</code> foi renomeado para <code>src/</code>). No repositório de destino, <code>src/SGIAA.Api/SGIAA.Api.csproj</code> referencia <code>..\SGIAA.Application\...</code> e <code>..\SGIAA.Infrastructure\...</code> — os caminhos relativos continuam válidos. Os testes referenciam <code>..\..\src\backend\...</code> e devem ser ajustados para <code>..\..\src\...</code>.</p>
+</blockquote>
+<p>Exemplo para o frontend e mobile:</p>
+<pre><code class="language-powershell">git clone https://github.com/fabiolemrj/SGIAA.git sgiaa-web
+cd sgiaa-web
+git filter-repo `
+  --path src/web/sgiaa-web `
+  --path assets/branding `
+  --path deploy/docker/frontend.Dockerfile `
+  --path deploy/docker/frontend.render.Dockerfile `
+  --path deploy/docker/nginx.conf `
+  --path deploy/docker/nginx.render.conf `
+  --path .github/workflows/frontend.yml `
+  --path .gitignore `
+  --path .editorconfig `
+  --path LICENSE.txt `
+  --path-rename src/web/sgiaa-web/: `
+  --path-rename deploy/docker/frontend.Dockerfile:Dockerfile `
+  --path-rename deploy/docker/frontend.render.Dockerfile:Dockerfile.render
+</code></pre>
+<pre><code class="language-powershell">git clone https://github.com/fabiolemrj/SGIAA.git sgiaa-mobile
+cd sgiaa-mobile
+git filter-repo `
+  --path src/mobile `
+  --path global.json `
+  --path .gitignore `
+  --path LICENSE.txt `
+  --path-rename src/mobile/SGIAA.Mobile.sln:SGIAA.Mobile.sln `
+  --path-rename src/mobile/SGIAA.Mobile/:src/SGIAA.Mobile/
+</code></pre>
+<p>Depois do filtro, adicionar manualmente os arquivos que não existiam no monorepo (ex.: <code>README.md</code> próprio, <code>.github/workflows/mobile.yml</code>, <code>render.yaml</code> reduzido, <code>docker-compose.yml</code> por repositório) e remover arquivos que não se aplicam ao componente.</p>
+<h3 id="52-opcao-alternativa-snapshot-sem-historico">5.2 Opção alternativa — snapshot sem histórico<a class="headerlink" href="#52-opcao-alternativa-snapshot-sem-historico" title="Permanent link">&para;</a></h3>
+<p>Se a prioridade for velocidade e a perda de histórico for aceitável:</p>
+<ol>
+<li>Copiar apenas as pastas/arquivos do mapa §3.1 para um diretório novo.</li>
+<li>Executar <code>git init</code>, criar o commit inicial <code>feat: importar versão inicial do SGIAA (monolito vX.Y.Z)</code> e apontar <code>origin</code> para o novo repositório.</li>
+<li>Registrar no README do novo repositório o commit/tag do monorepo que deu origem ao snapshot.</li>
+</ol>
+<p>Recomendação: usar §5.1 para backend e banco de código; se o volume do histórico causar problemas no <code>filter-repo</code>, usar §5.2 para o frontend/mobile.</p>
+<hr />
+<h2 id="6-ajustes-e-validacao-por-repositorio">6. Ajustes e validação por repositório<a class="headerlink" href="#6-ajustes-e-validacao-por-repositorio" title="Permanent link">&para;</a></h2>
+<h3 id="61-backend-sgiaa-api">6.1 Backend (<code>sgiaa-api</code>)<a class="headerlink" href="#61-backend-sgiaa-api" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Ajustar <code>SGIAA.sln</code> e <code>tests/*.csproj</code> para os novos caminhos.</li>
+<li>[ ] Remover a cópia duplicada de Dockerfile: manter somente <code>Dockerfile</code> na raiz.</li>
+<li>[ ] Ajustar <code>.dockerignore</code> (sem referências a <code>docs</code>, <code>tests</code>, <code>node_modules</code>, etc. desnecessárias; manter exclusão de <code>.env</code>).</li>
+<li>[ ] Reduzir <code>docker-compose.yml</code> para <code>mysql</code> + <code>api</code>; manter health checks e volume <code>mysql-data</code>.</li>
+<li>[ ] Reduzir <code>render.yaml</code> para <code>sgiaa-mysql</code> + <code>sgiaa-api</code>, com <code>dockerfilePath: ./Dockerfile</code> e <code>dockerContext: .</code>.</li>
+<li>[ ] Remover do <code>.env.example</code> variáveis exclusivas de Web e credenciais reais/fracas.</li>
+<li>[ ] Ajustar <code>.github/workflows/backend.yml</code>:</li>
+<li><code>dotnet restore</code>/<code>build</code>/<code>test</code> na raiz do repositório;</li>
+<li>publish de <code>src/SGIAA.Api/SGIAA.Api.csproj</code>.</li>
+<li>[ ] Ajustar/decidir workflow de deploy (Render ou GHCR/SSH).</li>
+<li>[ ] Copiar <code>LICENSE.txt</code>, <code>.editorconfig</code>, <code>global.json</code>.</li>
+<li>[ ] <strong>Não copiar</strong> <code>senha.txt</code>, <code>.env</code>, <code>docs/</code>, <code>src/web</code>, <code>src/mobile</code>.</li>
+</ul>
+<p>Validação mínima:</p>
+<pre><code class="language-powershell">dotnet restore
+dotnet build --configuration Release --no-restore
+dotnet test --configuration Release --no-build
+dotnet publish src/SGIAA.Api/SGIAA.Api.csproj --configuration Release --no-restore --output artifacts/api /p:UseAppHost=false
+docker build -f Dockerfile -t sgiaa-api:local .
+</code></pre>
+<p>Critérios de aceite:</p>
+<ul>
+<li><code>GET /health</code> retorna 200 com MySQL disponível.</li>
+<li><code>dotnet SGIAA.Api.dll migrate</code> executa com código 0.</li>
+<li>Imagem Docker sobe com <code>PORT</code> padrão (8080) e com <code>PORT</code> do Render (10000).</li>
+</ul>
+<h3 id="62-frontend-sgiaa-web">6.2 Frontend (<code>sgiaa-web</code>)<a class="headerlink" href="#62-frontend-sgiaa-web" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Mover o workspace Angular para a raiz do repositório.</li>
+<li>[ ] Copiar <code>assets/branding</code> e ajustar as entradas de assets do <code>angular.json</code> (<code>build</code> e <code>test</code>) para o novo caminho.</li>
+<li>[ ] Manter os Dockerfiles na raiz da solution: <code>Dockerfile</code> (local/Compose) e <code>Dockerfile.render</code> (Render).</li>
+<li>[ ] Ajustar Dockerfiles: contexto passa a ser a raiz do <code>sgiaa-web</code>; remover as cópias de <code>src/web/sgiaa-web</code> e <code>assets/branding</code> com caminhos do monorepo; referenciar <code>deploy/docker/nginx.conf</code> / <code>nginx.render.conf</code>.</li>
+<li>[ ] Ajustar <code>.github/workflows/frontend.yml</code>: remover <code>working-directory: src/web/sgiaa-web</code> e <code>cache-dependency-path</code> antigo.</li>
+<li>[ ] Copiar/adaptar <code>deploy/docker/nginx.conf</code> e <code>nginx.render.conf</code>.</li>
+<li>[ ] Criar <code>render.yaml</code> apenas com o serviço <code>sgiaa-web</code>, usando <code>dockerfilePath: ./Dockerfile.render</code>.</li>
+<li>[ ] Definir <code>README.md</code> com comandos de execução, build e variáveis (<code>API_HOST</code>, <code>API_PORT</code>).</li>
+<li>[ ] Validar se <code>environment.prod.ts</code> continua com <code>apiUrl: '/api/v1'</code>.</li>
+<li>[ ] Opcional: <code>docker-compose.yml</code> para subir somente o Web (proxy para a API via <code>API_HOST</code>/<code>API_PORT</code>).</li>
+</ul>
+<p>Validação mínima:</p>
+<pre><code class="language-powershell">npm ci
+npm run lint
+npm run build -- --configuration production
+npm test -- --watch=false --browsers=ChromeHeadless
+docker build -f Dockerfile -t sgiaa-web:local .
+docker build -f Dockerfile.render -t sgiaa-web:render .
+</code></pre>
+<p>Critérios de aceite:</p>
+<ul>
+<li>Build de produção gera <code>dist/sgiaa-web/browser</code>.</li>
+<li>SPA fallback e proxy <code>/api/</code> funcionam no container Nginx.</li>
+<li>Assets de branding carregam em <code>/assets/branding</code>.</li>
+</ul>
+<h3 id="63-mobile-sgiaa-mobile">6.3 Mobile (<code>sgiaa-mobile</code>)<a class="headerlink" href="#63-mobile-sgiaa-mobile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[ ] Manter <code>SGIAA.Mobile.sln</code> na raiz e o projeto em <code>src/SGIAA.Mobile</code>.</li>
+<li>[ ] Ajustar o caminho do projeto na solution.</li>
+<li>[ ] Revisar <code>Resources/</code> (ícones/splash derivados de <code>assets/branding</code>).</li>
+<li>[ ] Tornar a URL da API configurável (MSBuild property/constante por configuração), definindo a URL HTTPS de produção (PT-08).</li>
+<li>[ ] Criar <code>.github/workflows/mobile.yml</code> com build para os alvos suportados (ex.: Android no Linux; Windows no Windows runner; iOS/MacCatalyst conforme disponibilidade).</li>
+<li>[ ] Copiar <code>global.json</code>, <code>.gitignore</code>, <code>LICENSE.txt</code>.</li>
+<li>[ ] Definir processo de versionamento (<code>ApplicationDisplayVersion</code>/<code>ApplicationVersion</code>) e release de artefatos.</li>
+</ul>
+<p>Validação mínima:</p>
+<pre><code class="language-powershell">dotnet workload restore src/SGIAA.Mobile/SGIAA.Mobile.csproj
+dotnet build SGIAA.Mobile.sln -f net10.0-windows10.0.19041.0
+dotnet build src/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Debug
+</code></pre>
+<p>Critérios de aceite:</p>
+<ul>
+<li>Solution compila de forma independente, sem referências ao monorepo.</li>
+<li>App autentica e consulta a API na URL configurada.</li>
+</ul>
+<hr />
+<h2 id="7-configuracao-entre-repositorios">7. Configuração entre repositórios<a class="headerlink" href="#7-configuracao-entre-repositorios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Ponto</th>
+<th>Responsável</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL pública da API</td>
+<td><code>sgiaa-api</code> + Render</td>
+<td>Manter <code>https://sgiaa-api.onrender.com</code> ou domínio próprio; registrar em documentação e configuração do Mobile.</td>
+</tr>
+<tr>
+<td>CORS</td>
+<td><code>sgiaa-api</code></td>
+<td><code>Cors__Origins__0</code> = URL pública do <code>sgiaa-web</code>.</td>
+</tr>
+<tr>
+<td>Proxy <code>/api/</code></td>
+<td><code>sgiaa-web</code></td>
+<td><code>API_HOST=sgiaa-api</code>, <code>API_PORT=10000</code> (ou porta efetiva da API no Render).</td>
+</tr>
+<tr>
+<td>Rede privada Render</td>
+<td>Ambos</td>
+<td>Serviços na mesma conta/região; se os repositórios forem implantados em contas diferentes, usar a URL pública HTTPS da API.</td>
+</tr>
+<tr>
+<td>Contrato da API</td>
+<td><code>SGIAA</code> (docs)</td>
+<td>Versionar <code>/api/v1</code>; registrar mudanças incompatíveis e matriz de compatibilidade Web/Mobile × API.</td>
+</tr>
+<tr>
+<td>Branding</td>
+<td><code>SGIAA</code> (origem) → <code>sgiaa-web</code>/<code>sgiaa-mobile</code></td>
+<td>Copiar e registrar data/origem; atualização manual sincronizada entre os repositórios.</td>
+</tr>
+<tr>
+<td>Segredos</td>
+<td>Cada repositório/serviço</td>
+<td>GitHub Secrets e variáveis Render; nunca versionar.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-plano-de-execucao-fases">8. Plano de execução (fases)<a class="headerlink" href="#8-plano-de-execucao-fases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Entregável</th>
+<th>Critério de conclusão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0. Preparação</td>
+<td>Nomes e visibilidade definidos; <code>SGIAA</code> etiquetado (<code>v1.0.0-monolito</code>); <code>senha.txt</code> removido e credenciais rotacionadas; inventário de segredos/variáveis</td>
+<td>Decisões registradas; tag criada; credenciais novas configuradas</td>
+</tr>
+<tr>
+<td>1. Replicação</td>
+<td>Três repositórios criados e populados (§5)</td>
+<td>Push inicial em <code>main</code> nos três repositórios</td>
+</tr>
+<tr>
+<td>2. Reestruturação</td>
+<td>Caminhos, solutions, Dockerfiles, workflows e configs ajustados por repositório (§6)</td>
+<td>Builds locais passando nos três repositórios</td>
+</tr>
+<tr>
+<td>3. CI</td>
+<td>Workflows próprios verdes em <code>push</code>/<code>pull_request</code></td>
+<td>Checks obrigatórios configurados em cada repositório</td>
+</tr>
+<tr>
+<td>4. Homologação Render</td>
+<td>Serviços <code>sgiaa-mysql</code>, <code>sgiaa-api</code> e <code>sgiaa-web</code> implantados a partir dos novos repositórios; Mobile apontando para a API de homologação</td>
+<td><code>/health</code> 200; Web 200; login e <code>/api/v1</code> funcionando; app autenticando</td>
+</tr>
+<tr>
+<td>5. Cutover</td>
+<td>Releases <code>v1.0.0</code> dos três repositórios; README do <code>SGIAA</code> aponta para os novos repositórios; documentação atualizada</td>
+<td>Checklist §9 100%</td>
+</tr>
+<tr>
+<td>6. Pós-cutover</td>
+<td><code>SGIAA</code> arquivado (ou congelado); monitoramento de drift de branding/contrato; backlog de evolução separado por repositório</td>
+<td>Repositório legado sem novos commits de feature; releases independentes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="9-checklist-de-validacao-final">9. Checklist de validação final<a class="headerlink" href="#9-checklist-de-validacao-final" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[ ] <code>sgiaa-api</code>: build, testes e publish passam; Docker build OK; <code>/health</code> 200; migrations OK.</li>
+<li>[ ] <code>sgiaa-web</code>: <code>npm ci</code>, lint, build de produção e testes passam; Docker build OK; proxy <code>/api/</code> OK.</li>
+<li>[ ] <code>sgiaa-mobile</code>: solution compila para os alvos definidos; app autentica na API configurada.</li>
+<li>[ ] Nenhum repositório novo contém <code>senha.txt</code>, <code>.env</code> ou credenciais.</li>
+<li>[ ] <code>LICENSE.txt</code> (AGPL-3.0) presente nos três repositórios.</li>
+<li>[ ] Workflows de CI independentes e verdes.</li>
+<li>[ ] Render: <code>sgiaa-api</code> e <code>sgiaa-web</code> implantados a partir dos novos repositórios; CORS correto; rede privada/proxy funcionando.</li>
+<li>[ ] Documentação do repositório <code>SGIAA</code> atualizada com links e URLs dos novos repositórios.</li>
+<li>[ ] Repositório <code>SGIAA</code> mantido intacto (código, tags, MkDocs/Pages) como versão legada.</li>
+</ul>
+<hr />
+<h2 id="10-riscos-e-mitigacao">10. Riscos e mitigação<a class="headerlink" href="#10-riscos-e-mitigacao" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Impacto</th>
+<th>Mitigação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perda de histórico Git</td>
+<td>Perda de rastreabilidade</td>
+<td>Preferir §5.1 (<code>git filter-repo</code>); registrar snapshot/tag de origem.</td>
+</tr>
+<tr>
+<td>Segredos replicados ou expostos</td>
+<td>Incidente de segurança</td>
+<td>Não copiar <code>senha.txt</code>/<code>.env</code>; rotacionar credenciais; ativar secret scanning nos novos repositórios e revisar histórico legado.</td>
+</tr>
+<tr>
+<td>Divergência de branding entre Web e Mobile</td>
+<td>Identidade visual inconsistente</td>
+<td>Definir <code>assets/branding</code> do legado como origem; checklist de atualização nos dois repositórios.</td>
+</tr>
+<tr>
+<td>Dessincronização de contrato API × Web × Mobile</td>
+<td>Quebra de cliente</td>
+<td>Versionamento <code>/api/v1</code>, changelog e matriz de compatibilidade; testes de contrato no backend.</td>
+</tr>
+<tr>
+<td>URLs/CORS/rede privada no Render</td>
+<td>Web sem acesso à API</td>
+<td>Configurar <code>Cors__Origins__0</code>, <code>API_HOST</code>/<code>API_PORT</code>; validar mesma conta/região; plano B via URL pública HTTPS.</td>
+</tr>
+<tr>
+<td><code>deploy.yml</code> único (GHCR + SSH) publicar ambos os artefatos</td>
+<td>Deploy quebrado após split</td>
+<td>Dividir o workflow por repositório ou migrar para deploy Render por repositório; manter legado intacto.</td>
+</tr>
+<tr>
+<td>Links da documentação quebrados</td>
+<td>Perda de referência</td>
+<td>Atualizar links para os novos repositórios; manter docs/MkDocs no legado e adicionar redirecionamentos.</td>
+</tr>
+<tr>
+<td>Duplicidade de Dockerfile</td>
+<td>Divergência de build</td>
+<td>Em cada novo repositório, manter os Dockerfiles somente na raiz da solution (<code>Dockerfile</code> / <code>Dockerfile.render</code>); no legado, não alterar.</td>
+</tr>
+<tr>
+<td>Dependência de workloads MAUI no CI</td>
+<td>Build lento/falha</td>
+<td>Workflows separados por SO/alvo; validar <code>dotnet workload restore</code>; manter build de plataforma única quando possível.</td>
+</tr>
+<tr>
+<td>Repositório legado receber commits acidentais</td>
+<td>Divergência de código</td>
+<td>Arquivar no GitHub após cutover ou proteger <code>main</code>; aviso no README.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-rollback">11. Rollback<a class="headerlink" href="#11-rollback" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Antes do cutover:</strong> basta descartar os novos repositórios; o monorepo <code>SGIAA</code> permanece funcional e implantável.</li>
+<li><strong>Após o cutover:</strong> os serviços Render dos novos repositórios podem ser revertidos para o deploy baseado no <code>SGIAA</code> (tag <code>v1.0.0-monolito</code>), mantendo as variáveis de ambiente e o banco MySQL existente. Não há alteração de schema prevista nesta etapa.</li>
+<li><strong>Mobile:</strong> distribuições anteriores continuam funcionando enquanto a API mantiver <code>/api/v1</code> retrocompatível.</li>
+</ul>
+<hr />
+<h2 id="12-decisoes-abertas">12. Decisões abertas<a class="headerlink" href="#12-decisoes-abertas" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Nomes definitivos e visibilidade dos repositórios (<code>sgiaa-api</code>/<code>sgiaa-backend</code>, <code>sgiaa-web</code>/<code>sgiaa-frontend</code>, <code>sgiaa-mobile</code>; público x privado).</li>
+<li>Preservar histórico (<code>filter-repo</code>) ou replicar por snapshot.</li>
+<li>Repositório <code>SGIAA</code>: arquivar (somente leitura) após o cutover ou manter ativo para documentação/MkDocs.</li>
+<li>Documentação: permanece no <code>SGIAA</code> ou será separada em <code>sgiaa-docs</code> em uma etapa futura.</li>
+<li>Deploy: adotar apenas Render por repositório ou manter também GHCR + SSH.</li>
+<li>Mobile: URL pública da API e alvos/plataformas de distribuição (PT-08).</li>
+<li>Fonte canônica do branding compartilhado (legado <code>assets/branding</code> ou novo repositório de assets).</li>
+<li>Tratamento do <code>senha.txt</code> no histórico do repositório legado (remover com reescrita de histórico ou apenas remover do HEAD e rotacionar).</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

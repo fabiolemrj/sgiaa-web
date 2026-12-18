@@ -83,5 +83,31 @@
         </p>
       }
     </article>
+
+    <article class="sobre-card">
+      <header>
+        <span class="card-icon blue"><mat-icon aria-hidden="true">menu_book</mat-icon></span>
+        <div>
+          <h2>Manual do usuário</h2>
+          <p>Guia de uso do sistema Web e Mobile</p>
+        </div>
+      </header>
+
+      <p class="card-text">
+        Consulte orientações passo a passo sobre os módulos, perfis de acesso, perguntas frequentes
+        e solução de problemas comuns.
+      </p>
+
+      <div class="license-actions">
+        <a
+          mat-stroked-button
+          [href]="appInfo.manualUsuarioUrl"
+          target="_blank"
+          rel="noopener noreferrer">
+          <mat-icon aria-hidden="true">open_in_new</mat-icon>
+          Abrir manual
+        </a>
+      </div>
+    </article>
   </section>
 </div>

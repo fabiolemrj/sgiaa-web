@@ -1,0 +1,3908 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manual do usuário dos módulos Web e Mobile do SGIAA">
+      
+      
+      
+        <link rel="canonical" href="https://sgiaa-web.onrender.com/techinical/especificacao-tecnica-2.0/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>ESPECIFICAÇÃO TÉCNICA --- SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA - Manual do Usuário — SGIAA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#especificacao-tecnica-sistema-de-gestao-de-instrutores-e-agenda-academica" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-header__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual do Usuário — SGIAA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ESPECIFICAÇÃO TÉCNICA --- SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-nav__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Manual do Usuário — SGIAA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do Usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do Usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/sumario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sumário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/primeiro-acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeiro acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfis e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/problemas-comuns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problemas comuns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perguntas frequentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frontend Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/visao-geral-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/instrutores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instrutores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/cursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/modulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/disciplinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/ambientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/turmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turmas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/periodos-letivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Períodos Letivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/feriados-recessos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feriados/Recessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/reorganizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorganização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comunicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/sobre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/visao-geral-mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/login-e-inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Login e Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/cadastros-consulta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta de cadastros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/sobre-e-licenca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre e licença
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/solucao-problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/assets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governança
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governança
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/matriz-rastreabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/publicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publicação e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/assets/checklist-capturas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de capturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/_template-secao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template de seção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-finalidade-e-autoridade-dos-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Finalidade e autoridade dos documentos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-diretrizes-obrigatorias-para-o-agente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Diretrizes obrigatórias para o agente
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-stack-tecnologica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Stack tecnológica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Stack tecnológica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-tecnologias-definidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Tecnologias definidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-politica-de-versoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Política de versões
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-arquitetura-geral" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Arquitetura geral
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Arquitetura geral">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Componentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-regra-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Regra de dependências
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-diagrama-logico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Diagrama lógico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-organizacao-sugerida-do-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Organização sugerida do repositório
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-convencoes-de-nomenclatura-e-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Convenções de nomenclatura e código
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Convenções de nomenclatura e código">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-cnet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 C#/.NET
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-angulartypescript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Angular/TypeScript
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 MySQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-api-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 API REST
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-backend-responsabilidades-por-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Backend --- responsabilidades por projeto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Backend --- responsabilidades por projeto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-domain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Domain
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-dominios-e-modulos-de-aplicacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Domínios e módulos de aplicação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-modelo-logico-de-dados-referencia-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Modelo lógico de dados --- referência inicial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Modelo lógico de dados --- referência inicial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-identidade-e-autorizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Identidade e autorização
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-instrutores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Instrutores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-estrutura-academica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Estrutura acadêmica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-ambientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Ambientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-turmas-e-periodos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Turmas e períodos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-agenda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Agenda
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-e-mail-e-auditoria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 E-mail e auditoria
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#98-integridade-e-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Integridade e histórico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-casos-de-uso-e-servicos-centrais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Casos de uso e serviços centrais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-regras-tecnicas-para-calculo-do-calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Regras técnicas para cálculo do calendário
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Regras técnicas para cálculo do calendário">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-entradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Entradas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-saidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Saídas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-algoritmo-diretrizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Algoritmo --- diretrizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#114-exemplo-de-carga-nao-divisivel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 Exemplo de carga não divisível
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#115-feriados-e-recessos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 Feriados e recessos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#116-duracao-variavel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 Duração variável
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#117-intervalo-entre-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.7 Intervalo entre disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#118-limite-do-periodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.8 Limite do período
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-validacao-de-conflitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Validação de conflitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Validação de conflitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-intervalos-de-tempo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 Intervalos de tempo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-instrutor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 Instrutor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-ambiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 Ambiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-independencia-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 Independência de recursos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-resposta-de-conflito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5 Resposta de conflito
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-alteracoes-recalculos-e-transacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Alterações, recálculos e transações
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Alterações, recálculos e transações">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-alteracao-individual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Alteração individual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-alteracao-de-encontros-futuros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 Alteração de encontros futuros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-alteracao-de-carga-horaria-apos-geracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 Alteração de carga horária após geração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-reorganizacao-inteligente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Reorganização inteligente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-autenticacao-e-autorizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Autenticação e autorização
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Autenticação e autorização">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-autenticacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Autenticação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-autorizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Autorização
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-api-rest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. API REST
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. API REST">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-diretrizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 Diretrizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152-recursos-esperados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 Recursos esperados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153-operacoes-de-previa-e-confirmacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 Operações de prévia e confirmação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-frontend-web-angular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Frontend Web --- Angular
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Frontend Web --- Angular">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-responsabilidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.1 Responsabilidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-organizacao-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.2 Organização sugerida
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-regras-de-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16.3 Regras de interface
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-mobile-net-maui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Mobile --- .NET MAUI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Mobile --- .NET MAUI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#171-responsabilidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.1 Responsabilidades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#172-arquitetura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.2 Arquitetura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#173-escopo-pendente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.3 Escopo pendente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-e-mail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. E-mail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-auditoria-e-logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Auditoria e logging
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Auditoria e logging">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#191-auditoria-de-negocio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19.1 Auditoria de negócio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#192-logging-tecnico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19.2 Logging técnico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#193-protecao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19.3 Proteção
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-banco-de-dados-e-persistencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Banco de dados e persistência
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Banco de dados e persistência">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#201-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.1 MySQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#202-entity-framework-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.2 Entity Framework Core
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#203-consistencia-transacional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3 Consistência transacional
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-docker-e-ambientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Docker e ambientes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="21. Docker e ambientes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#211-servicos-containerizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.1 Serviços containerizados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#212-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.2 Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#213-ambientes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21.3 Ambientes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-github-e-cicd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. GitHub e CI/CD
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="22. GitHub e CI/CD">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#221-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.1 Repositório
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#222-github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.2 GitHub Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-seguranca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Segurança
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-testes-e-qualidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Testes e qualidade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24. Testes e qualidade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#241-testes-unitarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.1 Testes unitários
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#242-testes-de-integracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2 Testes de integração
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#243-testes-frontend-e-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3 Testes frontend e mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#244-testes-de-regressao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.4 Testes de regressão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#245-gates-de-qualidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.5 Gates de qualidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-observabilidade-e-operacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Observabilidade e operação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-preparacao-para-multiplas-unidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        26. Preparação para múltiplas unidades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-ordem-recomendada-de-implementacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        27. Ordem recomendada de implementação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-criterios-tecnicos-de-conclusao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28. Critérios técnicos de conclusão
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#29-pendencias-tecnicas-e-funcionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        29. Pendências técnicas e funcionais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#30-entrega-obrigatoria-do-agente-de-implementacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30. Entrega obrigatória do agente de implementação
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="30. Entrega obrigatória do agente de implementação">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#301-resumo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.1 Resumo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#302-analise-do-repositorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.2 Análise do repositório
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#303-arquivos-alterados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.3 Arquivos alterados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#304-persistencia-e-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.4 Persistência e API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#305-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.5 Testes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#306-qualidade-e-seguranca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.6 Qualidade e segurança
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#307-pendencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        30.7 Pendências
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="especificacao-tecnica-sistema-de-gestao-de-instrutores-e-agenda-academica">ESPECIFICAÇÃO TÉCNICA --- SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA<a class="headerlink" href="#especificacao-tecnica-sistema-de-gestao-de-instrutores-e-agenda-academica" title="Permanent link">&para;</a></h1>
+<p><strong>Versão:</strong> 2.0\
+<strong>Documento funcional de referência:</strong> Documentação Funcional 1.4\
+<strong>Tipo:</strong> Especificação técnica e diretrizes de implementação\
+<strong>Status:</strong> Base técnica para implementação; decisões numéricas e itens
+pendentes devem ser registrados antes de serem fechados.</p>
+<hr />
+<h2 id="1-finalidade-e-autoridade-dos-documentos">1. Finalidade e autoridade dos documentos<a class="headerlink" href="#1-finalidade-e-autoridade-dos-documentos" title="Permanent link">&para;</a></h2>
+<p>Esta especificação orienta a implementação técnica do Sistema de Gestão
+de Instrutores e Agenda Acadêmica.</p>
+<p>A <strong>Documentação Funcional 1.4</strong> é a fonte de verdade para
+comportamento, requisitos e regras de negócio. Este documento define
+arquitetura, organização, responsabilidades técnicas, persistência,
+APIs, segurança, testes, infraestrutura e critérios de qualidade.</p>
+<p>Em caso de divergência: 1. Não alterar silenciosamente o requisito
+funcional. 2. Identificar a divergência entre código, documentação
+funcional e esta especificação. 3. Registrar impacto e alternativas. 4.
+Solicitar decisão quando houver mudança de comportamento. 5. Atualizar
+os documentos somente após aprovação.</p>
+<p>O agente deve ler os dois documentos integralmente antes de iniciar a
+implementação.</p>
+<h2 id="2-diretrizes-obrigatorias-para-o-agente">2. Diretrizes obrigatórias para o agente<a class="headerlink" href="#2-diretrizes-obrigatorias-para-o-agente" title="Permanent link">&para;</a></h2>
+<p>Antes de escrever código: - Inspecionar o repositório, a solução, os
+projetos, os arquivos de configuração e os padrões já existentes. -
+Verificar se há implementação parcial ou completa de cada
+funcionalidade. - Identificar dependências, convenções, componentes
+reutilizáveis e testes existentes. - Elaborar plano de implementação
+incremental. - Não recriar funcionalidades existentes. - Não substituir
+arquitetura funcional sem análise e justificativa. - Não inventar
+endpoints, contratos, entidades ou regras que contrariem a
+documentação. - Não introduzir dependências sem necessidade. - Não
+armazenar segredos no código ou no repositório. - Não marcar tarefa como
+concluída sem executar os testes aplicáveis.</p>
+<p>Se o repositório estiver vazio, criar a estrutura definida neste
+documento. Se já houver estrutura, adaptá-la preservando o que estiver
+correto e documentando desvios relevantes.</p>
+<h2 id="3-stack-tecnologica">3. Stack tecnológica<a class="headerlink" href="#3-stack-tecnologica" title="Permanent link">&para;</a></h2>
+<h3 id="31-tecnologias-definidas">3.1 Tecnologias definidas<a class="headerlink" href="#31-tecnologias-definidas" title="Permanent link">&para;</a></h3>
+<p>Camada                         Tecnologia</p>
+<hr />
+<p>Backend                        .NET Web API
+  Frontend Web                   Angular
+  Aplicação Mobile               .NET MAUI
+  Banco de dados                 MySQL
+  Persistência .NET              Entity Framework Core
+  Contêineres                    Docker
+  Orquestração local/ambientes   Docker Compose
+  Versionamento                  GitHub
+  CI/CD                          GitHub Actions</p>
+<h3 id="32-politica-de-versoes">3.2 Política de versões<a class="headerlink" href="#32-politica-de-versoes" title="Permanent link">&para;</a></h3>
+<p>A matriz numérica definitiva ainda não foi aprovada.</p>
+<p>O agente deverá: - Utilizar versões estáveis e oficialmente
+suportadas. - Priorizar versões LTS quando disponíveis e adequadas. -
+Não utilizar Preview, Beta ou Release Candidate em produção. - Verificar
+compatibilidade entre .NET, ASP.NET Core, EF Core, provedor MySQL,
+Angular, Node.js, .NET MAUI, SDKs e bibliotecas. - Evitar tecnologias e
+versões descontinuadas. - Fixar versões de SDKs e dependências nos
+arquivos apropriados. - Registrar a matriz escolhida em documentação e
+arquivos de configuração. - Não escolher versões incompatíveis apenas
+por serem as mais recentes.</p>
+<p>A escolha concreta deve ser registrada como decisão técnica/ADR antes de
+consolidar o ambiente.</p>
+<h2 id="4-arquitetura-geral">4. Arquitetura geral<a class="headerlink" href="#4-arquitetura-geral" title="Permanent link">&para;</a></h2>
+<p>Adotar <strong>Clean Architecture</strong>, com separação clara de responsabilidades
+e dependências apontando para o núcleo da aplicação.</p>
+<h3 id="41-componentes">4.1 Componentes<a class="headerlink" href="#41-componentes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Backend API:</strong> expõe endpoints REST, autentica usuários, aplica
+    autorização, coordena casos de uso e valida regras.</li>
+<li><strong>Domain:</strong> entidades, objetos de valor, enums, invariantes e regras
+    centrais do domínio.</li>
+<li><strong>Application:</strong> casos de uso, contratos, DTOs, serviços de
+    aplicação, validações de entrada e interfaces necessárias.</li>
+<li><strong>Infrastructure:</strong> EF Core, MySQL, repositórios, serviços externos,
+    e-mail, auditoria técnica e implementações de interfaces.</li>
+<li><strong>Frontend Angular:</strong> interface Web, formulários, agenda, consultas
+    e comunicação com API.</li>
+<li><strong>Mobile .NET MAUI:</strong> interface móvel simplificada, consumindo a
+    mesma API.</li>
+<li><strong>MySQL:</strong> persistência relacional central.</li>
+<li><strong>Docker/Compose:</strong> execução dos serviços de backend, frontend e
+    banco em ambientes aplicáveis.</li>
+</ul>
+<h3 id="42-regra-de-dependencias">4.2 Regra de dependências<a class="headerlink" href="#42-regra-de-dependencias" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Domain não depende de Application, Infrastructure, API, Angular ou
+    MAUI.</li>
+<li>Application depende de Domain e abstrações necessárias.</li>
+<li>Infrastructure implementa interfaces definidas nas camadas internas.</li>
+<li>API é o ponto de composição e exposição HTTP.</li>
+<li>Frontend e Mobile não acessam banco de dados diretamente.</li>
+<li>Regras de negócio não podem existir exclusivamente no Angular ou no
+    MAUI.</li>
+<li>O backend deve ser a autoridade final das validações.</li>
+</ul>
+<h3 id="43-diagrama-logico">4.3 Diagrama lógico<a class="headerlink" href="#43-diagrama-logico" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">Angular Web ───────┐
+                   ├── HTTPS / REST ──&gt; Backend API
+.NET MAUI ─────────┘                         │
+                                            ▼
+                                      Application
+                                            │
+                                  ┌─────────┴─────────┐
+                                  ▼                   ▼
+                                Domain           Infrastructure
+                                                      │
+                                   ┌──────────────────┼────────────────┐
+                                   ▼                  ▼                ▼
+                                 MySQL           Serviço e-mail   Auditoria/Logs
+</code></pre>
+<h2 id="5-organizacao-sugerida-do-repositorio">5. Organização sugerida do repositório<a class="headerlink" href="#5-organizacao-sugerida-do-repositorio" title="Permanent link">&para;</a></h2>
+<p>A estrutura abaixo é uma referência. Se o repositório já possuir
+organização equivalente, preservar a estrutura existente e documentar
+diferenças.</p>
+<pre><code class="language-text">/
+├── docs/
+│   ├── functional/
+│   │   └── documentacao-funcional-1.4.md
+│   ├── technical/
+│   │   └── especificacao-tecnica-2.0.md
+│   ├── architecture/
+│   ├── api/
+│   ├── database/
+│   ├── business-rules/
+│   ├── adr/
+│   └── deployment/
+├── src/
+│   ├── backend/
+│   │   ├── GestaoAcademica.Domain/
+│   │   ├── GestaoAcademica.Application/
+│   │   ├── GestaoAcademica.Infrastructure/
+│   │   └── GestaoAcademica.Api/
+│   ├── web/
+│   │   └── gestao-academica-web/
+│   └── mobile/
+│       └── GestaoAcademica.Mobile/
+├── tests/
+│   ├── GestaoAcademica.Domain.Tests/
+│   ├── GestaoAcademica.Application.Tests/
+│   ├── GestaoAcademica.Infrastructure.Tests/
+│   └── GestaoAcademica.Api.Tests/
+├── deploy/
+│   ├── docker/
+│   └── scripts/
+├── .github/
+│   └── workflows/
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+</code></pre>
+<p>Nomes finais de solução e projetos devem respeitar o nome já
+estabelecido no repositório, caso exista.</p>
+<h2 id="6-convencoes-de-nomenclatura-e-codigo">6. Convenções de nomenclatura e código<a class="headerlink" href="#6-convencoes-de-nomenclatura-e-codigo" title="Permanent link">&para;</a></h2>
+<p>Adotar os padrões oficiais e mais comuns do ecossistema de cada
+tecnologia.</p>
+<h3 id="61-cnet">6.1 C#/.NET<a class="headerlink" href="#61-cnet" title="Permanent link">&para;</a></h3>
+<ul>
+<li>PascalCase: classes, métodos, propriedades, enums e membros
+    públicos.</li>
+<li>camelCase: variáveis locais e parâmetros.</li>
+<li>Interfaces com prefixo <code>I</code>.</li>
+<li>Uma classe principal por arquivo, salvo exceções justificadas.</li>
+<li>Métodos assíncronos com sufixo <code>Async</code>.</li>
+<li>Não expor entidades de domínio diretamente em respostas HTTP.</li>
+</ul>
+<h3 id="62-angulartypescript">6.2 Angular/TypeScript<a class="headerlink" href="#62-angulartypescript" title="Permanent link">&para;</a></h3>
+<ul>
+<li>PascalCase: classes, interfaces, tipos e enums.</li>
+<li>camelCase: propriedades, variáveis e métodos.</li>
+<li>kebab-case nos nomes de arquivos, conforme convenções Angular.</li>
+<li>Componentes e serviços organizados por domínio/funcionalidade.</li>
+<li>Evitar componentes excessivamente grandes e lógica de negócio em
+    componentes.</li>
+</ul>
+<h3 id="63-mysql">6.3 MySQL<a class="headerlink" href="#63-mysql" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>snake_case</code> para tabelas e colunas.</li>
+<li>Nomes consistentes, descritivos e sem abreviações ambíguas.</li>
+<li>Chaves primárias e estrangeiras padronizadas.</li>
+<li>Índices definidos a partir de consultas e regras de integridade.</li>
+</ul>
+<h3 id="64-api-rest">6.4 API REST<a class="headerlink" href="#64-api-rest" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Recursos no plural.</li>
+<li>URLs em kebab-case quando houver mais de uma palavra.</li>
+<li>Verbos HTTP de acordo com semântica REST.</li>
+<li>Versionamento de API quando definido no projeto.</li>
+<li>Contratos de entrada e saída explícitos.</li>
+</ul>
+<h3 id="65-git">6.5 Git<a class="headerlink" href="#65-git" title="Permanent link">&para;</a></h3>
+<p>Adotar Conventional Commits: - <code>feat:</code> - <code>fix:</code> - <code>refactor:</code> -
+<code>test:</code> - <code>docs:</code> - <code>build:</code> - <code>ci:</code> - <code>chore:</code></p>
+<p>Não misturar convenções.</p>
+<h2 id="7-backend-responsabilidades-por-projeto">7. Backend --- responsabilidades por projeto<a class="headerlink" href="#7-backend-responsabilidades-por-projeto" title="Permanent link">&para;</a></h2>
+<h3 id="71-domain">7.1 Domain<a class="headerlink" href="#71-domain" title="Permanent link">&para;</a></h3>
+<p>Deve conter: - Entidades e agregados. - Objetos de valor. - Enums. -
+Regras e invariantes de domínio. - Exceções de domínio, quando
+necessárias. - Interfaces de domínio somente quando fizer sentido para o
+modelo.</p>
+<p>Não deve conter: - Dependências de EF Core. - Controllers. - DTOs de
+transporte HTTP. - Acesso direto a serviços externos. - Dependências de
+infraestrutura.</p>
+<h3 id="72-application">7.2 Application<a class="headerlink" href="#72-application" title="Permanent link">&para;</a></h3>
+<p>Deve conter: - Casos de uso. - Commands/Queries ou organização
+equivalente adotada no repositório. - DTOs de aplicação. - Interfaces de
+repositório e serviços externos. - Validações de entrada. - Orquestração
+de transações. - Políticas de autorização de aplicação, quando
+apropriado. - Serviços para geração e reorganização de calendário.</p>
+<p>Os casos de uso devem ser explícitos e testáveis. Evitar serviços
+genéricos que concentrem todos os módulos.</p>
+<h3 id="73-infrastructure">7.3 Infrastructure<a class="headerlink" href="#73-infrastructure" title="Permanent link">&para;</a></h3>
+<p>Deve conter: - DbContext e configurações EF Core. - Mapeamentos Fluent
+API. - Repositórios. - Migrations. - Implementação do serviço de
+e-mail. - Implementação de persistência de auditoria. - Integrações
+externas. - Configurações de conexão e resiliência.</p>
+<h3 id="74-api">7.4 API<a class="headerlink" href="#74-api" title="Permanent link">&para;</a></h3>
+<p>Deve conter: - Controllers ou endpoints. - Configuração de autenticação
+e autorização. - Registro de dependências. - Middlewares. - Tratamento
+padronizado de erros. - Swagger/OpenAPI. - Health checks. - Configuração
+de CORS e HTTPS. - Versionamento, se adotado.</p>
+<p>Controllers devem ser finos: validar contrato, invocar caso de uso e
+traduzir resultado para HTTP.</p>
+<h2 id="8-dominios-e-modulos-de-aplicacao">8. Domínios e módulos de aplicação<a class="headerlink" href="#8-dominios-e-modulos-de-aplicacao" title="Permanent link">&para;</a></h2>
+<p>Organizar a solução por domínios funcionais, mantendo separação de
+camadas.</p>
+<p>Módulos mínimos: 1. Identidade e acesso. 2. Usuários, perfis e
+permissões. 3. Instrutores. 4. Qualificações do instrutor. 5.
+Disponibilidade. 6. Cursos. 7. Módulos acadêmicos. 8. Disciplinas. 9.
+Aptidão instrutor-disciplina. 10. Ambientes. 11. Turmas. 12. Períodos
+letivos. 13. Agenda e programações. 14. Encontros/aulas. 15. Agendamento
+automático. 16. Reorganização inteligente. 17. Feriados e recessos. 18.
+Comunicação por e-mail. 19. Auditoria e histórico.</p>
+<p>Evitar acoplamento entre módulos. A lógica de agenda deve consumir
+contratos dos módulos de instrutores, aptidão, disponibilidade,
+ambientes, turmas e estrutura acadêmica.</p>
+<h2 id="9-modelo-logico-de-dados-referencia-inicial">9. Modelo lógico de dados --- referência inicial<a class="headerlink" href="#9-modelo-logico-de-dados-referencia-inicial" title="Permanent link">&para;</a></h2>
+<p>O modelo abaixo representa entidades e relações conceituais. O agente
+deve verificar o repositório e produzir o modelo físico definitivo,
+migrations, índices e restrições. Não tratar os nomes abaixo como
+imposição de esquema já existente.</p>
+<h3 id="91-identidade-e-autorizacao">9.1 Identidade e autorização<a class="headerlink" href="#91-identidade-e-autorizacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>usuario</code></li>
+<li><code>perfil</code></li>
+<li><code>permissao</code></li>
+<li><code>usuario_perfil</code></li>
+<li><code>perfil_permissao</code> ou associação equivalente</li>
+<li><code>usuario_permissao</code>, se forem necessárias permissões individuais</li>
+<li>Entidades de sessão/refresh token, se o mecanismo de autenticação
+    escolhido exigir</li>
+</ul>
+<p>Regras: - Senhas armazenadas somente como hash seguro, nunca em texto
+puro. - Tokens e credenciais não devem ser armazenados em logs. -
+Permissões devem ser verificadas no backend. - Preparar extensão futura
+para provedores externos sem acoplar regras de domínio ao provedor.</p>
+<h3 id="92-instrutores">9.2 Instrutores<a class="headerlink" href="#92-instrutores" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>instrutor</code></li>
+<li><code>instrutor_formacao</code></li>
+<li><code>instrutor_curso</code></li>
+<li><code>instrutor_certificacao</code></li>
+<li><code>instrutor_experiencia</code></li>
+<li><code>instrutor_qualificacao</code></li>
+<li><code>instrutor_disponibilidade</code></li>
+<li><code>instrutor_disciplina_aptidao</code></li>
+</ul>
+<p>Uma implementação pode consolidar tipos de qualificação em estrutura
+polimórfica ou tabelas especializadas, desde que mantenha os requisitos
+de múltiplos registros e clareza do domínio. Registrar a decisão em ADR.</p>
+<p>A aptidão deve ter vínculo explícito com instrutor e disciplina e status
+pendente/apto/não apto. Não derivar aptidão automaticamente da formação.</p>
+<h3 id="93-estrutura-academica">9.3 Estrutura acadêmica<a class="headerlink" href="#93-estrutura-academica" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>curso</code></li>
+<li><code>modulo</code></li>
+<li><code>disciplina</code></li>
+<li><code>disciplina_sequencia</code> ou atributo/associação equivalente</li>
+</ul>
+<p>Relações: - Curso possui módulos. - Módulo pertence a um curso. - Módulo
+possui disciplinas. - Disciplina pertence a um módulo. - Sequência
+acadêmica é opcional e deve ser representada sem obrigar todas as
+disciplinas a participar.</p>
+<h3 id="94-ambientes">9.4 Ambientes<a class="headerlink" href="#94-ambientes" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>ambiente</code></li>
+<li><code>ambiente_recurso</code></li>
+<li><code>recurso</code></li>
+</ul>
+<p>A capacidade máxima deve ser numérica e validada contra a quantidade de
+alunos da turma quando o ambiente estiver informado.</p>
+<h3 id="95-turmas-e-periodos">9.5 Turmas e períodos<a class="headerlink" href="#95-turmas-e-periodos" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>turma</code></li>
+<li><code>periodo_letivo</code> (opcional)</li>
+<li>associação entre turma e período letivo, quando aplicável</li>
+</ul>
+<p>A turma armazena quantidade de alunos, sem cadastro individual na
+primeira versão.</p>
+<h3 id="96-agenda">9.6 Agenda<a class="headerlink" href="#96-agenda" title="Permanent link">&para;</a></h3>
+<p>Entidades conceituais: - <code>programacao</code> - <code>programacao_disciplina</code> ou
+estrutura equivalente para representar a alocação por disciplina da
+turma. - <code>encontro</code> - <code>encontro_historico</code> - <code>feriado_recesso</code> -
+<code>reorganizacao_calendario</code> ou registro de operação equivalente.</p>
+<p>A modelagem deve distinguir: - A programação/planejamento. - Cada
+encontro individual. - A situação de execução de cada encontro. - O
+histórico de alterações. - Os recursos efetivamente associados a cada
+encontro.</p>
+<p>Uma disciplina em turmas diferentes deve gerar programações
+independentes.</p>
+<h3 id="97-e-mail-e-auditoria">9.7 E-mail e auditoria<a class="headerlink" href="#97-e-mail-e-auditoria" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>email_envio</code></li>
+<li><code>email_envio_tentativa</code>, se for necessário separar solicitação e
+    tentativas.</li>
+<li><code>auditoria_evento</code></li>
+</ul>
+<p>O histórico de tentativa não pode ser sobrescrito por reenvio. A
+auditoria deve armazenar ator, data/hora, módulo, operação,
+identificador do registro, valores anteriores/novos quando aplicável,
+resultado e origem Web/Mobile.</p>
+<h3 id="98-integridade-e-historico">9.8 Integridade e histórico<a class="headerlink" href="#98-integridade-e-historico" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Preferir inativação a exclusão física quando houver histórico ou
+    referência operacional.</li>
+<li>Definir chaves estrangeiras e restrições de integridade.</li>
+<li>Usar transações em operações que alterem múltiplos registros.</li>
+<li>Definir índices para consultas da agenda por período, instrutor,
+    turma, disciplina e ambiente.</li>
+<li>Não armazenar segredos, senhas ou tokens em tabelas de auditoria.</li>
+<li>Definir política de exclusão/retensão somente após decisão de
+    negócio e requisitos legais aplicáveis.</li>
+</ul>
+<h2 id="10-casos-de-uso-e-servicos-centrais">10. Casos de uso e serviços centrais<a class="headerlink" href="#10-casos-de-uso-e-servicos-centrais" title="Permanent link">&para;</a></h2>
+<p>Casos de uso sugeridos: - Criar/editar instrutor. - Gerenciar
+qualificações. - Gerenciar disponibilidade. - Avaliar aptidão de
+instrutor para disciplina. - Criar/editar curso, módulo e disciplina. -
+Gerenciar sequência de disciplinas. - Gerenciar ambiente. - Criar/editar
+turma. - Gerenciar período letivo. - Criar programação. - Gerar
+encontros automaticamente. - Consultar agenda. - Alterar encontro
+individual. - Alterar encontros futuros de uma programação. - Alterar
+situação de encontro. - Recalcular carga horária após geração. -
+Reorganizar calendário. - Preparar prévia de e-mail. - Confirmar envio
+manual de e-mail. - Consultar histórico/auditoria.</p>
+<p>Serviços de domínio/aplicação sugeridos: - <code>CalendarGenerationService</code> -
+<code>CalendarReorganizationService</code> - <code>ScheduleConflictValidator</code> -
+<code>InstructorEligibilityService</code> - <code>InstructorAvailabilityService</code> -
+<code>RoomAvailabilityService</code> - <code>AcademicSequenceValidator</code> -
+<code>WorkloadCalculator</code> - <code>AuditService</code> - <code>EmailPreparationService</code> -
+<code>EmailDispatchService</code></p>
+<p>Os nomes são referências. Reutilizar nomenclatura e abstrações
+existentes no repositório quando adequadas.</p>
+<h2 id="11-regras-tecnicas-para-calculo-do-calendario">11. Regras técnicas para cálculo do calendário<a class="headerlink" href="#11-regras-tecnicas-para-calculo-do-calendario" title="Permanent link">&para;</a></h2>
+<h3 id="111-entradas">11.1 Entradas<a class="headerlink" href="#111-entradas" title="Permanent link">&para;</a></h3>
+<p>O mecanismo de geração deve receber, no mínimo: - Turma. - Disciplinas a
+programar e sua ordem. - Carga horária de cada disciplina. - Data
+inicial. - Dias da semana selecionados. - Horário de início e término. -
+Duração padrão e duração específica, quando houver. - Intervalo entre
+disciplinas, se configurado e definido. - Datas/períodos sem aula. -
+Instrutor e ambiente, quando informados.</p>
+<h3 id="112-saidas">11.2 Saídas<a class="headerlink" href="#112-saidas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Prévia ordenada dos encontros.</li>
+<li>Data e hora inicial/final de cada encontro.</li>
+<li>Disciplina e turma associadas.</li>
+<li>Instrutor/ambiente quando informados.</li>
+<li>Duração de cada encontro.</li>
+<li>Carga horária acumulada e restante por disciplina.</li>
+<li>Avisos e conflitos encontrados.</li>
+<li>Indicação de conclusão ou impossibilidade de completar o plano.</li>
+</ul>
+<h3 id="113-algoritmo-diretrizes">11.3 Algoritmo --- diretrizes<a class="headerlink" href="#113-algoritmo-diretrizes" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Validar os parâmetros de entrada.</li>
+<li>Obter disciplinas e determinar ordem padrão ou personalizada.</li>
+<li>Validar a ordem personalizada contra a sequência acadêmica
+    obrigatória.</li>
+<li>Para cada disciplina, obter carga horária e duração aplicável.</li>
+<li>Percorrer as datas a partir da data inicial.</li>
+<li>Considerar somente dias da semana selecionados.</li>
+<li>Ignorar feriados e recessos cadastrados.</li>
+<li>Calcular duração do encontro sem exceder a carga horária restante.</li>
+<li>Permitir último encontro reduzido quando a carga não for divisível
+    pela duração padrão.</li>
+<li>Ao completar a carga horária da disciplina, iniciar a próxima no
+    próximo dia selecionado disponível, observando eventual intervalo
+    configurado.</li>
+<li>Validar sequência acadêmica e períodos.</li>
+<li>Validar instrutor e ambiente somente quando informados.</li>
+<li>Gerar uma prévia sem persistir alterações definitivas.</li>
+<li>Persistir somente após confirmação da coordenação e validações
+    finais.</li>
+</ol>
+<p><strong>Importante:</strong> não escolher automaticamente instrutor, ambiente ou
+horário. O horário informado pela coordenação deve ser preservado. O
+cálculo automático refere-se à distribuição temporal dos encontros nos
+dias selecionados e à carga horária.</p>
+<h3 id="114-exemplo-de-carga-nao-divisivel">11.4 Exemplo de carga não divisível<a class="headerlink" href="#114-exemplo-de-carga-nao-divisivel" title="Permanent link">&para;</a></h3>
+<p>Carga: 31 horas. Duração padrão: 3 horas.</p>
+<p>Resultado esperado: - 10 encontros de 3 horas. - 1 encontro final de 1
+hora. - Total exato: 31 horas.</p>
+<h3 id="115-feriados-e-recessos">11.5 Feriados e recessos<a class="headerlink" href="#115-feriados-e-recessos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Manter cadastro de datas e intervalos sem aula.</li>
+<li>O gerador deve ignorar dias bloqueados.</li>
+<li>Avançar para o próximo dia da semana selecionado.</li>
+<li>Não contabilizar data bloqueada como encontro.</li>
+<li>Preservar carga horária total.</li>
+</ul>
+<h3 id="116-duracao-variavel">11.6 Duração variável<a class="headerlink" href="#116-duracao-variavel" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Resolver a duração aplicável por disciplina.</li>
+<li>Se houver duração específica, ela prevalece sobre a duração padrão
+    geral, conforme regra funcional.</li>
+<li>Permitir ajuste pela coordenação antes da confirmação.</li>
+<li>Persistir a duração efetiva de cada encontro para manter histórico e
+    reprodutibilidade.</li>
+</ul>
+<h3 id="117-intervalo-entre-disciplinas">11.7 Intervalo entre disciplinas<a class="headerlink" href="#117-intervalo-entre-disciplinas" title="Permanent link">&para;</a></h3>
+<p>O intervalo é opcional e não integra carga horária. A unidade (dias
+corridos ou dias selecionados) permanece pendente. Isolar a regra em
+componente configurável para que a decisão futura não exija reescrever o
+gerador. Não assumir unidade antes da decisão.</p>
+<h3 id="118-limite-do-periodo">11.8 Limite do período<a class="headerlink" href="#118-limite-do-periodo" title="Permanent link">&para;</a></h3>
+<p>A política quando o período não comportar a carga horária é pendente. O
+gerador deve detectar e apresentar a insuficiência, sem truncar carga
+horária nem estender automaticamente o período. A confirmação desse
+comportamento depende de decisão formal.</p>
+<h2 id="12-validacao-de-conflitos">12. Validação de conflitos<a class="headerlink" href="#12-validacao-de-conflitos" title="Permanent link">&para;</a></h2>
+<p>A validação deve ser centralizada no backend e reutilizada por: -
+Criação de programação. - Geração automática. - Alteração individual. -
+Alteração de encontros futuros. - Troca de instrutor. - Troca de
+ambiente. - Reorganização. - Recálculo de carga horária.</p>
+<h3 id="121-intervalos-de-tempo">12.1 Intervalos de tempo<a class="headerlink" href="#121-intervalos-de-tempo" title="Permanent link">&para;</a></h3>
+<p>Usar intervalos de data/hora consistentes e comparar sobreposição total
+e parcial. Para intervalos semiabertos <code>[início, fim)</code>, duas aulas
+consecutivas em que a primeira termina exatamente quando a segunda
+começa não se sobrepõem. Confirmar essa convenção na implementação e
+cobri-la por testes.</p>
+<h3 id="122-instrutor">12.2 Instrutor<a class="headerlink" href="#122-instrutor" title="Permanent link">&para;</a></h3>
+<p>Se informado: - Validar existência e situação ativa. - Validar aptidão
+para a disciplina. - Validar disponibilidade em cada ocorrência. -
+Consultar outros encontros do mesmo instrutor. - Rejeitar
+sobreposição. - Considerar todas as ocorrências, inclusive datas
+futuras.</p>
+<p>Se não informado, não aplicar essas validações e não selecionar
+instrutor.</p>
+<h3 id="123-ambiente">12.3 Ambiente<a class="headerlink" href="#123-ambiente" title="Permanent link">&para;</a></h3>
+<p>Se informado: - Validar existência e situação ativa. - Validar
+disponibilidade. - Verificar conflitos de horário com outros encontros
+no mesmo ambiente. - Validar capacidade contra quantidade de alunos. -
+Executar para todas as ocorrências.</p>
+<p>Se não informado, não aplicar validação de ocupação/capacidade.</p>
+<h3 id="124-independencia-de-recursos">12.4 Independência de recursos<a class="headerlink" href="#124-independencia-de-recursos" title="Permanent link">&para;</a></h3>
+<p>Conflito de instrutor e conflito de ambiente são verificações
+independentes. A ausência de um recurso não desativa a verificação do
+outro.</p>
+<h3 id="125-resposta-de-conflito">12.5 Resposta de conflito<a class="headerlink" href="#125-resposta-de-conflito" title="Permanent link">&para;</a></h3>
+<p>A API deve devolver erros estruturados, identificando: - Tipo do
+conflito. - Data/horário afetado. - Recurso envolvido. - Motivo. -
+Orientação de correção, quando possível.</p>
+<p>Não confirmar operação com conflito obrigatório.</p>
+<h2 id="13-alteracoes-recalculos-e-transacoes">13. Alterações, recálculos e transações<a class="headerlink" href="#13-alteracoes-recalculos-e-transacoes" title="Permanent link">&para;</a></h2>
+<h3 id="131-alteracao-individual">13.1 Alteração individual<a class="headerlink" href="#131-alteracao-individual" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Modificar somente o encontro selecionado.</li>
+<li>Não alterar os demais encontros automaticamente.</li>
+<li>Validar recursos e regras acadêmicas.</li>
+<li>Registrar histórico e auditoria.</li>
+</ul>
+<h3 id="132-alteracao-de-encontros-futuros">13.2 Alteração de encontros futuros<a class="headerlink" href="#132-alteracao-de-encontros-futuros" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Identificar claramente o conjunto de encontros afetados.</li>
+<li>Preservar encontros realizados.</li>
+<li>Recalcular/alterar somente o escopo futuro autorizado.</li>
+<li>Exibir prévia antes da confirmação quando a operação afetar
+    múltiplos encontros.</li>
+<li>Revalidar conflitos.</li>
+</ul>
+<h3 id="133-alteracao-de-carga-horaria-apos-geracao">13.3 Alteração de carga horária após geração<a class="headerlink" href="#133-alteracao-de-carga-horaria-apos-geracao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Executar simulação/recálculo.</li>
+<li>Preservar encontros realizados.</li>
+<li>Recalcular somente encontros futuros.</li>
+<li>Revalidar instrutor, aptidão, disponibilidade, ambiente, capacidade
+    e conflitos.</li>
+<li>Apresentar prévia e solicitar confirmação.</li>
+<li>Registrar auditoria.</li>
+<li>Aplicar em transação.</li>
+<li>Se qualquer validação obrigatória falhar, fazer rollback integral.</li>
+</ul>
+<h3 id="134-reorganizacao-inteligente">13.4 Reorganização inteligente<a class="headerlink" href="#134-reorganizacao-inteligente" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Exigir <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
+<li>Calcular todos os impactos antes de gravar.</li>
+<li>Recalcular encontros, e não apenas deslocar datas.</li>
+<li>Preservar carga horária prevista, salvo autorização expressa.</li>
+<li>Preservar encontros realizados.</li>
+<li>Respeitar sequência acadêmica.</li>
+<li>Revalidar todos os recursos.</li>
+<li>Apresentar prévia consolidada.</li>
+<li>Aplicar em transação única ou estratégia equivalente com atomicidade
+    garantida.</li>
+<li>Em falha, não deixar alterações parciais.</li>
+<li>Registrar usuário, instante, motivo, escopo, valores
+    anteriores/novos e resultado.</li>
+</ul>
+<h2 id="14-autenticacao-e-autorizacao">14. Autenticação e autorização<a class="headerlink" href="#14-autenticacao-e-autorizacao" title="Permanent link">&para;</a></h2>
+<h3 id="141-autenticacao">14.1 Autenticação<a class="headerlink" href="#141-autenticacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Login e senha próprios na primeira versão.</li>
+<li>Utilizar mecanismo moderno e seguro de hash de senha, com salt e
+    parâmetros adequados.</li>
+<li>Nunca armazenar senha em texto puro.</li>
+<li>Implementar política de expiração/renovação de sessão ou tokens de
+    forma segura.</li>
+<li>Proteger endpoints autenticados.</li>
+<li>Prever futura integração com Google e Microsoft por abstração de
+    provedor.</li>
+</ul>
+<p>A tecnologia concreta de token/sessão deve ser escolhida conforme
+arquitetura e necessidades Web/Mobile, registrada em ADR e implementada
+com bibliotecas oficiais e suportadas.</p>
+<h3 id="142-autorizacao">14.2 Autorização<a class="headerlink" href="#142-autorizacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>RBAC por perfis e permissões configuráveis.</li>
+<li>Verificação no backend em toda operação protegida.</li>
+<li>Não confiar em esconder botões no frontend como mecanismo de
+    segurança.</li>
+<li>Criar permissão específica <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
+<li>Criar permissões para operações sensíveis, como administração de
+    usuários, alteração de aptidão, envio de e-mail e auditoria.</li>
+<li>Garantir que Mobile e Web obedeçam à mesma política.</li>
+</ul>
+<h2 id="15-api-rest">15. API REST<a class="headerlink" href="#15-api-rest" title="Permanent link">&para;</a></h2>
+<h3 id="151-diretrizes">15.1 Diretrizes<a class="headerlink" href="#151-diretrizes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>API consumida por Angular e .NET MAUI.</li>
+<li>HTTPS obrigatório fora de ambiente local controlado.</li>
+<li>Contratos DTO independentes das entidades EF.</li>
+<li>Paginação, ordenação e filtros para listagens.</li>
+<li>Validação de entrada no backend.</li>
+<li>Respostas de erro padronizadas.</li>
+<li>Documentação OpenAPI/Swagger.</li>
+<li>Versionamento de contrato quando necessário.</li>
+<li>Não expor entidades internas ou dados sensíveis.</li>
+</ul>
+<h3 id="152-recursos-esperados">15.2 Recursos esperados<a class="headerlink" href="#152-recursos-esperados" title="Permanent link">&para;</a></h3>
+<p>A lista abaixo é uma referência de recursos, não um contrato fechado. O
+agente deve mapear os casos de uso existentes e definir endpoints
+consistentes, sem duplicação.</p>
+<hr />
+<p>Recurso                                         Operações esperadas</p>
+<hr />
+<p><code>/api/v1/auth</code>                                  Login, renovação e logout conforme
+                                                  mecanismo adotado</p>
+<p><code>/api/v1/usuarios</code>                              Administração de usuários</p>
+<p><code>/api/v1/perfis</code>                                Perfis e permissões</p>
+<p><code>/api/v1/instrutores</code>                           CRUD lógico, consulta e filtros</p>
+<p><code>/api/v1/instrutores/{id}/qualificacoes</code>        Gerenciar qualificações</p>
+<p><code>/api/v1/instrutores/{id}/disponibilidades</code>     Gerenciar disponibilidade</p>
+<p><code>/api/v1/instrutores/{id}/aptidoes</code>             Consultar e avaliar aptidões</p>
+<p><code>/api/v1/cursos</code>                                Cursos</p>
+<p><code>/api/v1/modulos</code>                               Módulos</p>
+<p><code>/api/v1/disciplinas</code>                           Disciplinas e sequência</p>
+<p><code>/api/v1/ambientes</code>                             Ambientes e recursos</p>
+<p><code>/api/v1/turmas</code>                                Turmas</p>
+<p><code>/api/v1/periodos-letivos</code>                      Períodos letivos</p>
+<p><code>/api/v1/feriados-recessos</code>                     Datas sem aula</p>
+<p><code>/api/v1/agenda</code>                                Consulta da agenda e filtros</p>
+<p><code>/api/v1/programacoes</code>                          Criar e consultar programações</p>
+<p><code>/api/v1/programacoes/{id}/gerar-previa</code>        Simular geração automática</p>
+<p><code>/api/v1/programacoes/{id}/confirmar-geracao</code>   Confirmar geração após validação</p>
+<p><code>/api/v1/encontros/{id}</code>                        Consultar/alterar encontro</p>
+<p><code>/api/v1/encontros/{id}/historico</code>              Consultar histórico</p>
+<p><code>/api/v1/programacoes/{id}/recalcular-previa</code>   Simular recálculo</p>
+<p><code>/api/v1/agenda/reorganizacoes/previa</code>          Simular reorganização</p>
+<p><code>/api/v1/agenda/reorganizacoes/confirmar</code>       Confirmar reorganização</p>
+<p><code>/api/v1/emails/previa</code>                         Preparar prévia de e-mail</p>
+<p><code>/api/v1/emails/enviar</code>                         Confirmar envio manual</p>
+<p><code>/api/v1/auditoria</code>                             Consultar auditoria conforme
+                                                  permissão</p>
+<hr />
+<p>O agente deve ajustar os endpoints ao padrão efetivo da solução,
+registrar contratos e evitar criar rotas redundantes.</p>
+<h3 id="153-operacoes-de-previa-e-confirmacao">15.3 Operações de prévia e confirmação<a class="headerlink" href="#153-operacoes-de-previa-e-confirmacao" title="Permanent link">&para;</a></h3>
+<p>Operações que gerem múltiplas alterações devem separar: -
+Simulação/prévia. - Confirmação.</p>
+<p>A confirmação deve revalidar as condições relevantes para evitar que
+alterações concorrentes invalidem uma prévia antiga. Não confiar
+cegamente em dados de simulação armazenados no cliente.</p>
+<h2 id="16-frontend-web-angular">16. Frontend Web --- Angular<a class="headerlink" href="#16-frontend-web-angular" title="Permanent link">&para;</a></h2>
+<h3 id="161-responsabilidades">16.1 Responsabilidades<a class="headerlink" href="#161-responsabilidades" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Interface completa de gestão.</li>
+<li>Login e controle visual de acesso.</li>
+<li>Cadastros e consultas.</li>
+<li>Agenda acadêmica diária, semanal e mensal.</li>
+<li>Filtros combináveis.</li>
+<li>Formulários de programação.</li>
+<li>Prévia e confirmação de geração automática.</li>
+<li>Prévia e confirmação de recálculo/reorganização.</li>
+<li>Consulta de histórico.</li>
+<li>Prévia e confirmação de envio manual de e-mail.</li>
+<li>Mensagens claras de validação e conflito.</li>
+</ul>
+<h3 id="162-organizacao-sugerida">16.2 Organização sugerida<a class="headerlink" href="#162-organizacao-sugerida" title="Permanent link">&para;</a></h3>
+<p>Organizar por funcionalidades/domínios, por exemplo: - <code>core/</code>:
+autenticação, interceptors, guards, configuração global. - <code>shared/</code>:
+componentes, pipes, diretivas e utilitários reutilizáveis. -
+<code>features/instrutores/</code> - <code>features/cursos/</code> - <code>features/disciplinas/</code> -
+<code>features/ambientes/</code> - <code>features/turmas/</code> - <code>features/agenda/</code> -
+<code>features/usuarios/</code> - <code>features/auditoria/</code> - <code>features/comunicacao/</code></p>
+<p>Adaptar à estrutura existente se houver padrão estabelecido.</p>
+<h3 id="163-regras-de-interface">16.3 Regras de interface<a class="headerlink" href="#163-regras-de-interface" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Não duplicar regras de negócio no frontend.</li>
+<li>Validar campos para melhorar experiência, mas considerar sempre a
+    validação do backend como definitiva.</li>
+<li>Exibir conflitos com data, horário e recurso.</li>
+<li>Não confirmar alterações em lote sem prévia e confirmação explícita.</li>
+<li>Não permitir que usuários sem permissão acionem operações
+    protegidas.</li>
+<li>A agenda deve permitir filtros combinados e navegação entre dia,
+    semana e mês.</li>
+<li>Interfaces responsivas e acessíveis.</li>
+</ul>
+<h2 id="17-mobile-net-maui">17. Mobile --- .NET MAUI<a class="headerlink" href="#17-mobile-net-maui" title="Permanent link">&para;</a></h2>
+<h3 id="171-responsabilidades">17.1 Responsabilidades<a class="headerlink" href="#171-responsabilidades" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Aplicação simplificada para coordenação e usuários autorizados.</li>
+<li>Consumo exclusivo da API backend.</li>
+<li>Autenticação segura.</li>
+<li>Consulta e operação da agenda conforme permissões.</li>
+<li>Consulta de instrutores, turmas e encontros conforme escopo
+    autorizado.</li>
+<li>Reorganização inteligente para usuários com permissão específica.</li>
+<li>Exibição de prévias e confirmação de operações que alterem múltiplos
+    encontros.</li>
+</ul>
+<h3 id="172-arquitetura">17.2 Arquitetura<a class="headerlink" href="#172-arquitetura" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Adotar MVVM.</li>
+<li>Separar Views, ViewModels, serviços de API e modelos de
+    apresentação.</li>
+<li>Centralizar chamadas HTTP em serviços.</li>
+<li>Tratar indisponibilidade de rede e expiração de sessão.</li>
+<li>Não acessar MySQL diretamente.</li>
+<li>Não implementar regras de conflito localmente como autoridade.</li>
+<li>Não disponibilizar funções a instrutores na primeira versão.</li>
+</ul>
+<h3 id="173-escopo-pendente">17.3 Escopo pendente<a class="headerlink" href="#173-escopo-pendente" title="Permanent link">&para;</a></h3>
+<p>O envio de e-mail no Mobile e o conjunto exato de cadastros/alterações
+liberados além do escopo de agenda ainda não estão definidos. Não
+assumir que todos os recursos Web estarão no Mobile.</p>
+<h2 id="18-e-mail">18. E-mail<a class="headerlink" href="#18-e-mail" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Implementar serviço de e-mail na Infrastructure.</li>
+<li>O envio deve ocorrer somente após ação manual e confirmação do
+    usuário.</li>
+<li>Preparar a mensagem a partir dos dados atuais da programação.</li>
+<li>Permitir revisão de destinatário, endereço, assunto e conteúdo antes
+    do envio.</li>
+<li>Registrar cada tentativa, inclusive falhas.</li>
+<li>Reenvio cria novo registro.</li>
+<li>Credenciais devem vir de secret manager/variáveis protegidas, nunca
+    do código-fonte.</li>
+<li>Implementar timeout, tratamento de falhas e logs sem segredos.</li>
+<li>Não criar gatilhos automáticos de envio.</li>
+</ul>
+<h2 id="19-auditoria-e-logging">19. Auditoria e logging<a class="headerlink" href="#19-auditoria-e-logging" title="Permanent link">&para;</a></h2>
+<h3 id="191-auditoria-de-negocio">19.1 Auditoria de negócio<a class="headerlink" href="#191-auditoria-de-negocio" title="Permanent link">&para;</a></h3>
+<p>Registrar eventos definidos na Documentação Funcional 1.4. Sempre que
+aplicável: - Usuário. - Data/hora UTC. - Módulo. - Operação. - Entidade
+e identificador. - Valores anteriores/novos. - Resultado. - Origem
+Web/Mobile. - Correlação da requisição/operação.</p>
+<h3 id="192-logging-tecnico">19.2 Logging técnico<a class="headerlink" href="#192-logging-tecnico" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Utilizar logging estruturado.</li>
+<li>Correlacionar logs com requisições.</li>
+<li>Separar log técnico de auditoria de negócio.</li>
+<li>Não registrar senhas, tokens, cookies, chaves, segredos ou conteúdo
+    sensível desnecessário.</li>
+<li>Definir níveis de log apropriados.</li>
+<li>Registrar exceções sem expor detalhes internos ao cliente.</li>
+</ul>
+<h3 id="193-protecao">19.3 Proteção<a class="headerlink" href="#193-protecao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Usuários comuns não podem alterar ou excluir registros de auditoria.</li>
+<li>Aplicar autorização específica para consulta.</li>
+<li>Garantir integridade e rastreabilidade.</li>
+</ul>
+<h2 id="20-banco-de-dados-e-persistencia">20. Banco de dados e persistência<a class="headerlink" href="#20-banco-de-dados-e-persistencia" title="Permanent link">&para;</a></h2>
+<h3 id="201-mysql">20.1 MySQL<a class="headerlink" href="#201-mysql" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Utilizar MySQL como banco relacional central.</li>
+<li>Definir versão estável compatível com a versão do provedor EF Core
+    escolhida.</li>
+<li>Usar migrations versionadas.</li>
+<li>Mapear explicitamente relacionamentos e restrições.</li>
+<li>Criar índices conforme consultas reais.</li>
+<li>Usar transações nas operações de geração, recálculo e reorganização.</li>
+<li>Definir estratégia de backup e restauração por ambiente.</li>
+</ul>
+<h3 id="202-entity-framework-core">20.2 Entity Framework Core<a class="headerlink" href="#202-entity-framework-core" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Entidades de domínio não devem depender do EF Core.</li>
+<li>Configurações de mapeamento devem ficar na Infrastructure.</li>
+<li>Evitar lazy loading implícito quando puder gerar consultas
+    imprevisíveis.</li>
+<li>Evitar N+1.</li>
+<li>Projetar consultas para DTOs quando adequado.</li>
+<li>Usar concorrência otimista ou estratégia equivalente nas operações
+    em que alterações simultâneas possam invalidar prévias.</li>
+<li>Não executar migrations automaticamente em produção sem estratégia
+    controlada.</li>
+</ul>
+<h3 id="203-consistencia-transacional">20.3 Consistência transacional<a class="headerlink" href="#203-consistencia-transacional" title="Permanent link">&para;</a></h3>
+<p>Operações que devem ser atômicas: - Confirmação da geração de
+programação. - Recálculo de encontros após mudança de carga horária. -
+Reorganização de calendário. - Alteração em lote de encontros futuros.</p>
+<p>A validação deve ocorrer antes da gravação definitiva ou dentro de
+transação com rollback garantido. Em caso de falha, nenhuma parte da
+operação pode permanecer aplicada.</p>
+<h2 id="21-docker-e-ambientes">21. Docker e ambientes<a class="headerlink" href="#21-docker-e-ambientes" title="Permanent link">&para;</a></h2>
+<h3 id="211-servicos-containerizados">21.1 Serviços containerizados<a class="headerlink" href="#211-servicos-containerizados" title="Permanent link">&para;</a></h3>
+<p>Docker Compose deverá orquestrar, conforme o ambiente: - Backend API. -
+Frontend Angular servido por servidor HTTP apropriado. - MySQL.</p>
+<p>A aplicação .NET MAUI será compilada e distribuída como aplicativo
+nativo, não como container. Ela consome a API.</p>
+<h3 id="212-requisitos">21.2 Requisitos<a class="headerlink" href="#212-requisitos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Dockerfiles separados para backend e frontend.</li>
+<li>Imagem oficial e suportada do MySQL.</li>
+<li>Volume persistente para dados do banco.</li>
+<li>Rede interna entre serviços.</li>
+<li>Health checks.</li>
+<li>Variáveis de ambiente.</li>
+<li><code>.env.example</code> sem segredos reais.</li>
+<li>Usuário do container com privilégio mínimo sempre que possível.</li>
+<li>Separação de configurações de desenvolvimento, homologação e
+    produção.</li>
+<li>Não publicar a porta do banco em produção sem necessidade.</li>
+<li>Não armazenar dados persistentes apenas na camada efêmera do
+    container.</li>
+</ul>
+<h3 id="213-ambientes">21.3 Ambientes<a class="headerlink" href="#213-ambientes" title="Permanent link">&para;</a></h3>
+<p>Manter configuração distinta para: - Desenvolvimento. - Homologação. -
+Produção.</p>
+<p>Credenciais, strings de conexão, chaves e senhas devem ser fornecidas
+por mecanismos seguros do ambiente.</p>
+<h2 id="22-github-e-cicd">22. GitHub e CI/CD<a class="headerlink" href="#22-github-e-cicd" title="Permanent link">&para;</a></h2>
+<h3 id="221-repositorio">22.1 Repositório<a class="headerlink" href="#221-repositorio" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Versionar código, documentação, migrations e arquivos de
+    configuração não secretos.</li>
+<li>Não versionar <code>.env</code> com credenciais.</li>
+<li>Manter <code>.gitignore</code> adequado para .NET, Angular, MAUI, IDEs e
+    Docker.</li>
+<li>Utilizar branches e pull requests conforme política do projeto.</li>
+<li>Commits no padrão Conventional Commits.</li>
+</ul>
+<h3 id="222-github-actions">22.2 GitHub Actions<a class="headerlink" href="#222-github-actions" title="Permanent link">&para;</a></h3>
+<p>Criar workflows para: 1. Restore de dependências. 2. Build backend. 3.
+Testes backend. 4. Instalação e build Angular. 5. Testes frontend
+disponíveis. 6. Build MAUI para plataformas-alvo configuradas. 7.
+Análise estática/lint quando aplicável. 8. Publicação de artefatos. 9.
+Deploy para ambientes autorizados, com secrets e aprovações.</p>
+<p>Não executar deploy de produção sem configuração explícita de ambiente,
+credenciais e aprovação.</p>
+<h2 id="23-seguranca">23. Segurança<a class="headerlink" href="#23-seguranca" title="Permanent link">&para;</a></h2>
+<p>Requisitos mínimos: - HTTPS. - Hash seguro de senhas. - Autorização no
+backend. - Validação de entrada. - Proteção contra exposição de dados. -
+CORS restrito aos domínios autorizados. - Segredos fora do código. -
+Dependências atualizadas e verificadas. - Logs sem credenciais. - Rate
+limiting em endpoints sensíveis quando apropriado. - Tratamento de erros
+sem stack trace para o cliente. - Princípio do menor privilégio. -
+Proteção dos endpoints de auditoria e reorganização. - Revisão de
+segurança antes de produção.</p>
+<h2 id="24-testes-e-qualidade">24. Testes e qualidade<a class="headerlink" href="#24-testes-e-qualidade" title="Permanent link">&para;</a></h2>
+<h3 id="241-testes-unitarios">24.1 Testes unitários<a class="headerlink" href="#241-testes-unitarios" title="Permanent link">&para;</a></h3>
+<p>Cobrir: - Cálculo de carga horária. - Encontro final reduzido. - Dias
+selecionados. - Feriados e recessos. - Duração específica por
+disciplina. - Sequência acadêmica. - Validação de aptidão. -
+Disponibilidade do instrutor. - Conflitos de sobreposição. - Capacidade
+e conflitos de ambiente. - Preservação de aulas realizadas. -
+Reorganização e rollback.</p>
+<h3 id="242-testes-de-integracao">24.2 Testes de integração<a class="headerlink" href="#242-testes-de-integracao" title="Permanent link">&para;</a></h3>
+<p>Cobrir: - Persistência e relacionamentos. - Migrations. - Endpoints. -
+Autenticação e autorização. - Transações. - Prévia e confirmação. -
+Auditoria. - Serviço de e-mail com dependência substituída/mock em
+testes.</p>
+<h3 id="243-testes-frontend-e-mobile">24.3 Testes frontend e mobile<a class="headerlink" href="#243-testes-frontend-e-mobile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Componentes e formulários.</li>
+<li>Guards e permissões visuais.</li>
+<li>Filtros da agenda.</li>
+<li>Exibição de conflitos.</li>
+<li>Fluxo de prévia e confirmação.</li>
+<li>Tratamento de erros de API.</li>
+<li>Responsividade Web.</li>
+<li>Navegação e estados de carregamento no Mobile.</li>
+</ul>
+<h3 id="244-testes-de-regressao">24.4 Testes de regressão<a class="headerlink" href="#244-testes-de-regressao" title="Permanent link">&para;</a></h3>
+<p>Toda alteração em calendário deve executar testes dos cenários
+existentes de geração, conflito, alteração, recálculo e reorganização.</p>
+<h3 id="245-gates-de-qualidade">24.5 Gates de qualidade<a class="headerlink" href="#245-gates-de-qualidade" title="Permanent link">&para;</a></h3>
+<p>A implementação deverá passar por: 1. Architecture Gate. 2. Business
+Rules Gate. 3. Database Gate. 4. Backend Gate. 5. Frontend Gate. 6.
+Mobile Gate. 7. Security Gate. 8. Performance Gate. 9. Tests Gate. 10.
+Documentation Gate. 11. Deployment Gate.</p>
+<p>Falha crítica em gate obrigatório impede considerar a entrega concluída.</p>
+<h2 id="25-observabilidade-e-operacao">25. Observabilidade e operação<a class="headerlink" href="#25-observabilidade-e-operacao" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Disponibilizar health checks da API e dependências essenciais.</li>
+<li>Monitorar falhas de integração com MySQL e serviço de e-mail.</li>
+<li>Correlacionar requisições e operações de agenda.</li>
+<li>Registrar falhas de geração/reorganização com identificador de
+    correlação.</li>
+<li>Não expor dados pessoais desnecessários em logs.</li>
+<li>Documentar procedimentos de backup, restore e recuperação.</li>
+<li>Documentar configuração e inicialização local.</li>
+</ul>
+<h2 id="26-preparacao-para-multiplas-unidades">26. Preparação para múltiplas unidades<a class="headerlink" href="#26-preparacao-para-multiplas-unidades" title="Permanent link">&para;</a></h2>
+<p>A primeira versão não implementa o módulo de unidades.</p>
+<p>A arquitetura deve evitar decisões que impeçam: - Instrutor associado a
+múltiplas unidades. - Cursos ofertados por unidade. - Disponibilidade
+por unidade. - Ambientes por unidade. - Agenda filtrada por unidade.</p>
+<p>Não criar telas ou regras operacionais de unidade sem requisito
+aprovado. Se a modelagem inicial incluir pontos de extensão, documentar
+o motivo e evitar complexidade prematura.</p>
+<h2 id="27-ordem-recomendada-de-implementacao">27. Ordem recomendada de implementação<a class="headerlink" href="#27-ordem-recomendada-de-implementacao" title="Permanent link">&para;</a></h2>
+<p>A ordem abaixo respeita dependências funcionais e técnicas:</p>
+<p><strong>Fase 0 --- Descoberta</strong> - Inspecionar repositório. - Ler documentação
+funcional e técnica. - Mapear estado atual. - Confirmar matriz de
+versões. - Registrar ADRs necessários. - Identificar pendências
+bloqueantes.</p>
+<p><strong>Fase 1 --- Fundação</strong> - Estrutura da solução. - Configuração de
+ambientes. - Banco e migrations iniciais. - Autenticação/autorização. -
+Tratamento de erros. - Logging e auditoria base. - CI inicial.</p>
+<p><strong>Fase 2 --- Cadastros de base</strong> - Usuários e permissões. - Instrutores
+e qualificações. - Disponibilidade. - Cursos, módulos e disciplinas. -
+Aptidão. - Ambientes. - Turmas e períodos letivos. - Feriados e
+recessos.</p>
+<p><strong>Fase 3 --- Agenda básica</strong> - Programações. - Encontros individuais. -
+Consultas e filtros. - Visualizações dia/semana/mês. - Alteração
+individual. - Status e histórico.</p>
+<p><strong>Fase 4 --- Regras avançadas</strong> - Validação centralizada de conflitos. -
+Sequência acadêmica. - Agendamento automático. - Prévia e confirmação. -
+Duração variável e último encontro reduzido. - Recálculo de carga
+horária.</p>
+<p><strong>Fase 5 --- Reorganização</strong> - Prévia consolidada. - Recalcular
+encontros futuros. - Preservar aulas realizadas. - Transação/rollback. -
+Permissão <code>CALENDARIO_REORGANIZAR_PERIODOS</code>. - Auditoria detalhada.</p>
+<p><strong>Fase 6 --- Aplicações</strong> - Completar interface Web. - Implementar
+Mobile simplificado. - Garantir paridade de regras por meio da API.</p>
+<p><strong>Fase 7 --- Comunicação e entrega</strong> - Prévia e envio manual de e-mail
+Web. - Histórico de tentativas. - Testes integrados. - Docker Compose. -
+GitHub Actions. - Documentação de deploy.</p>
+<p>A ordem poderá ser ajustada após análise do repositório, desde que
+dependências e critérios de aceite sejam respeitados.</p>
+<h2 id="28-criterios-tecnicos-de-conclusao">28. Critérios técnicos de conclusão<a class="headerlink" href="#28-criterios-tecnicos-de-conclusao" title="Permanent link">&para;</a></h2>
+<p>Uma funcionalidade só poderá ser considerada concluída quando: - O caso
+de uso estiver implementado na camada correta. - A persistência estiver
+mapeada e migrada. - A API possuir contrato consistente e autorização. -
+Web/Mobile consumirem a API sem duplicar regras. - Testes aplicáveis
+estiverem implementados e aprovados. - Logs e auditoria estiverem
+adequados. - Documentação estiver atualizada. - Não houver segredo no
+repositório. - O comportamento respeitar a Documentação Funcional 1.4.</p>
+<p>A entrega geral exige: - Build backend aprovado. - Build Angular
+aprovado. - Build MAUI para os alvos configurados aprovado. - Testes
+aprovados. - Migrations verificadas. - Docker Compose validado. -
+Workflows CI executados. - Gates de qualidade aprovados ou ressalvas
+formalmente aceitas. - Pendências e limitações documentadas.</p>
+<h2 id="29-pendencias-tecnicas-e-funcionais">29. Pendências técnicas e funcionais<a class="headerlink" href="#29-pendencias-tecnicas-e-funcionais" title="Permanent link">&para;</a></h2>
+<p>Não fechar por suposição:</p>
+<hr />
+<p>ID                      Pendência               Orientação</p>
+<hr />
+<p>PT-01                   Matriz numérica         Selecionar versões
+                          definitiva de .NET,     estáveis compatíveis,
+                          Angular, MAUI, MySQL e  registrar e fixar.
+                          bibliotecas.            </p>
+<p>PT-02                   Unidade do intervalo    Isolar regra; aguardar
+                          entre disciplinas: dias decisão funcional.
+                          corridos ou dias      <br />
+                          selecionados.           </p>
+<p>PT-03                   Comportamento quando    Detectar insuficiência
+                          período não comportar a e não truncar/estender
+                          carga horária.          automaticamente.</p>
+<p>PT-04                   Regras para alteração   Preservar encontros
+                          de horário/duração após realizados; não
+                          aulas realizadas.       presumir efeitos
+                                                  adicionais.</p>
+<p>PT-05                   Envio manual de e-mail  Não incluir como
+                          pelo Mobile.            requisito obrigatório
+                                                  até decisão.</p>
+<p>PT-06                   Escopo exato de         Implementar escopo
+                          cadastros/alterações no mínimo definido e
+                          Mobile.                 evoluir mediante
+                                                  aprovação.</p>
+<p>PT-07                   Política detalhada de   Registrar proposta e
+                          retenção de auditoria e submeter à decisão
+                          dados pessoais.         responsável.</p>
+<p>PT-08                   Alvos/plataformas de    Confirmar plataformas
+                          distribuição MAUI.      de publicação antes de
+                                                  configurar pipeline
+                                                  final.</p>
+<p>PT-09                   Provedor e configuração Definir por ambiente e
+                          operacional do serviço  armazenar segredos de
+                          de e-mail.              forma segura.</p>
+<p>PT-10                   Estratégia concreta de  Registrar ADR e
+                          sessão/token e          garantir segurança
+                          provedores futuros.     Web/Mobile.</p>
+<hr />
+<h2 id="30-entrega-obrigatoria-do-agente-de-implementacao">30. Entrega obrigatória do agente de implementação<a class="headerlink" href="#30-entrega-obrigatoria-do-agente-de-implementacao" title="Permanent link">&para;</a></h2>
+<p>Ao concluir cada etapa, o agente deve produzir relatório contendo:</p>
+<h3 id="301-resumo">30.1 Resumo<a class="headerlink" href="#301-resumo" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Objetivo implementado.</li>
+<li>Escopo realizado.</li>
+<li>Requisitos funcionais atendidos.</li>
+</ul>
+<h3 id="302-analise-do-repositorio">30.2 Análise do repositório<a class="headerlink" href="#302-analise-do-repositorio" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Estrutura encontrada.</li>
+<li>Componentes reutilizados.</li>
+<li>Divergências identificadas.</li>
+<li>Decisões técnicas/ADRs.</li>
+</ul>
+<h3 id="303-arquivos-alterados">30.3 Arquivos alterados<a class="headerlink" href="#303-arquivos-alterados" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Arquivos criados.</li>
+<li>Arquivos modificados.</li>
+<li>Arquivos removidos, com justificativa.</li>
+</ul>
+<h3 id="304-persistencia-e-api">30.4 Persistência e API<a class="headerlink" href="#304-persistencia-e-api" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Entidades/tabelas/migrations.</li>
+<li>Endpoints e contratos.</li>
+<li>Permissões aplicadas.</li>
+</ul>
+<h3 id="305-testes">30.5 Testes<a class="headerlink" href="#305-testes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Testes executados.</li>
+<li>Resultado de build.</li>
+<li>Falhas e limitações.</li>
+<li>Cobertura relevante, quando disponível.</li>
+</ul>
+<h3 id="306-qualidade-e-seguranca">30.6 Qualidade e segurança<a class="headerlink" href="#306-qualidade-e-seguranca" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Gates executados e resultados.</li>
+<li>Análise de segredos e dados sensíveis.</li>
+<li>Riscos conhecidos.</li>
+</ul>
+<h3 id="307-pendencias">30.7 Pendências<a class="headerlink" href="#307-pendencias" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Decisões aguardadas.</li>
+<li>Funcionalidades não implementadas.</li>
+<li>Próximos passos.</li>
+</ul>
+<p>O agente não deve declarar conclusão se houver falha crítica, teste
+obrigatório não executado ou regra funcional implementada por suposição.</p>
+<hr />
+<p><strong>Fim da Especificação Técnica 2.0</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

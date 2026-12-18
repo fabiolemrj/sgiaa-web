@@ -1,0 +1,3273 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manual do usuário dos módulos Web e Mobile do SGIAA">
+      
+      
+      
+        <link rel="canonical" href="https://sgiaa-web.onrender.com/functional/documentacao-funcional-1.4/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>DOCUMENTAÇÃO FUNCIONAL --- SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA - Manual do Usuário — SGIAA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#documentacao-funcional-sistema-de-gestao-de-instrutores-e-agenda-academica" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-header__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual do Usuário — SGIAA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DOCUMENTAÇÃO FUNCIONAL --- SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-nav__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Manual do Usuário — SGIAA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do Usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do Usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/sumario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sumário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/primeiro-acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeiro acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfis e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/problemas-comuns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problemas comuns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perguntas frequentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frontend Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/visao-geral-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/instrutores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instrutores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/cursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/modulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/disciplinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/ambientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/turmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turmas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/periodos-letivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Períodos Letivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/feriados-recessos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feriados/Recessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/reorganizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorganização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comunicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/sobre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/visao-geral-mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/login-e-inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Login e Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/cadastros-consulta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta de cadastros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/sobre-e-licenca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre e licença
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/solucao-problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/assets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governança
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governança
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/matriz-rastreabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/publicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publicação e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/assets/checklist-capturas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de capturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/_template-secao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template de seção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivo-do-documento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivo do documento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-objetivo-do-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Objetivo do sistema
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-escopo-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Escopo funcional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Escopo funcional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-incluido-na-primeira-versao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Incluído na primeira versão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-fora-do-escopo-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Fora do escopo inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-perfis-usuarios-e-permissoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Perfis, usuários e permissões
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Perfis, usuários e permissões">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-perfis-iniciais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Perfis iniciais
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-autorizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Autorização
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-autenticacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Autenticação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-gestao-de-instrutores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Gestão de instrutores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Gestão de instrutores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-cadastro-principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Cadastro principal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-qualificacoes-e-historico-profissional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Qualificações e histórico profissional
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-situacao-do-instrutor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Situação do instrutor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-disponibilidade-dos-instrutores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Disponibilidade dos instrutores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Disponibilidade dos instrutores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-dias-da-semana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Dias da semana
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-periodos-e-horarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Períodos e horários
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-regras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Regras
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-estrutura-academica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Estrutura acadêmica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Estrutura acadêmica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-curso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Curso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-modulo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Módulo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-disciplina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Disciplina
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-sequencia-opcional-de-realizacao-das-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Sequência opcional de realização das disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-aptidao-de-instrutores-para-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Aptidão de instrutores para disciplinas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Aptidão de instrutores para disciplinas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-relacao-instrutor-disciplina" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Relação instrutor-disciplina
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-avaliacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Avaliação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-consultas-de-instrutores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Consultas de instrutores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-ambientes-e-salas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Ambientes e salas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Ambientes e salas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-cadastro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Cadastro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-uso-no-agendamento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Uso no agendamento
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-turmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Turmas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Turmas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-cadastro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 Cadastro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-regras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 Regras
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-periodos-letivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Períodos letivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-agenda-academica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Agenda acadêmica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Agenda acadêmica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.1 Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-dados-da-programacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.2 Dados da programação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-geracao-de-encontros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.3 Geração de encontros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134-visualizacoes-e-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.4 Visualizações e filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#135-alteracoes-pela-agenda" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13.5 Alterações pela agenda
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-agendamento-automatico-de-uma-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Agendamento automático de uma turma
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Agendamento automático de uma turma">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-condicao-de-disponibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 Condição de disponibilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-dados-informados-pela-coordenacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 Dados informados pela coordenação
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-ordenacao-das-disciplinas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 Ordenação das disciplinas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144-calculo-dos-encontros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 Cálculo dos encontros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145-regras-especiais-de-calculo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 Regras especiais de cálculo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#146-limite-de-periodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 Limite de período
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-validacao-de-conflitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Validação de conflitos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Validação de conflitos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#151-instrutor-informado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.1 Instrutor informado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#152-instrutor-nao-informado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.2 Instrutor não informado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#153-ambiente-informado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.3 Ambiente informado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#154-ambiente-nao-informado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.4 Ambiente não informado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#155-sobreposicao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.5 Sobreposição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#156-resultado-da-validacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15.6 Resultado da validação
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-situacao-e-execucao-das-aulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        16. Situação e execução das aulas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-reorganizacao-inteligente-do-calendario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17. Reorganização inteligente do calendário
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="17. Reorganização inteligente do calendário">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#171-autorizacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.1 Autorização
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#172-operacoes-permitidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.2 Operações permitidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#173-regras-obrigatorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.3 Regras obrigatórias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-comunicacao-por-e-mail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18. Comunicação por e-mail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="18. Comunicação por e-mail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#181-modalidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.1 Modalidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#182-fluxo-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.2 Fluxo Web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#183-conteudo-possivel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.3 Conteúdo possível
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#184-historico-e-falhas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.4 Histórico e falhas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#185-seguranca" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.5 Segurança
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#186-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        18.6 Mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-auditoria-e-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19. Auditoria e logs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="19. Auditoria e logs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#191-eventos-a-registrar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19.1 Eventos a registrar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#192-dados-minimos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19.2 Dados mínimos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#193-protecao-e-historico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        19.3 Proteção e histórico
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#20-aplicacoes-web-e-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20. Aplicações Web e Mobile
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20. Aplicações Web e Mobile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#201-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.1 Web
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#202-mobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.2 Mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-multiplas-unidades-preparacao-futura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        21. Múltiplas unidades --- preparação futura
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-regras-gerais-de-integridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22. Regras gerais de integridade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-criterios-de-aceitacao-funcionais" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23. Critérios de aceitação funcionais
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-orientacoes-para-agentes-de-implementacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24. Orientações para agentes de implementação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-decisoes-pendentes-nao-presumir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        25. Decisões pendentes --- não presumir
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="documentacao-funcional-sistema-de-gestao-de-instrutores-e-agenda-academica">DOCUMENTAÇÃO FUNCIONAL --- SISTEMA DE GESTÃO DE INSTRUTORES E AGENDA ACADÊMICA<a class="headerlink" href="#documentacao-funcional-sistema-de-gestao-de-instrutores-e-agenda-academica" title="Permanent link">&para;</a></h1>
+<p><strong>Versão:</strong> 1.4\
+<strong>Tipo:</strong> Especificação de Requisitos Funcionais e Regras de Negócio\
+<strong>Status:</strong> Base funcional aprovada para implementação, respeitando as
+pendências explicitadas neste documento\
+<strong>Idioma:</strong> Português (Brasil)</p>
+<hr />
+<h2 id="1-objetivo-do-documento">1. Objetivo do documento<a class="headerlink" href="#1-objetivo-do-documento" title="Permanent link">&para;</a></h2>
+<p>Este documento define o comportamento esperado do Sistema de Gestão de
+Instrutores e Agenda Acadêmica. Deve ser utilizado como fonte oficial
+dos requisitos funcionais, fluxos operacionais, regras de negócio e
+critérios de aceitação.</p>
+<p>O documento destina-se à coordenação, aos responsáveis pelo produto, aos
+analistas e aos agentes de implementação.</p>
+<p>A implementação deve respeitar os requisitos aqui descritos. Quando uma
+regra estiver marcada como <strong>PENDENTE DE DECISÃO</strong>, o agente não poderá
+inventar um comportamento definitivo. Deve registrar a pendência e
+solicitar decisão antes de implementar a parte afetada.</p>
+<h2 id="2-objetivo-do-sistema">2. Objetivo do sistema<a class="headerlink" href="#2-objetivo-do-sistema" title="Permanent link">&para;</a></h2>
+<p>Disponibilizar uma plataforma integrada para administrar instrutores,
+qualificações, cursos, módulos, disciplinas, turmas, períodos letivos,
+ambientes e agenda acadêmica.</p>
+<p>A agenda acadêmica é o núcleo operacional do sistema. Deve permitir
+programação individual e geração automática de encontros, acompanhamento
+da execução das aulas, prevenção de conflitos e reorganização controlada
+do calendário.</p>
+<p>A solução terá: - Aplicação Web para gestão completa. - Aplicação Mobile
+simplificada, destinada à coordenação e a usuários autorizados. -
+Backend centralizado, responsável pelas regras de negócio, autenticação,
+autorização e validações. - Banco de dados centralizado, compartilhado
+pelas aplicações Web e Mobile.</p>
+<h2 id="3-escopo-funcional">3. Escopo funcional<a class="headerlink" href="#3-escopo-funcional" title="Permanent link">&para;</a></h2>
+<h3 id="31-incluido-na-primeira-versao">3.1 Incluído na primeira versão<a class="headerlink" href="#31-incluido-na-primeira-versao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Autenticação própria por usuário e senha.</li>
+<li>Administração de usuários, perfis e permissões.</li>
+<li>Cadastro e consulta de instrutores.</li>
+<li>Cadastro de formações, cursos, certificações, experiências e
+    qualificações dos instrutores.</li>
+<li>Cadastro da disponibilidade semanal dos instrutores.</li>
+<li>Avaliação da aptidão de instrutores para ministrar disciplinas.</li>
+<li>Cadastro de cursos, módulos e disciplinas.</li>
+<li>Definição opcional de sequência de realização de disciplinas.</li>
+<li>Cadastro de ambientes/salas e recursos.</li>
+<li>Cadastro de turmas e períodos letivos opcionais.</li>
+<li>Agenda acadêmica com visualizações diária, semanal e mensal.</li>
+<li>Filtros combináveis por curso, disciplina, instrutor e turma.</li>
+<li>Programação individual de aulas e geração automática de encontros.</li>
+<li>Validação de aptidão, disponibilidade e conflitos de instrutores e
+    ambientes.</li>
+<li>Alteração individual de encontros e alteração de encontros futuros.</li>
+<li>Controle dos estados de execução das aulas.</li>
+<li>Reorganização inteligente do calendário, sujeita à permissão
+    específica.</li>
+<li>Envio manual de e-mails a instrutores pela aplicação Web.</li>
+<li>Histórico e auditoria das operações relevantes.</li>
+</ul>
+<h3 id="32-fora-do-escopo-inicial">3.2 Fora do escopo inicial<a class="headerlink" href="#32-fora-do-escopo-inicial" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Cadastro individual de alunos. Na primeira versão será armazenada
+    somente a quantidade de alunos por turma.</li>
+<li>Uso do aplicativo Mobile por instrutores.</li>
+<li>Distribuição de uma mesma disciplina entre vários instrutores em
+    dias diferentes.</li>
+<li>Gestão de múltiplas unidades em operação. A arquitetura deverá
+    permitir essa evolução, mas o recurso não será implementado na
+    primeira versão.</li>
+<li>Armazenamento de documentos comprobatórios de formação/certificação.
+    A estrutura poderá ser evoluída futuramente.</li>
+<li>Integração efetiva com provedores Google e Microsoft para login. A
+    arquitetura deverá estar preparada, mas o método inicial será
+    usuário e senha próprios.</li>
+<li>Envio automático de e-mails por eventos do sistema.</li>
+</ul>
+<h2 id="4-perfis-usuarios-e-permissoes">4. Perfis, usuários e permissões<a class="headerlink" href="#4-perfis-usuarios-e-permissoes" title="Permanent link">&para;</a></h2>
+<h3 id="41-perfis-iniciais">4.1 Perfis iniciais<a class="headerlink" href="#41-perfis-iniciais" title="Permanent link">&para;</a></h3>
+<p><strong>Administrador</strong> - Acesso completo ao sistema. - Gerencia usuários,
+perfis, permissões e configurações. - Consulta auditoria. - Pode
+executar as operações administrativas e funcionais.</p>
+<p><strong>Coordenação</strong> - Gerencia instrutores, qualificações, aptidões e
+disponibilidades. - Gerencia cursos, módulos, disciplinas, turmas,
+períodos e ambientes. - Cria e altera programações e encontros. -
+Consulta e reorganiza calendários conforme suas permissões. - Envia
+e-mails quando possuir a permissão correspondente.</p>
+<p><strong>Consulta</strong> - Acesso somente para visualização, conforme permissões
+concedidas. - Não pode criar, alterar ou excluir informações.</p>
+<h3 id="42-autorizacao">4.2 Autorização<a class="headerlink" href="#42-autorizacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>As permissões devem ser configuráveis e não podem depender
+    exclusivamente do nome do perfil.</li>
+<li>O backend deve validar permissões em toda operação protegida.</li>
+<li>Web e Mobile devem respeitar as mesmas regras de autorização.</li>
+<li>A permissão especial de reorganização é
+    <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
+<li>Operações de envio de e-mail também devem exigir autorização
+    específica.</li>
+<li>O Mobile é destinado à coordenação e a usuários autorizados. Não
+    será disponibilizado a instrutores na primeira versão.</li>
+</ul>
+<h3 id="43-autenticacao">4.3 Autenticação<a class="headerlink" href="#43-autenticacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>O método inicial será login e senha próprios.</li>
+<li>A autenticação e a autorização serão centralizadas no backend.</li>
+<li>O modelo deve permitir futura integração com Google e Microsoft sem
+    exigir reescrita das regras de negócio.</li>
+</ul>
+<h2 id="5-gestao-de-instrutores">5. Gestão de instrutores<a class="headerlink" href="#5-gestao-de-instrutores" title="Permanent link">&para;</a></h2>
+<h3 id="51-cadastro-principal">5.1 Cadastro principal<a class="headerlink" href="#51-cadastro-principal" title="Permanent link">&para;</a></h3>
+<p>O cadastro do instrutor deve contemplar: - Nome completo. - Telefone
+pessoal/celular. - Telefone adicional. - E-mail pessoal. - E-mail
+corporativo. - Escolaridade. - Indicador de que possui certificações. -
+Situação: ativo ou inativo.</p>
+<h3 id="52-qualificacoes-e-historico-profissional">5.2 Qualificações e histórico profissional<a class="headerlink" href="#52-qualificacoes-e-historico-profissional" title="Permanent link">&para;</a></h3>
+<p>Um instrutor poderá possuir múltiplos registros de: - Formações
+acadêmicas. - Cursos realizados. - Certificações. - Experiências
+profissionais. - Outras qualificações relevantes.</p>
+<p>Cada registro deve permitir, conforme sua natureza: - Nome ou título. -
+Instituição. - Carga horária, quando aplicável. - Data de conclusão,
+quando aplicável. - Descrição/observações.</p>
+<p>Os registros de qualificação devem ser independentes, permitindo
+inclusão, edição e consulta sem limitar o instrutor a uma única formação
+ou experiência.</p>
+<p>Documentos comprobatórios, como diplomas, certificados e históricos,
+ficam fora da primeira versão.</p>
+<h3 id="53-situacao-do-instrutor">5.3 Situação do instrutor<a class="headerlink" href="#53-situacao-do-instrutor" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Instrutor ativo pode ser considerado em novos agendamentos, desde
+    que também esteja apto e disponível.</li>
+<li>Instrutor inativo não pode ser alocado em novos agendamentos.</li>
+<li>A inativação não deve apagar o histórico de aulas já realizadas ou
+    programações anteriores.</li>
+</ul>
+<h2 id="6-disponibilidade-dos-instrutores">6. Disponibilidade dos instrutores<a class="headerlink" href="#6-disponibilidade-dos-instrutores" title="Permanent link">&para;</a></h2>
+<h3 id="61-dias-da-semana">6.1 Dias da semana<a class="headerlink" href="#61-dias-da-semana" title="Permanent link">&para;</a></h3>
+<p>A disponibilidade poderá ser cadastrada para qualquer dia: -
+Segunda-feira. - Terça-feira. - Quarta-feira. - Quinta-feira. -
+Sexta-feira. - Sábado. - Domingo.</p>
+<h3 id="62-periodos-e-horarios">6.2 Períodos e horários<a class="headerlink" href="#62-periodos-e-horarios" title="Permanent link">&para;</a></h3>
+<p>Os períodos de referência são: - Manhã. - Tarde. - Noite.</p>
+<p>Para cada período/dia configurado, devem ser informados os horários
+exatos de início e término. O sistema não deve tratar o nome do período
+como substituto dos horários efetivos.</p>
+<h3 id="63-regras">6.3 Regras<a class="headerlink" href="#63-regras" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A disponibilidade é individual por instrutor.</li>
+<li>Um instrutor poderá possuir mais de uma faixa de disponibilidade no
+    mesmo dia, desde que os intervalos sejam consistentes.</li>
+<li>Toda ocorrência de aula deve ser validada contra a disponibilidade
+    cadastrada.</li>
+<li>Uma aula que ultrapasse a faixa disponível não pode ser confirmada.</li>
+<li>Alterações de disponibilidade não devem apagar o histórico; devem
+    ser consideradas nas validações de novos agendamentos e nas
+    alterações futuras, conforme a operação executada.</li>
+</ul>
+<h2 id="7-estrutura-academica">7. Estrutura acadêmica<a class="headerlink" href="#7-estrutura-academica" title="Permanent link">&para;</a></h2>
+<p>A estrutura acadêmica segue a hierarquia:</p>
+<p><strong>Curso → Módulos → Disciplinas</strong></p>
+<h3 id="71-curso">7.1 Curso<a class="headerlink" href="#71-curso" title="Permanent link">&para;</a></h3>
+<p>Cadastro com: - Nome. - Descrição. - Carga horária total. - Situação.</p>
+<h3 id="72-modulo">7.2 Módulo<a class="headerlink" href="#72-modulo" title="Permanent link">&para;</a></h3>
+<p>Cadastro com: - Curso associado. - Nome. - Descrição. - Ordem de
+apresentação. - Situação.</p>
+<h3 id="73-disciplina">7.3 Disciplina<a class="headerlink" href="#73-disciplina" title="Permanent link">&para;</a></h3>
+<p>Cadastro com: - Módulo associado. - Nome. - Descrição. - Carga
+horária. - Situação. - Duração padrão de encontro, quando definida. -
+Duração específica de encontro, quando aplicável.</p>
+<p>A estrutura deve permitir inclusão e evolução de cursos, módulos e
+disciplinas sem depender de listas fixas no código.</p>
+<h3 id="74-sequencia-opcional-de-realizacao-das-disciplinas">7.4 Sequência opcional de realização das disciplinas<a class="headerlink" href="#74-sequencia-opcional-de-realizacao-das-disciplinas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A sequência de realização pode ser definida opcionalmente no
+    contexto do curso.</li>
+<li>Quando houver sequência definida, a ordem cronológica dos períodos
+    das disciplinas deverá respeitá-la.</li>
+<li>Todas as disciplinas podem ser cadastradas e agendadas
+    antecipadamente. Não é necessário aguardar a conclusão efetiva da
+    disciplina anterior.</li>
+<li>A validação considera os períodos completos, isto é, início e
+    término.</li>
+<li>A data de início da disciplina seguinte deve ser igual ou posterior
+    ao término da anterior.</li>
+<li>É proibida a sobreposição dos períodos das disciplinas que
+    participam da sequência.</li>
+<li>Intervalo entre os períodos é permitido.</li>
+<li>Disciplinas sem sequência definida podem ser agendadas livremente,
+    desde que respeitadas as demais regras.</li>
+<li>A regra deve ser validada no cadastro/alteração da sequência, na
+    criação e alteração de calendários e na reorganização inteligente.</li>
+</ul>
+<h2 id="8-aptidao-de-instrutores-para-disciplinas">8. Aptidão de instrutores para disciplinas<a class="headerlink" href="#8-aptidao-de-instrutores-para-disciplinas" title="Permanent link">&para;</a></h2>
+<h3 id="81-relacao-instrutor-disciplina">8.1 Relação instrutor-disciplina<a class="headerlink" href="#81-relacao-instrutor-disciplina" title="Permanent link">&para;</a></h3>
+<p>Um instrutor poderá ministrar disciplinas de cursos diferentes, desde
+que tenha sido avaliado e considerado apto para cada disciplina.</p>
+<p>A aptidão deve ser registrada individualmente por relação entre
+instrutor e disciplina, com os estados: - <strong>Pendente de avaliação</strong>. -
+<strong>Apto</strong>. - <strong>Não apto</strong>.</p>
+<h3 id="82-avaliacao">8.2 Avaliação<a class="headerlink" href="#82-avaliacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>O sistema deve apresentar à coordenação as qualificações cadastradas
+    do instrutor para apoiar a análise de compatibilidade.</li>
+<li>A recomendação do sistema não substitui a decisão humana.</li>
+<li>A decisão final sobre aptidão é da coordenação/usuário autorizado.</li>
+<li>Formação acadêmica ou certificação cadastrada não concede aptidão
+    automaticamente.</li>
+<li>Somente instrutores com status <strong>Apto</strong> podem ser considerados
+    habilitados para novos agendamentos da disciplina.</li>
+<li>Relações pendentes ou não aptas não podem ser usadas para novos
+    agendamentos.</li>
+</ul>
+<h2 id="9-consultas-de-instrutores">9. Consultas de instrutores<a class="headerlink" href="#9-consultas-de-instrutores" title="Permanent link">&para;</a></h2>
+<p>O sistema deve permitir localizar instrutores: - Aptos para determinada
+disciplina. - Disponíveis em determinado dia e horário. - Por curso. -
+Por disciplina/matéria. - Por instrutor/docente.</p>
+<p>Os filtros devem poder ser combinados. Os resultados podem apresentar: -
+Nome. - Telefone. - E-mail. - Disciplinas para as quais está apto. -
+Faixas de disponibilidade.</p>
+<p>A consulta não deve ser confundida com alocação automática. O sistema
+apresenta opções; a escolha de instrutor permanece com a coordenação.</p>
+<h2 id="10-ambientes-e-salas">10. Ambientes e salas<a class="headerlink" href="#10-ambientes-e-salas" title="Permanent link">&para;</a></h2>
+<h3 id="101-cadastro">10.1 Cadastro<a class="headerlink" href="#101-cadastro" title="Permanent link">&para;</a></h3>
+<p>Cada ambiente deve possuir: - Nome/identificação. - Descrição. -
+Capacidade máxima de alunos. - Recursos disponíveis, como computador,
+projetor e quadro. - Situação: ativo ou inativo.</p>
+<h3 id="102-uso-no-agendamento">10.2 Uso no agendamento<a class="headerlink" href="#102-uso-no-agendamento" title="Permanent link">&para;</a></h3>
+<p>A vinculação de ambiente ao encontro é opcional.</p>
+<p>Quando nenhum ambiente for informado: - Não aplicar validação de
+ocupação. - Não aplicar validação de capacidade. - Não impedir o
+agendamento por ausência de sala.</p>
+<p>Quando um ambiente for informado: - Deve estar ativo. - Deve estar
+disponível em todas as ocorrências. - Não pode existir sobreposição
+total ou parcial com outra programação no mesmo ambiente. - Sua
+capacidade deve ser suficiente para a quantidade de alunos da turma. - A
+disponibilidade deve ser validada para todas as datas geradas. - A
+coordenação poderá trocar o ambiente, mediante nova validação.</p>
+<p>Os conflitos de ambiente e de instrutor são independentes. A ausência de
+ambiente não elimina a validação do instrutor, e vice-versa.</p>
+<h2 id="11-turmas">11. Turmas<a class="headerlink" href="#11-turmas" title="Permanent link">&para;</a></h2>
+<h3 id="111-cadastro">11.1 Cadastro<a class="headerlink" href="#111-cadastro" title="Permanent link">&para;</a></h3>
+<p>A turma deve possuir: - Código/identificação. - Curso associado. -
+Período letivo opcional. - Data de início. - Data de término. -
+Quantidade de alunos. - Situação: ativa, concluída ou cancelada.</p>
+<h3 id="112-regras">11.2 Regras<a class="headerlink" href="#112-regras" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Não haverá cadastro individual de alunos na primeira versão.</li>
+<li>Uma disciplina poderá ser oferecida em turmas diferentes.</li>
+<li>Cada turma poderá possuir programação, instrutor e ambiente
+    distintos.</li>
+<li>Na primeira versão, cada disciplina de uma turma terá um único
+    instrutor responsável.</li>
+<li>A divisão da mesma disciplina entre vários instrutores em dias
+    diferentes fica para evolução futura.</li>
+<li>A modelagem deve permitir essa evolução sem reformulação
+    significativa.</li>
+</ul>
+<h2 id="12-periodos-letivos">12. Períodos letivos<a class="headerlink" href="#12-periodos-letivos" title="Permanent link">&para;</a></h2>
+<p>O cadastro de período letivo é opcional.</p>
+<p>Campos: - Nome/identificação, por exemplo, "1º semestre 2027". - Data
+inicial. - Data final. - Situação.</p>
+<p>As turmas podem ou não estar vinculadas a um período letivo. O
+funcionamento da agenda não pode depender da existência de períodos
+cadastrados.</p>
+<h2 id="13-agenda-academica">13. Agenda acadêmica<a class="headerlink" href="#13-agenda-academica" title="Permanent link">&para;</a></h2>
+<h3 id="131-objetivo">13.1 Objetivo<a class="headerlink" href="#131-objetivo" title="Permanent link">&para;</a></h3>
+<p>A agenda deve ser o principal ambiente de trabalho da coordenação para
+visualizar, criar, acompanhar e alterar os encontros acadêmicos.</p>
+<h3 id="132-dados-da-programacao">13.2 Dados da programação<a class="headerlink" href="#132-dados-da-programacao" title="Permanent link">&para;</a></h3>
+<p>Uma programação deve permitir informar: - Curso. - Módulo. -
+Disciplina. - Turma. - Instrutor responsável, conforme as regras da
+modalidade de agendamento. - Data inicial e data final. - Dias da semana
+em que haverá aula. - Horário de início e término. - Ambiente,
+opcionalmente.</p>
+<h3 id="133-geracao-de-encontros">13.3 Geração de encontros<a class="headerlink" href="#133-geracao-de-encontros" title="Permanent link">&para;</a></h3>
+<ul>
+<li>O sistema deve gerar encontros nos dias selecionados dentro do
+    intervalo de datas.</li>
+<li>Cada encontro deve ser controlado individualmente.</li>
+<li>Os encontros devem respeitar a carga horária da disciplina e a
+    duração configurada.</li>
+<li>Devem ser aplicadas as regras de feriados, recessos, duração
+    variável e demais situações especiais deste documento.</li>
+</ul>
+<h3 id="134-visualizacoes-e-filtros">13.4 Visualizações e filtros<a class="headerlink" href="#134-visualizacoes-e-filtros" title="Permanent link">&para;</a></h3>
+<p>A agenda deve oferecer: - Visualização diária. - Visualização semanal. -
+Visualização mensal.</p>
+<p>Filtros combináveis: - Curso. - Disciplina. - Instrutor. - Turma.</p>
+<p>Cada evento deve apresentar, quando aplicável: - Curso. - Módulo. -
+Disciplina. - Instrutor. - Horário. - Turma. - Ambiente. - Situação do
+encontro.</p>
+<h3 id="135-alteracoes-pela-agenda">13.5 Alterações pela agenda<a class="headerlink" href="#135-alteracoes-pela-agenda" title="Permanent link">&para;</a></h3>
+<p>A coordenação autorizada poderá: - Alterar a data de um encontro. -
+Alterar horário. - Trocar instrutor. - Trocar ambiente. - Remanejar
+encontro. - Cancelar ou remarcar encontro. - Consultar o histórico do
+evento. - Alterar somente um encontro. - Alterar todos os encontros
+futuros de uma programação.</p>
+<p>Uma alteração individual não modifica automaticamente os demais
+encontros. Toda alteração deve ser validada antes da confirmação e
+registrada no histórico.</p>
+<h2 id="14-agendamento-automatico-de-uma-turma">14. Agendamento automático de uma turma<a class="headerlink" href="#14-agendamento-automatico-de-uma-turma" title="Permanent link">&para;</a></h2>
+<h3 id="141-condicao-de-disponibilidade">14.1 Condição de disponibilidade<a class="headerlink" href="#141-condicao-de-disponibilidade" title="Permanent link">&para;</a></h3>
+<p>O recurso estará disponível quando o curso da turma estiver
+completamente cadastrado/preenchido: - Curso. - Módulos. - Disciplinas.</p>
+<h3 id="142-dados-informados-pela-coordenacao">14.2 Dados informados pela coordenação<a class="headerlink" href="#142-dados-informados-pela-coordenacao" title="Permanent link">&para;</a></h3>
+<p>A coordenação informa os parâmetros iniciais, incluindo: - Turma e
+curso. - Data de início das aulas. - Dias da semana selecionados. -
+Horário(s) de início e término. - Instrutores, se desejar. - Ambientes,
+se desejar. - Ordem personalizada das disciplinas, se desejar. - Demais
+parâmetros de calendário definidos pela interface.</p>
+<p>Instrutor e ambiente são opcionais. O sistema não deve escolher
+automaticamente instrutores, ambientes ou horários.</p>
+<h3 id="143-ordenacao-das-disciplinas">14.3 Ordenação das disciplinas<a class="headerlink" href="#143-ordenacao-das-disciplinas" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Se a coordenação não informar ordem personalizada, utilizar a ordem
+    de cadastro: primeiro a ordem dos módulos e, dentro de cada módulo,
+    a ordem das disciplinas.</li>
+<li>Se a coordenação informar ordem personalizada, respeitar essa ordem.</li>
+<li>A ordem personalizada não pode violar uma sequência acadêmica
+    obrigatória já configurada para as disciplinas.</li>
+</ul>
+<h3 id="144-calculo-dos-encontros">14.4 Cálculo dos encontros<a class="headerlink" href="#144-calculo-dos-encontros" title="Permanent link">&para;</a></h3>
+<ul>
+<li>O sistema calcula o calendário das disciplinas com base nas cargas
+    horárias cadastradas e nos dias da semana selecionados.</li>
+<li>Quando uma disciplina terminar, a seguinte começa no próximo dia
+    selecionado disponível.</li>
+<li>Exemplo: se os dias selecionados forem segunda, quarta e sexta, a
+    disciplina seguinte começa no próximo desses dias após o último
+    encontro da anterior.</li>
+<li>O sistema calcula datas e encontros, mas não escolhe por conta
+    própria instrutor, ambiente ou horário.</li>
+<li>O resultado deve ser apresentado à coordenação para análise antes de
+    ser confirmado.</li>
+<li>As validações de conflito aplicam-se aos recursos que tenham sido
+    informados.</li>
+</ul>
+<h3 id="145-regras-especiais-de-calculo">14.5 Regras especiais de cálculo<a class="headerlink" href="#145-regras-especiais-de-calculo" title="Permanent link">&para;</a></h3>
+<p><strong>Carga horária não divisível pela duração padrão</strong> - Permitir um último
+encontro reduzido para completar exatamente a carga horária. - Exemplo:
+disciplina de 31 horas, com encontros padrão de 3 horas: 10 encontros de
+3 horas e um encontro final de 1 hora.</p>
+<p><strong>Feriados e recessos</strong> - Deve ser possível cadastrar datas ou períodos
+sem aula. - A geração ignora essas datas e avança para o próximo dia
+selecionado disponível. - A carga horária deve ser preservada.</p>
+<p><strong>Duração variável</strong> - Deve existir duração padrão e possibilidade de
+duração específica por disciplina. - O cálculo utiliza a duração
+configurada para a disciplina. - A coordenação poderá ajustar a duração
+antes de confirmar a geração.</p>
+<p><strong>Intervalo entre disciplinas</strong> - O intervalo é opcional e não integra a
+carga horária da disciplina. - Sem intervalo, a próxima disciplina
+começa no próximo dia selecionado disponível. - A unidade do intervalo
+ainda depende de decisão (ver seção 25).</p>
+<p><strong>Alteração de carga horária após geração</strong> - Exige recálculo, prévia e
+confirmação. - Encontros realizados devem ser preservados. - Somente
+encontros futuros podem ser recalculados. - O sistema deve revalidar
+instrutor, aptidão, disponibilidade, ambiente, capacidade e conflitos. -
+A operação deve ser auditada e transacional. - Se qualquer validação
+obrigatória falhar, nenhuma alteração deve ser aplicada.</p>
+<h3 id="146-limite-de-periodo">14.6 Limite de período<a class="headerlink" href="#146-limite-de-periodo" title="Permanent link">&para;</a></h3>
+<p>O comportamento quando o período informado não for suficiente para
+completar a carga horária ainda depende de decisão formal. O agente não
+deve truncar a carga horária, reduzir encontros ou estender o período
+automaticamente sem aprovação.</p>
+<h2 id="15-validacao-de-conflitos">15. Validação de conflitos<a class="headerlink" href="#15-validacao-de-conflitos" title="Permanent link">&para;</a></h2>
+<p>Todas as regras de conflito devem ser centralizadas no backend,
+garantindo o mesmo comportamento no Web e no Mobile.</p>
+<h3 id="151-instrutor-informado">15.1 Instrutor informado<a class="headerlink" href="#151-instrutor-informado" title="Permanent link">&para;</a></h3>
+<p>Quando houver instrutor: - Deve estar ativo. - Deve estar apto para a
+disciplina. - Deve estar disponível no dia e horário de cada
+ocorrência. - Não pode possuir outra aula com sobreposição total ou
+parcial. - Todas as ocorrências do período devem ser verificadas.</p>
+<h3 id="152-instrutor-nao-informado">15.2 Instrutor não informado<a class="headerlink" href="#152-instrutor-nao-informado" title="Permanent link">&para;</a></h3>
+<p>Quando não houver instrutor: - Não aplicar validação de alocação,
+aptidão ou disponibilidade de instrutor. - Não selecionar um instrutor
+automaticamente.</p>
+<h3 id="153-ambiente-informado">15.3 Ambiente informado<a class="headerlink" href="#153-ambiente-informado" title="Permanent link">&para;</a></h3>
+<p>Quando houver ambiente: - Deve estar ativo. - Deve estar disponível. -
+Não pode possuir outra aula com sobreposição. - Deve ter capacidade
+suficiente para a turma. - Todas as ocorrências devem ser verificadas.</p>
+<h3 id="154-ambiente-nao-informado">15.4 Ambiente não informado<a class="headerlink" href="#154-ambiente-nao-informado" title="Permanent link">&para;</a></h3>
+<p>Quando não houver ambiente: - Não aplicar validação de ocupação ou
+capacidade. - Não selecionar sala automaticamente.</p>
+<h3 id="155-sobreposicao">15.5 Sobreposição<a class="headerlink" href="#155-sobreposicao" title="Permanent link">&para;</a></h3>
+<p>Exemplo de conflito: - Aula A: 19h às 21h. - Aula B: 20h às 22h.</p>
+<p>Existe conflito porque os intervalos se sobrepõem. A validação deve
+detectar sobreposição total e parcial.</p>
+<h3 id="156-resultado-da-validacao">15.6 Resultado da validação<a class="headerlink" href="#156-resultado-da-validacao" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Um agendamento ou alteração com conflito em recurso informado não
+    pode ser confirmado.</li>
+<li>O sistema deve informar o motivo do conflito e permitir correção.</li>
+<li>A validação deve considerar todas as ocorrências geradas, não apenas
+    a primeira data.</li>
+</ul>
+<h2 id="16-situacao-e-execucao-das-aulas">16. Situação e execução das aulas<a class="headerlink" href="#16-situacao-e-execucao-das-aulas" title="Permanent link">&para;</a></h2>
+<p>Cada encontro deverá possuir situação própria, contemplando: -
+Programada. - Realizada. - Cancelada. - Remarcada. - Pendente.</p>
+<p>Regras: - O controle deve representar tanto a programação quanto a
+execução. - Alterações de situação devem ser auditadas. - Aulas
+realizadas devem ser preservadas. - A reorganização automática não pode
+alterar ou remover aulas realizadas. - O histórico de cada encontro deve
+permanecer consultável.</p>
+<h2 id="17-reorganizacao-inteligente-do-calendario">17. Reorganização inteligente do calendário<a class="headerlink" href="#17-reorganizacao-inteligente-do-calendario" title="Permanent link">&para;</a></h2>
+<h3 id="171-autorizacao">17.1 Autorização<a class="headerlink" href="#171-autorizacao" title="Permanent link">&para;</a></h3>
+<p>A funcionalidade exige a permissão:</p>
+<p><code>CALENDARIO_REORGANIZAR_PERIODOS</code></p>
+<p>Deve estar disponível em Web e Mobile para usuários autorizados.</p>
+<h3 id="172-operacoes-permitidas">17.2 Operações permitidas<a class="headerlink" href="#172-operacoes-permitidas" title="Permanent link">&para;</a></h3>
+<p>A coordenação autorizada poderá: - Encurtar o período de uma
+disciplina. - Ampliar o período. - Antecipar o período. - Prorrogar o
+período. - Reorganizar disciplinas subsequentes, deslocando períodos e
+recalculando encontros.</p>
+<h3 id="173-regras-obrigatorias">17.3 Regras obrigatórias<a class="headerlink" href="#173-regras-obrigatorias" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A operação deve recalcular os encontros necessários; não basta
+    deslocar datas mecanicamente.</li>
+<li>Deve preservar a carga horária prevista, salvo autorização expressa
+    de alteração.</li>
+<li>Deve preservar todos os encontros realizados.</li>
+<li>Somente encontros futuros podem ser reorganizados.</li>
+<li>Deve respeitar a sequência opcional de realização das disciplinas.</li>
+<li>Deve revalidar instrutores, aptidão, disponibilidade, ambientes,
+    capacidade e conflitos.</li>
+<li>Deve apresentar uma prévia de todas as alterações antes da
+    confirmação.</li>
+<li>Deve registrar a operação na auditoria.</li>
+<li>Deve ser transacional: se qualquer validação obrigatória falhar,
+    nenhuma parte da reorganização será aplicada.</li>
+<li>As regras normais de conflito continuam válidas.</li>
+<li>O sistema deve indicar claramente quais encontros e períodos serão
+    afetados.</li>
+</ul>
+<h2 id="18-comunicacao-por-e-mail">18. Comunicação por e-mail<a class="headerlink" href="#18-comunicacao-por-e-mail" title="Permanent link">&para;</a></h2>
+<h3 id="181-modalidade">18.1 Modalidade<a class="headerlink" href="#181-modalidade" title="Permanent link">&para;</a></h3>
+<p>O envio de e-mails será <strong>exclusivamente manual</strong>. Não haverá envio
+automático em razão de cadastro, vínculo, criação de programação,
+alteração de calendário ou reorganização.</p>
+<h3 id="182-fluxo-web">18.2 Fluxo Web<a class="headerlink" href="#182-fluxo-web" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Usuário autorizado seleciona o instrutor.</li>
+<li>Solicita o envio.</li>
+<li>O sistema utiliza o endereço cadastrado, permitindo revisar
+    destinatário e endereço antes do envio.</li>
+<li>O sistema prepara a mensagem com os dados atuais da
+    disciplina/programação.</li>
+<li>Apresenta prévia para revisão.</li>
+<li>A coordenação confirma ou cancela.</li>
+<li>Após a confirmação, o backend executa o envio.</li>
+<li>O resultado é registrado no histórico.</li>
+</ol>
+<h3 id="183-conteudo-possivel">18.3 Conteúdo possível<a class="headerlink" href="#183-conteudo-possivel" title="Permanent link">&para;</a></h3>
+<p>A mensagem poderá incluir: - Nome do instrutor. - Curso. - Módulo. -
+Disciplina. - Carga horária. - Data de início e término. - Dias da
+semana. - Horários. - Turma. - Ambiente, se houver. - Observações.</p>
+<p>Os dados devem corresponder aos vínculos e programações atuais no
+momento em que a mensagem é preparada.</p>
+<h3 id="184-historico-e-falhas">18.4 Histórico e falhas<a class="headerlink" href="#184-historico-e-falhas" title="Permanent link">&para;</a></h3>
+<p>Registrar: - Instrutor. - Endereço utilizado. - Data e hora. - Usuário
+responsável. - Assunto. - Identificação da disciplina/programação. -
+Resultado do envio. - Detalhe da falha, quando houver.</p>
+<p>Em caso de falha: - Permitir nova tentativa manual. - Cada tentativa
+deve gerar novo registro. - Não apagar nem sobrescrever a tentativa
+anterior.</p>
+<h3 id="185-seguranca">18.5 Segurança<a class="headerlink" href="#185-seguranca" title="Permanent link">&para;</a></h3>
+<ul>
+<li>O envio será realizado por serviço no backend.</li>
+<li>Credenciais do serviço de e-mail devem permanecer protegidas.</li>
+<li>Somente usuários autorizados podem enviar.</li>
+<li>Falhas devem ser tratadas e registradas sem expor credenciais.</li>
+</ul>
+<h3 id="186-mobile">18.6 Mobile<a class="headerlink" href="#186-mobile" title="Permanent link">&para;</a></h3>
+<p>A disponibilidade do envio manual de e-mails no Mobile permanece <strong>em
+aberto</strong>. Não considerar esse recurso obrigatório na primeira versão
+Mobile sem decisão adicional.</p>
+<h2 id="19-auditoria-e-logs">19. Auditoria e logs<a class="headerlink" href="#19-auditoria-e-logs" title="Permanent link">&para;</a></h2>
+<h3 id="191-eventos-a-registrar">19.1 Eventos a registrar<a class="headerlink" href="#191-eventos-a-registrar" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Inclusões, alterações e exclusões.</li>
+<li>Login, logout e tentativas não autorizadas.</li>
+<li>Alterações de permissões.</li>
+<li>Criação de agendamento.</li>
+<li>Alteração de datas e horários.</li>
+<li>Troca de instrutor ou ambiente.</li>
+<li>Cancelamentos e remarcações.</li>
+<li>Alterações de situação.</li>
+<li>Reorganizações automáticas.</li>
+<li>Solicitações, tentativas e reenvios de e-mail.</li>
+</ul>
+<h3 id="192-dados-minimos">19.2 Dados mínimos<a class="headerlink" href="#192-dados-minimos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Usuário responsável.</li>
+<li>Data e hora.</li>
+<li>Módulo.</li>
+<li>Tipo de operação.</li>
+<li>Identificador do registro.</li>
+<li>Valores anteriores e novos, quando aplicável.</li>
+<li>Resultado.</li>
+<li>Origem: Web ou Mobile.</li>
+</ul>
+<h3 id="193-protecao-e-historico">19.3 Proteção e histórico<a class="headerlink" href="#193-protecao-e-historico" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Senhas, tokens e segredos nunca devem ser registrados em logs.</li>
+<li>A auditoria deve ser protegida contra alteração ou exclusão por
+    usuários comuns.</li>
+<li>Cada agendamento deve possuir histórico próprio.</li>
+<li>A coordenação deve conseguir consultar o histórico diretamente a
+    partir do evento da agenda.</li>
+<li>O histórico deve ser preservado desde a criação até a conclusão do
+    encontro/programação.</li>
+</ul>
+<h2 id="20-aplicacoes-web-e-mobile">20. Aplicações Web e Mobile<a class="headerlink" href="#20-aplicacoes-web-e-mobile" title="Permanent link">&para;</a></h2>
+<h3 id="201-web">20.1 Web<a class="headerlink" href="#201-web" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Plataforma principal.</li>
+<li>Gestão completa dos cadastros e operações.</li>
+<li>Interface de agenda com visualizações diária, semanal e mensal.</li>
+<li>Operações administrativas, filtros, relatórios/consultas e
+    histórico.</li>
+<li>Envio manual de e-mail conforme permissões.</li>
+</ul>
+<h3 id="202-mobile">20.2 Mobile<a class="headerlink" href="#202-mobile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Versão simplificada e adaptada a smartphone/tablet.</li>
+<li>Destinada exclusivamente à coordenação e usuários autorizados.</li>
+<li>Não destinada a instrutores na primeira versão.</li>
+<li>Compartilha backend e regras de negócio com a Web.</li>
+<li>Deve permitir consultar e operar a agenda e a reorganização
+    inteligente conforme permissões.</li>
+<li>O conjunto exato de cadastros e alterações liberados no Mobile
+    poderá ser detalhado em evolução, sem duplicar regras de negócio.</li>
+</ul>
+<h2 id="21-multiplas-unidades-preparacao-futura">21. Múltiplas unidades --- preparação futura<a class="headerlink" href="#21-multiplas-unidades-preparacao-futura" title="Permanent link">&para;</a></h2>
+<p>Não implementar na primeira versão, mas preparar a arquitetura e a
+modelagem para: - Cadastro de unidades. - Instrutor vinculado a uma ou
+mais unidades. - Cursos ofertados por unidade. - Disponibilidade
+específica por unidade. - Agenda por unidade. - Ambientes vinculados a
+unidades.</p>
+<p>A preparação não autoriza construir telas ou fluxos de múltiplas
+unidades nesta entrega.</p>
+<h2 id="22-regras-gerais-de-integridade">22. Regras gerais de integridade<a class="headerlink" href="#22-regras-gerais-de-integridade" title="Permanent link">&para;</a></h2>
+<ul>
+<li>O backend é a autoridade final das regras de negócio.</li>
+<li>Web e Mobile não podem implementar versões divergentes das mesmas
+    validações.</li>
+<li>Exclusões não podem destruir histórico operacional ou de auditoria.</li>
+<li>Operações que alterem múltiplos encontros devem ser consistentes e
+    atômicas.</li>
+<li>O sistema deve apresentar mensagens compreensíveis para conflitos e
+    validações.</li>
+<li>Não realizar alocação automática de instrutores, ambientes ou
+    horários no agendamento automático.</li>
+<li>Dados históricos devem permanecer associados aos registros de
+    origem, mesmo quando cadastros forem inativados.</li>
+</ul>
+<h2 id="23-criterios-de-aceitacao-funcionais">23. Critérios de aceitação funcionais<a class="headerlink" href="#23-criterios-de-aceitacao-funcionais" title="Permanent link">&para;</a></h2>
+<p>A primeira versão será considerada funcionalmente aderente quando, no
+mínimo:</p>
+<ol>
+<li>For possível autenticar usuários com login e senha.</li>
+<li>Perfis e permissões forem aplicados no backend.</li>
+<li>For possível cadastrar instrutores e múltiplas qualificações.</li>
+<li>For possível cadastrar disponibilidade por dia e horário.</li>
+<li>For possível registrar aptidão por instrutor e disciplina, com
+    decisão humana.</li>
+<li>For possível cadastrar cursos, módulos e disciplinas.</li>
+<li>A sequência opcional de disciplinas impedir sobreposição de períodos
+    quando aplicável.</li>
+<li>For possível cadastrar ambientes e validar situação,
+    disponibilidade, sobreposição e capacidade quando informados.</li>
+<li>For possível cadastrar turmas sem cadastro individual de alunos.</li>
+<li>A agenda oferecer visualizações diária, semanal e mensal e filtros
+    combináveis.</li>
+<li>Cada encontro possuir situação e histórico próprios.</li>
+<li>O agendamento automático calcular encontros conforme carga horária e
+    dias selecionados, sem escolher instrutor, sala ou horário.</li>
+<li>Carga horária não divisível, feriados/recessos, duração específica e
+    intervalo opcional serem tratados conforme este documento.</li>
+<li>Alterações de carga horária após geração apresentarem prévia,
+    preservarem encontros realizados e forem transacionais.</li>
+<li>Conflitos de instrutor e ambiente serem validados em todas as
+    ocorrências.</li>
+<li>A reorganização exigir a permissão específica, apresentar prévia e
+    preservar encontros realizados.</li>
+<li>E-mails serem enviados somente mediante ação manual e confirmação
+    explícita no Web.</li>
+<li>Auditoria registrar as operações especificadas sem expor segredos.</li>
+<li>Web e Mobile consumirem as mesmas regras de negócio do backend.</li>
+<li>Pendências deste documento não serem resolvidas por suposição do
+    agente.</li>
+</ol>
+<h2 id="24-orientacoes-para-agentes-de-implementacao">24. Orientações para agentes de implementação<a class="headerlink" href="#24-orientacoes-para-agentes-de-implementacao" title="Permanent link">&para;</a></h2>
+<p>Este documento é a fonte oficial dos requisitos funcionais.</p>
+<p>O agente deverá: - Ler integralmente este documento antes de
+implementar. - Mapear requisitos para módulos, casos de uso, APIs,
+telas, persistência e testes. - Não remover, reinterpretar ou
+simplificar regras aprovadas. - Não criar comportamento definitivo para
+itens pendentes. - Se encontrar conflito entre este documento e o código
+existente, registrar a divergência e apresentar análise antes de alterar
+comportamento. - Manter rastreabilidade entre requisito, implementação e
+teste. - Atualizar documentação técnica quando a implementação revelar
+necessidade, sem alterar silenciosamente este documento funcional.</p>
+<h2 id="25-decisoes-pendentes-nao-presumir">25. Decisões pendentes --- não presumir<a class="headerlink" href="#25-decisoes-pendentes-nao-presumir" title="Permanent link">&para;</a></h2>
+<p>Os itens abaixo precisam de decisão explícita antes de implementar o
+comportamento correspondente:</p>
+<hr />
+<p>ID                      Questão pendente        Restrição ao agente</p>
+<hr />
+<p>PF-01                   Unidade do intervalo    Não escolher uma
+                          entre disciplinas: dias unidade por conta
+                          corridos ou dias        própria.
+                          selecionados de aula?   </p>
+<p>PF-02                   O que fazer quando a    Não truncar carga
+                          data final/período      horária nem estender
+                          informado não for       período
+                          suficiente para         automaticamente.
+                          completar a carga     <br />
+                          horária?                </p>
+<p>PF-03                   Regras específicas para Preservar aulas
+                          alterações de           realizadas; solicitar
+                          horário/duração depois  decisão para efeitos
+                          de aulas realizadas.    não especificados.</p>
+<p>PF-04                   O envio manual de       Não tratar como
+                          e-mail estará           obrigatório no Mobile.
+                          disponível no Mobile?   </p>
+<p>PF-05                   Quais cadastros e       Implementar somente o
+                          alterações adicionais   escopo mínimo já
+                          serão liberados no      definido e autorizado.
+                          Mobile?                 </p>
+<p>PF-06                   Matriz numérica         Selecionar versões
+                          definitiva das versões  estáveis compatíveis
+                          de .NET, Angular, .NET  conforme documento
+                          MAUI, MySQL e           técnico e registrar a
+                          dependências.           decisão.</p>
+<hr />
+<hr />
+<p><strong>Fim da Documentação Funcional 1.4</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

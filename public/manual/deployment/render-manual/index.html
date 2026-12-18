@@ -1,0 +1,2412 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Manual do usuário dos módulos Web e Mobile do SGIAA">
+      
+      
+      
+        <link rel="canonical" href="https://sgiaa-web.onrender.com/deployment/render-manual/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Implantação manual no Render — Docker por projeto - Manual do Usuário — SGIAA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#implantacao-manual-no-render-docker-por-projeto" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-header__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Manual do Usuário — SGIAA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Implantação manual no Render — Docker por projeto
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Manual do Usuário — SGIAA" class="md-nav__button md-logo" aria-label="Manual do Usuário — SGIAA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Manual do Usuário — SGIAA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/fabiolemrj/SGIAA" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    fabiolemrj/SGIAA
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual do Usuário
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Manual do Usuário
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/sumario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sumário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comum
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Comum
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/primeiro-acesso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeiro acesso e sessão
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/permissoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perfis e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/glossario/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/problemas-comuns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Problemas comuns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/comum/faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perguntas frequentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Frontend Web
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Frontend Web
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/visao-geral-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/instrutores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instrutores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/cursos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cursos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/modulos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Módulos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/disciplinas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Disciplinas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/ambientes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambientes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/turmas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turmas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/periodos-letivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Períodos Letivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/feriados-recessos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feriados/Recessos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/reorganizacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reorganização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/usuarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuários e permissões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/auditoria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Auditoria
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/comunicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comunicação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/web/sobre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobile
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mobile
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/visao-geral-mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/login-e-inicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Login e Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/agenda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/programacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Programações
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/cadastros-consulta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta de cadastros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/sobre-e-licenca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sobre e licença
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/mobile/solucao-problemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solução de problemas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../manual/assets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Governança
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Governança
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/matriz-rastreabilidade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matriz de rastreabilidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/publicacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Publicação e manutenção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/assets/checklist-capturas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checklist de capturas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/_template-secao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Template de seção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-principios-adotados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Princípios adotados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-mapa-de-projetos-e-servicos-render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Mapa de projetos e serviços Render
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-configuracao-docker-por-projeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Configuração Docker por projeto
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Configuração Docker por projeto">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-api-deploydockerbackenddockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 API — deploy/docker/backend.Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-web-deploydockerfrontendrenderdockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Web — deploy/docker/frontend.render.Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-banco-deploydockermysqldockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Banco — deploy/docker/mysql.Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-mobile-srcmobilesgiaamobile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Mobile — src/mobile/SGIAA.Mobile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-passo-a-passo-de-criacao-manual-no-render" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Passo a passo de criação manual no Render
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Passo a passo de criação manual no Render">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-criar-o-banco-sgiaa-mysql-primeiro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Criar o banco (sgiaa-mysql) — primeiro
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-criar-a-api-sgiaa-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Criar a API (sgiaa-api)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-criar-o-web-sgiaa-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Criar o Web (sgiaa-web)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-bootstrap-do-administrador-e-migrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Bootstrap do administrador e migrations
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implantacao-manual-e-atualizacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implantação manual e atualizações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validacao-e-checklist-pos-implantacao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Validação e checklist pós-implantação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-riscos-e-observacoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Riscos e observações
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-referencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Referências
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="implantacao-manual-no-render-docker-por-projeto">Implantação manual no Render — Docker por projeto<a class="headerlink" href="#implantacao-manual-no-render-docker-por-projeto" title="Permanent link">&para;</a></h1>
+<p><strong>Versão:</strong> 1.0
+<strong>Data:</strong> 2026-12-17
+<strong>Status:</strong> Configuração implementada; criação dos serviços depende de acesso ao painel do Render.
+<strong>Relacionado:</strong> <a href="../render/"><code>docs/deployment/render.md</code></a> (alternativa via Blueprint <code>render.yaml</code>), <a href="../implantacao/"><code>docs/deployment/implantacao.md</code></a> e ADR-001.</p>
+<p>Este plano descreve a configuração Docker de cada projeto do SGIAA e o passo a passo para implantá-los <strong>manualmente</strong> no Render, criando cada serviço no painel a partir do repositório GitHub (<code>fabiolemrj/SGIAA</code>, branch <code>main</code>) com runtime <strong>Docker</strong> e o Dockerfile indicado. Não é necessário aplicar o Blueprint <code>render.yaml</code>; ele permanece como alternativa de infraestrutura como código.</p>
+<hr />
+<h2 id="1-principios-adotados">1. Princípios adotados<a class="headerlink" href="#1-principios-adotados" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Cada serviço é criado manualmente em <strong>Render Dashboard → New → Web Service / Private Service</strong>.</li>
+<li>Origem do build: <strong>Git Provider</strong> (repositório <code>fabiolemrj/SGIAA</code>), <strong>Language: Docker</strong>, <strong>Root Directory</strong> vazio (raiz do repositório) e <strong>Dockerfile Path</strong> específico de cada projeto.</li>
+<li>Os containers escutam na porta definida pela variável <code>PORT</code> do Render (padrão do Render: <code>10000</code>) e usam <code>8080</code> como padrão quando <code>PORT</code> não é informada (execução local/Docker Compose).</li>
+<li>O proxy do Web usa <code>API_HOST</code> e <code>API_PORT</code> (padrão <code>sgiaa-api</code> e <code>10000</code>) para alcançar a API pela rede privada do Render.</li>
+<li>Nenhum segredo é versionado; credenciais são variáveis de ambiente configuradas no painel.</li>
+<li>O app Mobile <code>.NET MAUI</code> <strong>não</strong> é containerizado nem implantado no Render: é um aplicativo nativo que consome a URL pública da API.</li>
+</ul>
+<hr />
+<h2 id="2-mapa-de-projetos-e-servicos-render">2. Mapa de projetos e serviços Render<a class="headerlink" href="#2-mapa-de-projetos-e-servicos-render" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Projeto</th>
+<th>Caminho no repositório</th>
+<th>Serviço Render</th>
+<th>Tipo</th>
+<th>Dockerfile</th>
+<th>Porta</th>
+<th>Health check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API (.NET 10)</td>
+<td><code>src/backend/SGIAA.Api</code> (+ Domain, Application, Infrastructure)</td>
+<td><code>sgiaa-api</code></td>
+<td>Web Service</td>
+<td><code>Dockerfile</code> (raiz)</td>
+<td><code>${PORT}</code> (Render: <code>10000</code>; local: <code>8080</code>)</td>
+<td><code>/health</code></td>
+</tr>
+<tr>
+<td>Web (Angular 20)</td>
+<td><code>src/web/sgiaa-web</code></td>
+<td><code>sgiaa-web</code></td>
+<td>Web Service</td>
+<td><code>deploy/docker/frontend.render.Dockerfile</code></td>
+<td><code>${PORT}</code> (Render: <code>10000</code>; local: <code>8080</code>)</td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td>Banco (MySQL 8.4)</td>
+<td>imagem oficial encapsulada em <code>deploy/docker/mysql.Dockerfile</code></td>
+<td><code>sgiaa-mysql</code></td>
+<td>Private Service</td>
+<td><code>deploy/docker/mysql.Dockerfile</code></td>
+<td><code>3306</code> (somente rede privada)</td>
+<td><code>mysqladmin ping</code> (opcional)</td>
+</tr>
+<tr>
+<td>Mobile (.NET MAUI)</td>
+<td><code>src/mobile/SGIAA.Mobile</code></td>
+<td>—</td>
+<td>Não implantado no Render</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-text">Navegador/Mobile ──HTTPS──▶ sgiaa-web (Nginx :$PORT)
+                              ├── arquivos estáticos do Angular (/)
+                              └── /api/* e /health ──HTTP privado──▶ sgiaa-api:$API_PORT
+                                                                        └──▶ sgiaa-mysql:3306
+App .NET MAUI ────HTTPS───▶ https://sgiaa-api.onrender.com
+</code></pre>
+<hr />
+<h2 id="3-configuracao-docker-por-projeto">3. Configuração Docker por projeto<a class="headerlink" href="#3-configuracao-docker-por-projeto" title="Permanent link">&para;</a></h2>
+<h3 id="31-api-deploydockerbackenddockerfile">3.1 API — <code>deploy/docker/backend.Dockerfile</code><a class="headerlink" href="#31-api-deploydockerbackenddockerfile" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Build multi-stage:</strong> <code>mcr.microsoft.com/dotnet/sdk:10.0</code> restaura e publica <code>SGIAA.Api</code> em Release; runtime <code>mcr.microsoft.com/dotnet/aspnet:10.0</code>.</li>
+<li><strong>Usuário:</strong> <code>app</code> (não-root).</li>
+<li><strong>Porta:</strong> <code>deploy/docker/backend-entrypoint.sh</code> inicia <code>dotnet SGIAA.Api.dll --urls http://+:${PORT:-8080}</code> quando não há argumentos. Quando há argumentos (ex.: comando de pré-deploy ou one-off job), o script executa exatamente os argumentos recebidos:</li>
+<li><code>dotnet SGIAA.Api.dll migrate</code> → aplica migrations e encerra.</li>
+<li><code>dotnet SGIAA.Api.dll migrate --seed</code> → aplica migrations e executa o seed.</li>
+<li><strong>Health check do container:</strong> <code>curl -fsS http://localhost:${PORT:-8080}/health</code>.</li>
+<li><strong>Arquivos:</strong> <code>Dockerfile</code> (raiz, cópia espelhada de <code>deploy/docker/backend.Dockerfile</code>), <code>deploy/docker/backend.Dockerfile</code>, <code>deploy/docker/backend-entrypoint.sh</code>.</li>
+<li><strong>Build local de validação:</strong></li>
+</ul>
+<pre><code class="language-powershell">docker build -f deploy/docker/backend.Dockerfile -t sgiaa-api:render .
+</code></pre>
+<h3 id="32-web-deploydockerfrontendrenderdockerfile">3.2 Web — <code>deploy/docker/frontend.render.Dockerfile</code><a class="headerlink" href="#32-web-deploydockerfrontendrenderdockerfile" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Build multi-stage:</strong> <code>node:24-alpine</code> executa <code>npm ci</code> e <code>npm run build</code> do Angular; runtime <code>nginxinc/nginx-unprivileged:1.27-alpine</code>.</li>
+<li><strong>Configuração do Nginx:</strong> <code>deploy/docker/nginx.render.conf</code> é um <strong>template</strong> copiado para <code>/etc/nginx/templates/default.conf.template</code> e processado pelo entrypoint da imagem Nginx (<code>envsubst</code>), gerando <code>/etc/nginx/conf.d/default.conf</code>.</li>
+<li><strong>Variáveis do template:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Padrão no Dockerfile</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORT</code></td>
+<td><code>8080</code> (Render injeta <code>10000</code>)</td>
+<td>Porta em que o Nginx escuta (<code>listen ${PORT};</code>).</td>
+</tr>
+<tr>
+<td><code>API_HOST</code></td>
+<td><code>sgiaa-api</code></td>
+<td>Host privado da API no Render.</td>
+</tr>
+<tr>
+<td><code>API_PORT</code></td>
+<td><code>10000</code></td>
+<td>Porta privada da API (deve ser igual à <code>PORT</code> efetiva da API).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Comportamento:</strong> serve o SPA com fallback para <code>index.html</code>, <code>Cache-Control: no-cache</code> no <code>index.html</code>, e encaminha <code>/api/</code> e <code>/health</code> para <code>http://${API_HOST}:${API_PORT}</code>.</li>
+<li><strong>Arquivos:</strong> <code>deploy/docker/frontend.render.Dockerfile</code>, <code>deploy/docker/nginx.render.conf</code> (cópia espelhada em <code>frontend.render.Dockerfile</code> na raiz).</li>
+<li><strong>Build local de validação:</strong></li>
+</ul>
+<pre><code class="language-powershell">docker build -f deploy/docker/frontend.render.Dockerfile -t sgiaa-web:render .
+</code></pre>
+<blockquote>
+<p>O <code>ng build</code> de produção usa <code>environment.prod.ts</code> com <code>apiUrl: '/api/v1'</code>, portanto o Web funciona no Render sem alteração no Angular, desde que o proxy do Nginx alcance a API.</p>
+</blockquote>
+<h3 id="33-banco-deploydockermysqldockerfile">3.3 Banco — <code>deploy/docker/mysql.Dockerfile</code><a class="headerlink" href="#33-banco-deploydockermysqldockerfile" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Imagem:</strong> <code>mysql:8.4</code> (LTS), oficial e suportada (ADR-001).</li>
+<li><strong>Finalidade do Dockerfile:</strong> permitir a criação do Private Service pelo fluxo <strong>Git Provider + Dockerfile</strong> do Render, sem lógica de build adicional.</li>
+<li><strong>Porta:</strong> <code>3306</code>, acessível somente pela rede privada do Render.</li>
+<li><strong>Persistência:</strong> disco do Render montado em <code>/var/lib/mysql</code> (fora da camada efêmera do container).</li>
+<li><strong>Configuração:</strong> variáveis <code>MYSQL_DATABASE</code>, <code>MYSQL_USER</code>, <code>MYSQL_PASSWORD</code> e <code>MYSQL_ROOT_PASSWORD</code>.</li>
+<li><strong>Build local de validação:</strong></li>
+</ul>
+<pre><code class="language-powershell">docker build -f deploy/docker/mysql.Dockerfile -t sgiaa-mysql:render .
+</code></pre>
+<blockquote>
+<p>Alternativa: criar o Private Service com <strong>Existing Image</strong> <code>docker.io/library/mysql:8.4</code>, sem passar pelo build do repositório. O resultado em execução é o mesmo.</p>
+</blockquote>
+<h3 id="34-mobile-srcmobilesgiaamobile">3.4 Mobile — <code>src/mobile/SGIAA.Mobile</code><a class="headerlink" href="#34-mobile-srcmobilesgiaamobile" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Sem Docker:</strong> aplicativo nativo <code>.NET MAUI</code> compilado para Android/Windows/iOS/MacCatalyst.</li>
+<li>Não é implantado no Render; a distribuição depende da decisão <strong>PT-08</strong>.</li>
+<li>Consome a API pela URL pública HTTPS do serviço <code>sgiaa-api</code> (ex.: <code>https://sgiaa-api.onrender.com</code>), configurada em <code>src/mobile/SGIAA.Mobile/Services/ApiConfig.cs</code>.</li>
+</ul>
+<hr />
+<h2 id="4-passo-a-passo-de-criacao-manual-no-render">4. Passo a passo de criação manual no Render<a class="headerlink" href="#4-passo-a-passo-de-criacao-manual-no-render" title="Permanent link">&para;</a></h2>
+<p>Pré-requisitos:
+- Conta no Render com o repositório GitHub <code>fabiolemrj/SGIAA</code> conectado.
+- Todos os serviços criados na <strong>mesma região</strong> (sugestão: <code>ohio</code>) para comunicação pela rede privada.
+- Branch <code>main</code> (ou a branch de implantação escolhida).
+- Planos confirmados no catálogo vigente do Render antes de aplicar.</p>
+<h3 id="41-criar-o-banco-sgiaa-mysql-primeiro">4.1 Criar o banco (<code>sgiaa-mysql</code>) — primeiro<a class="headerlink" href="#41-criar-o-banco-sgiaa-mysql-primeiro" title="Permanent link">&para;</a></h3>
+<p>Render Dashboard → <strong>New → Private Service</strong> → <strong>Git Provider</strong> → repositório <code>fabiolemrj/SGIAA</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>sgiaa-mysql</code></td>
+</tr>
+<tr>
+<td>Region</td>
+<td><code>ohio</code> (mesma dos demais)</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td>Language</td>
+<td><code>Docker</code></td>
+</tr>
+<tr>
+<td>Root Directory</td>
+<td>vazio</td>
+</tr>
+<tr>
+<td>Dockerfile Path</td>
+<td><code>./deploy/docker/mysql.Dockerfile</code></td>
+</tr>
+<tr>
+<td>Docker Command</td>
+<td>vazio (usa o <code>CMD</code> da imagem MySQL)</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><code>1c-2g</code> (ou equivalente vigente)</td>
+</tr>
+<tr>
+<td>Persistent Disk → Name</td>
+<td><code>mysql-data</code></td>
+</tr>
+<tr>
+<td>Persistent Disk → Mount Path</td>
+<td><code>/var/lib/mysql</code></td>
+</tr>
+<tr>
+<td>Persistent Disk → Size</td>
+<td><code>10 GB</code> (ajustar conforme retenção/PT-07)</td>
+</tr>
+</tbody>
+</table>
+<p>Variáveis de ambiente:</p>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MYSQL_DATABASE</code></td>
+<td><code>sgiaa</code></td>
+</tr>
+<tr>
+<td><code>MYSQL_USER</code></td>
+<td><code>sgiaa_app</code></td>
+</tr>
+<tr>
+<td><code>MYSQL_PASSWORD</code></td>
+<td>senha forte (segredo)</td>
+</tr>
+<tr>
+<td><code>MYSQL_ROOT_PASSWORD</code></td>
+<td>senha forte diferente (segredo)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Não defina <code>PORT</code> no MySQL. O Private Service não recebe URL pública; o hostname interno é <code>sgiaa-mysql</code> na porta <code>3306</code>.</p>
+</blockquote>
+<h3 id="42-criar-a-api-sgiaa-api">4.2 Criar a API (<code>sgiaa-api</code>)<a class="headerlink" href="#42-criar-a-api-sgiaa-api" title="Permanent link">&para;</a></h3>
+<p>Render Dashboard → <strong>New → Web Service</strong> → <strong>Git Provider</strong> → repositório <code>fabiolemrj/SGIAA</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>sgiaa-api</code></td>
+</tr>
+<tr>
+<td>Region</td>
+<td><code>ohio</code> (mesma dos demais)</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td>Language</td>
+<td><code>Docker</code></td>
+</tr>
+<tr>
+<td>Root Directory</td>
+<td>vazio</td>
+</tr>
+<tr>
+<td>Dockerfile Path</td>
+<td><code>./Dockerfile</code></td>
+</tr>
+<tr>
+<td>Docker Command</td>
+<td>vazio (o entrypoint usa <code>PORT</code> do Render)</td>
+</tr>
+<tr>
+<td>Health Check Path</td>
+<td><code>/health</code></td>
+</tr>
+<tr>
+<td>Pre-Deploy Command</td>
+<td><code>dotnet SGIAA.Api.dll migrate</code></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><code>1c-2g</code> (ou equivalente vigente)</td>
+</tr>
+</tbody>
+</table>
+<p>Variáveis de ambiente:</p>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Valor</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ASPNETCORE_ENVIRONMENT</code></td>
+<td><code>Production</code></td>
+<td>Desativa Swagger, migrations automáticas e seed no startup.</td>
+</tr>
+<tr>
+<td><code>ASPNETCORE_FORWARDEDHEADERS_ENABLED</code></td>
+<td><code>true</code></td>
+<td>Reconhece o proxy TLS do Render.</td>
+</tr>
+<tr>
+<td><code>ConnectionStrings__SgiaaDb</code></td>
+<td><code>Server=sgiaa-mysql;Port=3306;Database=sgiaa;User=sgiaa_app;Password=&lt;MYSQL_PASSWORD&gt;;</code></td>
+<td>Segredo; a senha deve ser idêntica à <code>MYSQL_PASSWORD</code>. Validar <code>SslMode</code> em homologação.</td>
+</tr>
+<tr>
+<td><code>Jwt__Issuer</code></td>
+<td><code>SGIAA</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Jwt__Audience</code></td>
+<td><code>SGIAA</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Jwt__SigningKey</code></td>
+<td>chave forte (segredo)</td>
+<td>Diferente de qualquer valor de <code>.env</code>/<code>.env.example</code>.</td>
+</tr>
+<tr>
+<td><code>Jwt__AccessTokenMinutes</code></td>
+<td><code>60</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Jwt__RefreshTokenDays</code></td>
+<td><code>14</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Cors__Origins__0</code></td>
+<td><code>https://sgiaa-web.onrender.com</code></td>
+<td>Ajustar para o domínio final do Web.</td>
+</tr>
+<tr>
+<td><code>Seed__AdminEmail</code></td>
+<td>e-mail do admin inicial</td>
+<td>Segredo; usado apenas no one-off job de bootstrap.</td>
+</tr>
+<tr>
+<td><code>Seed__AdminPassword</code></td>
+<td>senha forte (segredo)</td>
+<td>Usado apenas no one-off job de bootstrap.</td>
+</tr>
+<tr>
+<td><code>Sistema__DireitosAutorais__Titular</code></td>
+<td><code>Fabio Leite</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Sistema__DireitosAutorais__Ano</code></td>
+<td><code>2026</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>Sistema__RepositorioUrl</code></td>
+<td><code>https://github.com/fabiolemrj/SGIAA</code></td>
+<td>Ajustar se o repositório mudar.</td>
+</tr>
+</tbody>
+</table>
+<p>Opcional (quando o envio de e-mail for habilitado — PT-09): <code>SMTP__Host</code>, <code>SMTP__Port</code>, <code>SMTP__User</code>, <code>SMTP__Password</code>, <code>SMTP__From</code>, <code>SMTP__EnableSsl</code>, <code>SMTP__TimeoutSeconds</code>.</p>
+<blockquote>
+<p><strong>Porta:</strong> não é necessário definir <code>PORT</code>. O Render injeta <code>PORT=10000</code>; o entrypoint escuta nessa porta e o health check usa a mesma variável. Se alterar <code>PORT</code> da API (ex.: <code>8080</code>), configure <code>API_PORT</code> no serviço Web com o mesmo valor.</p>
+</blockquote>
+<h3 id="43-criar-o-web-sgiaa-web">4.3 Criar o Web (<code>sgiaa-web</code>)<a class="headerlink" href="#43-criar-o-web-sgiaa-web" title="Permanent link">&para;</a></h3>
+<p>Render Dashboard → <strong>New → Web Service</strong> → <strong>Git Provider</strong> → repositório <code>fabiolemrj/SGIAA</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>sgiaa-web</code></td>
+</tr>
+<tr>
+<td>Region</td>
+<td><code>ohio</code> (mesma dos demais)</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td>Language</td>
+<td><code>Docker</code></td>
+</tr>
+<tr>
+<td>Root Directory</td>
+<td>vazio</td>
+</tr>
+<tr>
+<td>Dockerfile Path</td>
+<td><code>./deploy/docker/frontend.render.Dockerfile</code></td>
+</tr>
+<tr>
+<td>Docker Command</td>
+<td>vazio</td>
+</tr>
+<tr>
+<td>Health Check Path</td>
+<td><code>/</code></td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><code>0.5c-512mb</code> (ou equivalente vigente)</td>
+</tr>
+</tbody>
+</table>
+<p>Variáveis de ambiente:</p>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Valor</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>API_HOST</code></td>
+<td><code>sgiaa-api</code></td>
+<td>Já é o padrão do Dockerfile; definir apenas se o serviço da API tiver outro nome.</td>
+</tr>
+<tr>
+<td><code>API_PORT</code></td>
+<td><code>10000</code></td>
+<td>Já é o padrão do Dockerfile; definir apenas se <code>PORT</code> da API for diferente de <code>10000</code>.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Não é necessário definir <code>PORT</code> no Web; o Render injeta <code>PORT=10000</code> e o Nginx escuta nessa porta.</p>
+</blockquote>
+<h3 id="44-bootstrap-do-administrador-e-migrations">4.4 Bootstrap do administrador e migrations<a class="headerlink" href="#44-bootstrap-do-administrador-e-migrations" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Migrations a cada deploy:</strong> o <strong>Pre-Deploy Command</strong> <code>dotnet SGIAA.Api.dll migrate</code> do <code>sgiaa-api</code> executa antes de subir a nova versão. O exit code deve ser <code>0</code>; em caso de falha, o deploy é interrompido.</li>
+<li><strong>Primeiro administrador/perfis (uma vez):</strong> no painel do <code>sgiaa-api</code>, use <strong>Jobs → One-off Job</strong> (ou o Shell do serviço, quando disponível no plano) com o comando:</li>
+</ul>
+<pre><code class="language-text">dotnet SGIAA.Api.dll migrate --seed
+</code></pre>
+<p>O job reutiliza a imagem e as variáveis do serviço (<code>Seed__AdminEmail</code>, <code>Seed__AdminPassword</code> e opcionalmente <code>Seed__AdditionalUsers__*</code>). O seed é idempotente.</p>
+<hr />
+<h2 id="5-implantacao-manual-e-atualizacoes">5. Implantação manual e atualizações<a class="headerlink" href="#5-implantacao-manual-e-atualizacoes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Para desativar deploys automáticos: <strong>Service → Settings → Build &amp; Deploy → Auto-Deploy → No</strong>. A partir daí, cada publicação é disparada manualmente.</li>
+<li>Fluxo de atualização:</li>
+<li><code>git push</code> na branch configurada.</li>
+<li>No Render, abrir o serviço → <strong>Manual Deploy → Deploy latest commit</strong> (ou <strong>Clear build cache &amp; deploy</strong> quando necessário).</li>
+<li>Acompanhar o <strong>Logs</strong>; na API o pre-deploy executa as migrations antes de ativar a nova instância.</li>
+<li>Em alteração de esquema, atualizar primeiro a API (pre-deploy aplica migrations) e depois o Web.</li>
+<li>O MySQL não precisa ser reconstruído a cada deploy; evite disparos manuais desnecessários para não reiniciar o banco.</li>
+<li><strong>Rollback:</strong> usar o histórico de deploys do Render para API/Web. Migrations não têm rollback automático; restaurar backup do MySQL quando necessário.</li>
+</ul>
+<hr />
+<h2 id="6-validacao-e-checklist-pos-implantacao">6. Validação e checklist pós-implantação<a class="headerlink" href="#6-validacao-e-checklist-pos-implantacao" title="Permanent link">&para;</a></h2>
+<p>Validação local antes de criar os serviços:</p>
+<pre><code class="language-powershell">docker build -f deploy/docker/backend.Dockerfile -t sgiaa-api:render .
+docker build -f deploy/docker/frontend.render.Dockerfile -t sgiaa-web:render .
+docker build -f deploy/docker/mysql.Dockerfile -t sgiaa-mysql:render .
+docker compose config -q
+docker compose up --build -d
+</code></pre>
+<p>No Render, após os três serviços estarem ativos:</p>
+<ul>
+<li>[ ] <code>https://sgiaa-api.onrender.com/health</code> retorna <code>200</code> com status saudável.</li>
+<li>[ ] Logs da API mostram escuta na porta injetada pelo Render (<code>10000</code> por padrão) e pre-deploy <code>migrate</code> com código <code>0</code>.</li>
+<li>[ ] <code>sgiaa-mysql</code> é Private Service (sem URL pública), com disco <code>mysql-data</code> montado em <code>/var/lib/mysql</code>.</li>
+<li>[ ] Dados persistem após restart do <code>sgiaa-mysql</code>.</li>
+<li>[ ] <code>https://sgiaa-web.onrender.com/</code> abre o Angular e rota profunda (ex.: <code>/agenda</code>) funciona (fallback do SPA).</li>
+<li>[ ] <code>/api/v1/*</code> pelo domínio do Web atinge a API pelo proxy Nginx; login funciona.</li>
+<li>[ ] CORS restrito à origem do Web.</li>
+<li>[ ] Admin do bootstrap autentica; perfis/permissões presentes.</li>
+<li>[ ] Sem loop de redirecionamento HTTPS atrás do proxy do Render.</li>
+<li>[ ] Backup lógico (<code>mysqldump</code>) gerado e restauração testada em ambiente isolado.</li>
+<li>[ ] E-mail enviado/registrado corretamente se SMTP estiver configurado.</li>
+<li>[ ] Assets (<code>/assets/branding</code>) carregando.</li>
+<li>[ ] Mobile configurado com a URL pública HTTPS da API (PT-08).</li>
+</ul>
+<hr />
+<h2 id="7-riscos-e-observacoes">7. Riscos e observações<a class="headerlink" href="#7-riscos-e-observacoes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Resolução de DNS:</strong> o Nginx resolve <code>sgiaa-api</code> na inicialização. Criar a API antes do Web e manter os dois na mesma região. Se a API estiver indisponível no start do Web, reiniciar/redeployar o Web após a API ficar saudável.</li>
+<li><strong><code>API_PORT</code> divergente:</strong> se a API usar <code>PORT</code> diferente de <code>10000</code>, o Web deve receber <code>API_PORT</code> igual para o proxy funcionar.</li>
+<li><strong>Cold start/planos:</strong> planos menores podem suspender instâncias; validar comportamento de cold start do Nginx/API.</li>
+<li><strong><code>SslMode</code> do MySQL:</strong> validar o modo suportado pelo provedor Oracle/MySQL em homologação.</li>
+<li><strong>Segredos:</strong> nunca versionar; configurar apenas no painel do Render.</li>
+<li><strong>Backups:</strong> snapshots do disco não substituem backup lógico consistente; manter backup externo ao Render.</li>
+<li><strong>Pendências:</strong> PT-07 (retenção de auditoria/dados pessoais), PT-08 (distribuição MAUI e URL da API), PT-09 (SMTP).</li>
+<li><strong>Blueprint:</strong> o <code>render.yaml</code> continua disponível como alternativa; ambos os caminhos usam a mesma configuração de porta (<code>PORT</code> do Render) e o mesmo <code>API_PORT</code> padrão (<code>10000</code>).</li>
+</ul>
+<hr />
+<h2 id="8-referencias">8. Referências<a class="headerlink" href="#8-referencias" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../render/"><code>docs/deployment/render.md</code></a> — plano de implantação via Blueprint (<code>render.yaml</code>).</li>
+<li><a href="../implantacao/"><code>docs/deployment/implantacao.md</code></a> — ambientes, variáveis, backup e deploy atual (GHCR/SSH).</li>
+<li>ADR-001 — matriz de versões (MySQL 8.4 LTS, .NET 10, Node 24).</li>
+<li><code>deploy/docker/backend.Dockerfile</code>, <code>deploy/docker/backend-entrypoint.sh</code>, <code>deploy/docker/frontend.render.Dockerfile</code>, <code>deploy/docker/nginx.render.conf</code>, <code>deploy/docker/mysql.Dockerfile</code>.</li>
+<li>Render Docs: Web Services (Port Binding), Docker, Private Services, Persistent Disks, Pre-Deploy Command, One-Off Jobs.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
