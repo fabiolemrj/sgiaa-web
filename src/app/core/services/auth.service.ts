@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { Observable, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginRequest, TokenResponse, UsuarioAtual } from '../models/auth.models';
 
@@ -57,6 +57,17 @@ export class AuthService {
       .pipe(tap((res) => this.storeTokens(res)));
   }
 
+  refresh(): Observable<TokenResponse> {
+    const refreshToken = this.getRefreshToken();
+    if (!refreshToken) {
+      return throwError(() => new Error('Sessão expirada.'));
+    }
+
+    return this.http
+      .post<TokenResponse>(`${environment.apiUrl}/auth/refresh`, { refreshToken })
+      .pipe(tap((res) => this.storeTokens(res)));
+  }
+
   logout(): void {
     localStorage.removeItem(ACCESS_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
@@ -65,6 +76,10 @@ export class AuthService {
 
   getAccessToken(): string | null {
     return this.accessToken();
+  }
+
+  getRefreshToken(): string | null {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
   }
 
   private storeTokens(res: TokenResponse): void {
