@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5116/api/v1'
+  apiUrl: 'https://sgiaa-api.onrender.com/api/v1'
 };
