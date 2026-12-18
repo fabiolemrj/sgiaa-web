@@ -1,5 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators
+} from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -25,6 +32,31 @@ import {
   rotuloResultadoEnvio
 } from './models/email.models';
 import { ComunicacaoService } from './services/comunicacao.service';
+
+const LIMITE_EMAILS_COPIA = 5;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validarEmailsCopia(control: AbstractControl): ValidationErrors | null {
+  const valor = String(control.value ?? '').trim();
+  if (!valor) {
+    return null;
+  }
+
+  const itens = valor
+    .split(/[;,]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  if (itens.length > LIMITE_EMAILS_COPIA) {
+    return { maxCopias: true };
+  }
+
+  if (itens.some((item) => item.length > 255 || !EMAIL_REGEX.test(item))) {
+    return { emailInvalido: true };
+  }
+
+  return null;
+}
 
 @Component({
   selector: 'app-comunicacao',
@@ -65,6 +97,7 @@ export class ComunicacaoComponent implements OnInit {
     'dataHora',
     'instrutor',
     'enderecoDestino',
+    'emailsCopia',
     'disciplina',
     'assunto',
     'responsavel',
@@ -85,6 +118,7 @@ export class ComunicacaoComponent implements OnInit {
       Validators.email,
       Validators.maxLength(255)
     ]),
+    emailsCopia: new FormControl('', [Validators.maxLength(1000), validarEmailsCopia]),
     assunto: new FormControl('', [Validators.required, Validators.maxLength(300)]),
     corpo: new FormControl('', [Validators.required])
   });
@@ -164,6 +198,7 @@ export class ComunicacaoComponent implements OnInit {
           this.previa.set(previa);
           this.revisaoForm.patchValue({
             enderecoDestino: previa.enderecoSugerido,
+            emailsCopia: '',
             assunto: previa.assunto,
             corpo: previa.corpo
           });
@@ -180,6 +215,7 @@ export class ComunicacaoComponent implements OnInit {
     this.previa.set(null);
     this.revisaoForm.reset({
       enderecoDestino: '',
+      emailsCopia: '',
       assunto: '',
       corpo: ''
     });
@@ -197,6 +233,7 @@ export class ComunicacaoComponent implements OnInit {
         instrutorId: previa.instrutorId,
         programacaoId: previa.programacaoId,
         enderecoDestino: this.revisaoForm.controls.enderecoDestino.value!.trim(),
+        emailsCopia: this.revisaoForm.controls.emailsCopia.value?.trim() || null,
         assunto: this.revisaoForm.controls.assunto.value!.trim(),
         corpo: this.revisaoForm.controls.corpo.value!.trim(),
         observacoes: this.selecaoForm.controls.observacoes.value?.trim() || null

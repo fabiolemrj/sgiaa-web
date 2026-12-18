@@ -27,6 +27,7 @@ export interface EnviarEmailPayload {
   assunto: string;
   corpo: string;
   observacoes?: string | null;
+  emailsCopia?: string | null;
 }
 
 export interface EnvioEmailResultado {
@@ -45,6 +46,7 @@ export interface EmailEnvioHistorico {
   disciplinaId: number | null;
   disciplinaNome: string;
   enderecoDestino: string;
+  emailsCopia: string | null;
   dataHoraUtc: string;
   usuarioResponsavelId: number | null;
   usuarioResponsavelNome: string | null;
