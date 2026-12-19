@@ -1719,12 +1719,13 @@
 <h2 id="1-escopo">1. Escopo<a class="headerlink" href="#1-escopo" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Login com JWT (access + refresh token) e armazenamento seguro.</li>
-<li>Tela principal (<strong>Início</strong>) com identidade visual, saudação ao usuário autenticado e atalhos para os módulos.</li>
+<li>Tela principal (<strong>Início</strong>) com identidade visual, saudação ao usuário autenticado e atalhos para Agenda, Programações, Instrutores e Turmas.</li>
 <li>Agenda com duas exibições: <strong>Calendário</strong> (visões Mês, Semana e Dia) e <strong>Lista</strong> (período inicial/fim com atalhos Hoje/Semana/Mês), ambas com filtros por curso, disciplina, instrutor e turma.</li>
 <li>Detalhes do encontro com acesso à programação e à reorganização conforme permissão.</li>
-<li>Programações e respectivos encontros.</li>
+<li>Programações e respectivos encontros, com filtros por curso, disciplina, instrutor e turma.</li>
 <li>Reorganização de programação com prévia e confirmação, exibida somente com a permissão <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
-<li>Consultas somente leitura de instrutores, turmas, disciplinas e cursos.</li>
+<li>Consultas somente leitura de instrutores, turmas, disciplinas e cursos, com filtros nas telas de <strong>Instrutores</strong> (busca e situação), <strong>Programações</strong> (curso, disciplina, instrutor e turma) e <strong>Turmas</strong> (busca, curso e situação).</li>
+<li>Tela <strong>Sobre</strong> e <strong>Licença AGPL-3.0</strong> acessíveis pelo menu lateral.</li>
 <li>Sem funções para instrutores e sem envio de e-mail na v1 (pendências PF-04/PT-05). O escopo exato de cadastros adicionais permanece sujeito a PT-06/PF-05.</li>
 </ul>
 <h2 id="2-solucao-e-estrutura">2. Solução e estrutura<a class="headerlink" href="#2-solucao-e-estrutura" title="Permanent link">&para;</a></h2>
@@ -1733,7 +1734,7 @@
 ├── SGIAA.Mobile.sln
 └── SGIAA.Mobile/
     ├── App.xaml(.cs)              # Troca entre LoginPage e AppShell; trata sessão expirada
-    ├── AppShell.xaml(.cs)         # Menu lateral (Início, Agenda, Programações, Instrutores, Turmas, Sair)
+    ├── AppShell.xaml(.cs)         # Menu lateral (Início, Agenda, Programações, Instrutores, Turmas, Sobre, Sair)
     ├── MauiProgram.cs             # Injeção de dependências (serviços, ViewModels, páginas)
     ├── Models/ApiModels.cs        # Contratos de resposta/requisição da API
     ├── Services/
@@ -1743,8 +1744,8 @@
     │   ├── AuthService.cs         # Login, logout e restauração de sessão
     │   ├── AgendaApiService.cs    # Agenda, programações, encontros e reorganização
     │   └── CadastrosApiService.cs # Consultas de apoio com cache em memória
-    ├── ViewModels/                # MVVM manual (BaseViewModel, AgendaViewModel, ...)
-    ├── Views/                     # LoginPage, HomePage, AgendaPage, AgendaFiltrosPage, AgendaEventoPage, ...
+    ├── ViewModels/                # MVVM manual (BaseViewModel, AgendaViewModel, FiltroTexto, ...)
+    ├── Views/                     # LoginPage, HomePage, AgendaPage, AgendaFiltrosPage, InstrutoresFiltrosPage, ProgramacoesFiltrosPage, TurmasFiltrosPage, ...
     ├── Resources/
     │   ├── AppIcon/appicon.png    # Ícone do app (logo do Web)
     │   ├── Splash/splash.png      # Splash (logo do Web)
@@ -1777,7 +1778,7 @@
 </tr>
 <tr>
 <td><strong>Início (tela principal)</strong></td>
-<td>Logo e nome do sistema, saudação com nome do usuário, e-mail, data atual e atalhos para Agenda, Programações, Instrutores, Turmas e Sobre o SGIAA. Também acessível pelo menu lateral em <strong>Início</strong> (<code>//inicio</code>).</td>
+<td>Logo e nome do sistema, saudação com nome do usuário, e-mail, data atual e atalhos para Agenda, Programações, Instrutores e Turmas. Também acessível pelo menu lateral em <strong>Início</strong> (<code>//inicio</code>). A tela <strong>Sobre</strong> é acessada pelo menu lateral.</td>
 </tr>
 <tr>
 <td><strong>Agenda</strong></td>
@@ -1793,7 +1794,11 @@
 </tr>
 <tr>
 <td><strong>Programações</strong></td>
-<td>Lista de programações com disciplina e turma; abre os detalhes da programação selecionada.</td>
+<td>Lista de programações com disciplina, turma e instrutor; filtros por curso, disciplina, instrutor e turma; abre os detalhes da programação selecionada.</td>
+</tr>
+<tr>
+<td><strong>Filtros de Programações</strong></td>
+<td>Modal com seleção de curso, disciplina, instrutor e turma, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Programações.</td>
 </tr>
 <tr>
 <td><strong>Detalhes da Programação</strong></td>
@@ -1801,15 +1806,23 @@
 </tr>
 <tr>
 <td><strong>Instrutores</strong></td>
-<td>Consulta somente leitura dos instrutores cadastrados.</td>
+<td>Consulta somente leitura dos instrutores cadastrados, com filtros por busca (nome, e-mail ou telefone) e situação (Ativo/Inativo).</td>
+</tr>
+<tr>
+<td><strong>Filtros de Instrutores</strong></td>
+<td>Modal com campos Busca e Situação, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Instrutores.</td>
 </tr>
 <tr>
 <td><strong>Turmas</strong></td>
-<td>Consulta somente leitura das turmas cadastradas.</td>
+<td>Consulta somente leitura das turmas cadastradas, com filtros por busca (código ou curso), curso e situação (Ativa/Concluída/Cancelada).</td>
+</tr>
+<tr>
+<td><strong>Filtros de Turmas</strong></td>
+<td>Modal com campos Busca, Curso e Situação, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Turmas.</td>
 </tr>
 <tr>
 <td><strong>Sobre</strong></td>
-<td>Versão do app (<code>AppInfo</code>), direitos autorais e licença <strong>AGPL-3.0</strong> (alinhada à tela Sobre do frontend). Consulta <code>GET /sistema/informacoes</code> apenas para direitos, licença e link do código-fonte, com fallback local. Acessível também pelo atalho <strong>Sobre o SGIAA</strong> na tela Início.</td>
+<td>Versão do app (<code>AppInfo</code>), direitos autorais e licença <strong>AGPL-3.0</strong> (alinhada à tela Sobre do frontend). Consulta <code>GET /sistema/informacoes</code> apenas para direitos, licença e link do código-fonte, com fallback local. Acessível exclusivamente pelo menu lateral (<strong>Sobre</strong>).</td>
 </tr>
 <tr>
 <td><strong>Licença AGPL-3.0</strong></td>
@@ -1840,7 +1853,10 @@ dotnet workload install maui-android
 <p>Build Android (Debug):</p>
 <pre><code class="language-powershell">dotnet build src/mobile/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Debug
 </code></pre>
-<p>Os APKs são gerados em <code>src/mobile/SGIAA.Mobile/bin/Debug/net10.0-android/</code> (por exemplo, <code>com.sgiaa.mobile-Signed.apk</code> e <code>com.sgiaa.mobile.apk</code>).</p>
+<p>Publicação Android (Release) para teste no aparelho:</p>
+<pre><code class="language-powershell">dotnet publish src/mobile/SGIAA.Mobile/SGIAA.Mobile.csproj -f net10.0-android -c Release
+</code></pre>
+<p>Os APKs de Debug são gerados em <code>src/mobile/SGIAA.Mobile/bin/Debug/net10.0-android/</code> e os de Release em <code>src/mobile/SGIAA.Mobile/bin/Release/net10.0-android/publish/</code> (por exemplo, <code>com.sgiaa.mobile-Signed.apk</code> e <code>com.sgiaa.mobile.apk</code>). No repositório dedicado <code>sgiaa-mobile</code>, os caminhos ficam sob <code>src/SGIAA.Mobile/</code> e a cópia assinada para teste é publicada em <code>artifacts/SGIAA-mobile-1.0.0.apk</code>.</p>
 <p>Observações:
 - Em desenvolvimento, o Android permite tráfego HTTP local (<code>usesCleartextTraffic=true</code> em <code>Platforms/Android/AndroidManifest.xml</code>); em produção, configurar a API em HTTPS.
 - O emulador Android acessa a API da máquina host por <code>10.0.2.2</code>; a API deve estar ouvindo em <code>http://localhost:5116</code>.

@@ -1418,10 +1418,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-reorganizar-o-periodo-usuarios-com-permissao" class="md-nav__link">
+  <a href="#52-filtrar-programacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2 Reorganizar o período (usuários com permissão)
+        5.2 Filtrar programações
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-reorganizar-o-periodo-usuarios-com-permissao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Reorganizar o período (usuários com permissão)
       
     </span>
   </a>
@@ -1876,10 +1887,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-reorganizar-o-periodo-usuarios-com-permissao" class="md-nav__link">
+  <a href="#52-filtrar-programacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        5.2 Reorganizar o período (usuários com permissão)
+        5.2 Filtrar programações
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-reorganizar-o-periodo-usuarios-com-permissao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Reorganizar o período (usuários com permissão)
       
     </span>
   </a>
@@ -1970,8 +1992,8 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Mobile (.NET MAUI)
-<strong>Versão do manual:</strong> 0.1
-<strong>Última revisão:</strong> 17/12/2026</p>
+<strong>Versão do manual:</strong> 0.2
+<strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
 <p>Consultar programações e seus encontros no Mobile e, quando o usuário possui permissão, executar a reorganização do período com prévia e confirmação.</p>
@@ -1988,9 +2010,16 @@
 <h2 id="4-tela">4. Tela<a class="headerlink" href="#4-tela" title="Permanent link">&para;</a></h2>
 <p><strong>Lista de Programações (título <strong>Programações</strong>):</strong></p>
 <ul>
+<li>Botão <strong>Filtros</strong>, resumo dos filtros ativos (ex.: <strong>Curso: … · Disciplina: … · Instrutor: … · Turma: …</strong> ou <strong>Sem filtros</strong>) e botão <strong>Limpar</strong> (exibido quando há filtros ativos).</li>
 <li>Botão <strong>Atualizar programações</strong>.</li>
-<li>Cartões com: título <strong><Disciplina> — Turma <código></strong>, período (<em>dd/MM/aaaa a dd/MM/aaaa</em>), dias da semana (Seg, Ter…) e horário (<em>HH:mm - HH:mm</em>).</li>
+<li>Cartões com: título <strong><Disciplina> — Turma <código></strong>, <strong>Instrutor: <nome></strong> (ou <strong>—</strong> quando não houver instrutor), período (<em>dd/MM/aaaa a dd/MM/aaaa</em>), dias da semana (Seg, Ter…) e horário (<em>HH:mm - HH:mm</em>).</li>
 <li>Sem registros: <strong>Nenhuma programação cadastrada.</strong></li>
+</ul>
+<p><strong>Filtros de programações (tela modal, título <strong>Filtros</strong>):</strong></p>
+<ul>
+<li>Título <strong>Filtros de programações</strong> e botão <strong>Cancelar</strong>.</li>
+<li>Campos <strong>Curso</strong>, <strong>Disciplina</strong>, <strong>Instrutor</strong> e <strong>Turma</strong>, com as opções <strong>Todos/Todas</strong> e os respectivos cadastros.</li>
+<li>Botões <strong>Limpar filtros</strong> e <strong>Aplicar filtros</strong>.</li>
 </ul>
 <p><strong>Detalhes da Programação:</strong></p>
 <ul>
@@ -2012,11 +2041,19 @@
 <ol>
 <li>Abra <strong>Programações</strong> no menu lateral ou pelo atalho da tela Início.</li>
 <li>Toque em <strong>Atualizar programações</strong>, se necessário, para recarregar a lista.</li>
+<li>Opcionalmente, toque em <strong>Filtros</strong> para refinar a lista.</li>
 <li>Toque em uma programação na lista.</li>
 <li>Na tela de detalhes, consulte o período, os dias, o horário e a lista de encontros.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> os detalhes da programação e seus encontros são exibidos em ordem cronológica.</p>
-<h3 id="52-reorganizar-o-periodo-usuarios-com-permissao">5.2 Reorganizar o período (usuários com permissão)<a class="headerlink" href="#52-reorganizar-o-periodo-usuarios-com-permissao" title="Permanent link">&para;</a></h3>
+<h3 id="52-filtrar-programacoes">5.2 Filtrar programações<a class="headerlink" href="#52-filtrar-programacoes" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Na tela <strong>Programações</strong>, toque em <strong>Filtros</strong>.</li>
+<li>Selecione <strong>Curso</strong>, <strong>Disciplina</strong>, <strong>Instrutor</strong> e/ou <strong>Turma</strong> (as opções padrão <strong>Todos/Todas</strong> não restringem o resultado).</li>
+<li>Toque em <strong>Aplicar filtros</strong>.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a lista exibe apenas as programações compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em <strong>Limpar</strong> na tela <strong>Programações</strong> ou em <strong>Limpar filtros</strong> na tela de filtros. <strong>Cancelar</strong> fecha a tela de filtros sem aplicar alterações. Os filtros permanecem aplicados ao tocar em <strong>Atualizar programações</strong>.</p>
+<h3 id="53-reorganizar-o-periodo-usuarios-com-permissao">5.3 Reorganizar o período (usuários com permissão)<a class="headerlink" href="#53-reorganizar-o-periodo-usuarios-com-permissao" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Abra os detalhes da programação.</li>
 <li>Toque em <strong>Reorganizar período</strong>.</li>
@@ -2029,7 +2066,38 @@
 </ol>
 <p><strong>Resultado esperado:</strong> os encontros são reorganizados, os encontros realizados são preservados e a lista de encontros é atualizada. A operação é registrada na auditoria.</p>
 <h2 id="6-campos-e-regras">6. Campos e regras<a class="headerlink" href="#6-campos-e-regras" title="Permanent link">&para;</a></h2>
-<p>Não há campos de formulário nestas telas.</p>
+<p>Não há campos de formulário para cadastro nestas telas. A tela <strong>Filtros de programações</strong> possui filtros combináveis aplicados localmente sobre os dados carregados:</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Obrigatório</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curso</td>
+<td>Não</td>
+<td><strong>Todos</strong> ou um curso cadastrado.</td>
+</tr>
+<tr>
+<td>Disciplina</td>
+<td>Não</td>
+<td><strong>Todas</strong> ou uma disciplina cadastrada.</td>
+</tr>
+<tr>
+<td>Instrutor</td>
+<td>Não</td>
+<td><strong>Todos</strong> ou um instrutor cadastrado; programações sem instrutor não correspondem a um instrutor específico.</td>
+</tr>
+<tr>
+<td>Turma</td>
+<td>Não</td>
+<td><strong>Todas</strong> ou uma turma cadastrada.</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -2082,8 +2150,8 @@
 <tbody>
 <tr>
 <td>“Nenhuma programação cadastrada.”</td>
-<td>Não há programações cadastradas.</td>
-<td>Cadastre programações no Web.</td>
+<td>Não há programações cadastradas ou nenhuma programação corresponde aos filtros ativos.</td>
+<td>Ajuste ou limpe os filtros; se necessário, cadastre programações no Web.</td>
 </tr>
 <tr>
 <td>“Nenhum encontro gerado para esta programação.”</td>
@@ -2120,6 +2188,7 @@
 <h2 id="9-dicas-e-limitacoes">9. Dicas e limitações<a class="headerlink" href="#9-dicas-e-limitacoes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>O Mobile não cria nem edita programações; para ajustes de dados (datas, dias, horários, instrutor, ambiente), use o Web.</li>
+<li>Os filtros de <strong>Programações</strong> consideram os cadastros de cursos, disciplinas, instrutores e turmas; o resumo dos filtros ativos fica visível no topo da lista e pode ser limpo pelo botão <strong>Limpar</strong>.</li>
 <li>A reorganização no Mobile equivale à do Web, porém com diálogo de confirmação nativo do aplicativo.</li>
 <li>Sem <code>CALENDARIO_REORGANIZAR_PERIODOS</code>, o botão <strong>Reorganizar período</strong> não aparece.</li>
 </ul>

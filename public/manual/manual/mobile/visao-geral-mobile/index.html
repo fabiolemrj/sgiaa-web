@@ -1914,8 +1914,8 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Mobile (.NET MAUI)
-<strong>Versão do manual:</strong> 0.1
-<strong>Última revisão:</strong> 17/12/2026</p>
+<strong>Versão do manual:</strong> 0.2
+<strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
 <p>Apresentar o aplicativo <strong>SGIAA Mobile</strong>, seu menu lateral, o escopo disponível na versão e as limitações em relação ao Frontend Web.</p>
@@ -1944,7 +1944,7 @@
 <tbody>
 <tr>
 <td><strong>Início</strong></td>
-<td>Tela principal com saudação, data e atalhos.</td>
+<td>Tela principal com saudação, data e atalhos para Agenda, Programações, Instrutores e Turmas.</td>
 </tr>
 <tr>
 <td><strong>Agenda</strong></td>
@@ -1952,19 +1952,19 @@
 </tr>
 <tr>
 <td><strong>Programações</strong></td>
-<td>Consulta de programações e encontros; reorganização conforme permissão.</td>
+<td>Consulta de programações e encontros com filtros por curso, disciplina, instrutor e turma; reorganização conforme permissão.</td>
 </tr>
 <tr>
 <td><strong>Instrutores</strong></td>
-<td>Consulta somente leitura.</td>
+<td>Consulta somente leitura com filtros de busca (nome, e-mail ou telefone) e situação (Ativo/Inativo).</td>
 </tr>
 <tr>
 <td><strong>Turmas</strong></td>
-<td>Consulta somente leitura.</td>
+<td>Consulta somente leitura com filtros de busca (código ou curso), curso e situação (Ativa/Concluída/Cancelada).</td>
 </tr>
 <tr>
 <td><strong>Sobre</strong></td>
-<td>Versão do app, direitos autorais e licença.</td>
+<td>Versão do app, direitos autorais e licença. Acesso exclusivamente pelo menu lateral.</td>
 </tr>
 <tr>
 <td><strong>Sair</strong></td>
@@ -1972,7 +1972,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Escopo disponível na v1:</strong> login, Início, Agenda (Calendário Mês/Semana/Dia e Lista), Filtros da Agenda, Detalhes do Encontro, Programações, Detalhes da Programação, Reorganização (com <code>CALENDARIO_REORGANIZAR_PERIODOS</code>), consulta de Instrutores e Turmas, Sobre e Licença AGPL-3.0.</p>
+<p><strong>Escopo disponível na v1:</strong> login, Início, Agenda (Calendário Mês/Semana/Dia e Lista), Filtros da Agenda, Detalhes do Encontro, Programações com filtros, Detalhes da Programação, Reorganização (com <code>CALENDARIO_REORGANIZAR_PERIODOS</code>), consulta de Instrutores e Turmas com filtros, Sobre (no menu lateral) e Licença AGPL-3.0.</p>
 <p><strong>Fora do escopo da v1:</strong> cadastros completos (instrutores, cursos, módulos, disciplinas, ambientes, turmas, períodos letivos, feriados/recessos), usuários/permissões, auditoria e envio de e-mail.</p>
 <p><strong>Identidade visual:</strong> logo do SGIAA na tela de Login, na tela Início, no Sobre e na abertura do aplicativo; cor primária <code>#3F51B5</code>.</p>
 <p><em>(As capturas de tela serão adicionadas conforme o <a href="../../assets/">padrão de capturas</a>.)</em></p>
@@ -1981,6 +1981,7 @@
 <li>Abra o aplicativo SGIAA e autentique-se (ver <a href="../login-e-inicio/">Login e Início</a>).</li>
 <li>Toque no ícone de menu (canto superior esquerdo) para abrir o <strong>menu lateral</strong>.</li>
 <li>Escolha o módulo desejado: <strong>Início</strong>, <strong>Agenda</strong>, <strong>Programações</strong>, <strong>Instrutores</strong>, <strong>Turmas</strong> ou <strong>Sobre</strong>.</li>
+<li>A tela <strong>Sobre</strong> é aberta pelo item <strong>Sobre</strong> do menu lateral (não há atalho para ela na tela Início).</li>
 <li>Para encerrar, toque em <strong>Sair</strong> no menu lateral.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> o módulo selecionado é exibido e o menu lateral fecha. Ao escolher <strong>Sair</strong>, o aplicativo retorna à tela de <strong>Login</strong>.</p>
@@ -2030,6 +2031,7 @@
 <li><strong>Sem cadastros completos</strong>: Instrutores e Turmas são somente leitura (pendência PT-06/PF-05).</li>
 <li>Não há renovação automática de token: em sessão expirada, o usuário volta ao Login.</li>
 <li>As ações disponíveis dependem das permissões validadas no backend; no Mobile a ação de reorganização só é exibida quando o usuário possui a permissão específica.</li>
+<li>As listas de Instrutores, Programações e Turmas possuem filtros locais aplicados sobre os dados carregados da API.</li>
 <li>Em desenvolvimento, o Android permite tráfego HTTP local; em produção, exige-se HTTPS.</li>
 </ul>
 <h2 id="10-referencias">10. Referências<a class="headerlink" href="#10-referencias" title="Permanent link">&para;</a></h2>

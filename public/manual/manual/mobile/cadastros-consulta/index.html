@@ -1456,6 +1456,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#53-filtrar-instrutores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Filtrar instrutores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-filtrar-turmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Filtrar turmas
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1886,6 +1908,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#53-filtrar-instrutores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Filtrar instrutores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-filtrar-turmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Filtrar turmas
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1970,8 +2014,8 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Mobile (.NET MAUI)
-<strong>Versão do manual:</strong> 0.1
-<strong>Última revisão:</strong> 17/12/2026</p>
+<strong>Versão do manual:</strong> 0.2
+<strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
 <p>Consultar, no Mobile, a lista de instrutores e a lista de turmas cadastradas, em modo somente leitura.</p>
@@ -1987,17 +2031,34 @@
 <h2 id="4-tela">4. Tela<a class="headerlink" href="#4-tela" title="Permanent link">&para;</a></h2>
 <p><strong>Instrutores (título <strong>Instrutores</strong>):</strong></p>
 <ul>
+<li>Botão <strong>Filtros</strong>, resumo dos filtros ativos (ex.: <strong>Busca: … · Situação: Ativo</strong> ou <strong>Sem filtros</strong>) e botão <strong>Limpar</strong> (exibido quando há filtros ativos).</li>
 <li>Botão <strong>Atualizar instrutores</strong>.</li>
 <li>Cartões com: <strong>Nome completo</strong>, resumo de contato (e-mails e telefones cadastrados), <strong>Escolaridade</strong> e situação (<strong>Ativo</strong>/<em>Inativo</em>).</li>
 <li>Sem registros: <strong>Nenhum instrutor encontrado.</strong></li>
 <li>Indicador de carregamento e mensagem de erro, quando aplicável.</li>
 </ul>
+<p><strong>Filtros de instrutores (tela modal, título <strong>Filtros</strong>):</strong></p>
+<ul>
+<li>Título <strong>Filtros de instrutores</strong> e botão <strong>Cancelar</strong>.</li>
+<li>Campo <strong>Busca</strong> (placeholder <strong>Nome, e-mail ou telefone</strong>).</li>
+<li>Campo <strong>Situação</strong> com as opções <strong>Todas</strong>, <strong>Ativo</strong> e <strong>Inativo</strong>.</li>
+<li>Botões <strong>Limpar filtros</strong> e <strong>Aplicar filtros</strong>.</li>
+</ul>
 <p><strong>Turmas (título <strong>Turmas</strong>):</strong></p>
 <ul>
+<li>Botão <strong>Filtros</strong>, resumo dos filtros ativos (ex.: <strong>Busca: … · Curso: … · Situação: Ativa</strong> ou <strong>Sem filtros</strong>) e botão <strong>Limpar</strong> (exibido quando há filtros ativos).</li>
 <li>Botão <strong>Atualizar turmas</strong>.</li>
 <li>Cartões com: <strong><Código> — <Curso></strong>, período (<em>dd/MM/aaaa a dd/MM/aaaa</em>), quantidade de alunos (<strong>N aluno(s)</strong>) e situação (<strong>Ativa</strong>, <strong>Concluída</strong> ou <strong>Cancelada</strong>).</li>
 <li>Sem registros: <strong>Nenhuma turma encontrada.</strong></li>
 <li>Indicador de carregamento e mensagem de erro, quando aplicável.</li>
+</ul>
+<p><strong>Filtros de turmas (tela modal, título <strong>Filtros</strong>):</strong></p>
+<ul>
+<li>Título <strong>Filtros de turmas</strong> e botão <strong>Cancelar</strong>.</li>
+<li>Campo <strong>Busca</strong> (placeholder <strong>Código ou curso</strong>).</li>
+<li>Campo <strong>Curso</strong> com a opção <strong>Todos</strong> e os cursos cadastrados.</li>
+<li>Campo <strong>Situação</strong> com as opções <strong>Todas</strong>, <strong>Ativa</strong>, <strong>Concluída</strong> e <strong>Cancelada</strong>.</li>
+<li>Botões <strong>Limpar filtros</strong> e <strong>Aplicar filtros</strong>.</li>
 </ul>
 <p><em>(As capturas de tela serão adicionadas conforme o <a href="../../assets/">padrão de capturas</a>.)</em></p>
 <h2 id="5-passo-a-passo">5. Passo a passo<a class="headerlink" href="#5-passo-a-passo" title="Permanent link">&para;</a></h2>
@@ -2005,6 +2066,7 @@
 <ol>
 <li>Abra <strong>Instrutores</strong> no menu lateral ou pelo atalho da tela Início.</li>
 <li>Toque em <strong>Atualizar instrutores</strong> para recarregar a lista.</li>
+<li>Opcionalmente, toque em <strong>Filtros</strong> para refinar a lista (ver 5.3).</li>
 <li>Percorra a lista ordenada por nome.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> os instrutores são exibidos em cartões com nome, contatos, escolaridade e situação.</p>
@@ -2012,11 +2074,69 @@
 <ol>
 <li>Abra <strong>Turmas</strong> no menu lateral ou pelo atalho da tela Início.</li>
 <li>Toque em <strong>Atualizar turmas</strong> para recarregar a lista.</li>
+<li>Opcionalmente, toque em <strong>Filtros</strong> para refinar a lista (ver 5.4).</li>
 <li>Percorra a lista ordenada por código.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> as turmas são exibidas em cartões com código, curso, período, quantidade de alunos e situação.</p>
+<h3 id="53-filtrar-instrutores">5.3 Filtrar instrutores<a class="headerlink" href="#53-filtrar-instrutores" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Na tela <strong>Instrutores</strong>, toque em <strong>Filtros</strong>.</li>
+<li>Preencha <strong>Busca</strong> (parte do nome, e-mail ou telefone) e/ou selecione <strong>Situação</strong> (<strong>Todas</strong>, <strong>Ativo</strong> ou <strong>Inativo</strong>).</li>
+<li>Toque em <strong>Aplicar filtros</strong>.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a lista exibe apenas os instrutores compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em <strong>Limpar</strong> na tela <strong>Instrutores</strong> ou em <strong>Limpar filtros</strong> na tela de filtros. <strong>Cancelar</strong> fecha a tela de filtros sem aplicar alterações.</p>
+<h3 id="54-filtrar-turmas">5.4 Filtrar turmas<a class="headerlink" href="#54-filtrar-turmas" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Na tela <strong>Turmas</strong>, toque em <strong>Filtros</strong>.</li>
+<li>Preencha <strong>Busca</strong> (parte do código ou do nome do curso) e/ou selecione <strong>Curso</strong> e/ou <strong>Situação</strong> (<strong>Todas</strong>, <strong>Ativa</strong>, <strong>Concluída</strong> ou <strong>Cancelada</strong>).</li>
+<li>Toque em <strong>Aplicar filtros</strong>.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a lista exibe apenas as turmas compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em <strong>Limpar</strong> na tela <strong>Turmas</strong> ou em <strong>Limpar filtros</strong> na tela de filtros. <strong>Cancelar</strong> fecha a tela de filtros sem aplicar alterações.</p>
 <h2 id="6-campos-e-regras">6. Campos e regras<a class="headerlink" href="#6-campos-e-regras" title="Permanent link">&para;</a></h2>
-<p>Não há campos de formulário nestas telas. O conteúdo exibido vem dos cadastros mantidos no Frontend Web.</p>
+<p>O conteúdo exibido vem dos cadastros mantidos no Frontend Web. Os filtros são aplicados localmente sobre os dados já carregados.</p>
+<table>
+<thead>
+<tr>
+<th>Tela</th>
+<th>Campo</th>
+<th>Obrigatório</th>
+<th>Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrutores</td>
+<td>Busca</td>
+<td>Não</td>
+<td>Trecho do nome, e-mail corporativo/pessoal ou telefone pessoal/adicional; ignora maiúsculas/minúsculas e acentos.</td>
+</tr>
+<tr>
+<td>Instrutores</td>
+<td>Situação</td>
+<td>Não</td>
+<td><strong>Todas</strong>, <strong>Ativo</strong> ou <strong>Inativo</strong>.</td>
+</tr>
+<tr>
+<td>Turmas</td>
+<td>Busca</td>
+<td>Não</td>
+<td>Trecho do código da turma ou do nome do curso; ignora maiúsculas/minúsculas e acentos.</td>
+</tr>
+<tr>
+<td>Turmas</td>
+<td>Curso</td>
+<td>Não</td>
+<td><strong>Todos</strong> ou um curso cadastrado.</td>
+</tr>
+<tr>
+<td>Turmas</td>
+<td>Situação</td>
+<td>Não</td>
+<td><strong>Todas</strong>, <strong>Ativa</strong>, <strong>Concluída</strong> ou <strong>Cancelada</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Os filtros de cada tela podem ser combinados; a opção padrão (<strong>Todas</strong>/<strong>Todos</strong>) não restringe o resultado. Os filtros permanecem aplicados ao tocar em <strong>Atualizar</strong>.</p>
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>As telas são <strong>somente leitura</strong>: não há inclusão, alteração nem exclusão de instrutores ou turmas no Mobile.</li>
@@ -2034,13 +2154,13 @@
 <tbody>
 <tr>
 <td>“Nenhum instrutor encontrado.”</td>
-<td>Não há instrutores cadastrados.</td>
-<td>Cadastre instrutores no Web.</td>
+<td>Não há instrutores cadastrados ou nenhum instrutor corresponde aos filtros ativos.</td>
+<td>Ajuste ou limpe os filtros; se necessário, cadastre instrutores no Web.</td>
 </tr>
 <tr>
 <td>“Nenhuma turma encontrada.”</td>
-<td>Não há turmas cadastradas.</td>
-<td>Cadastre turmas no Web.</td>
+<td>Não há turmas cadastradas ou nenhuma turma corresponde aos filtros ativos.</td>
+<td>Ajuste ou limpe os filtros; se necessário, cadastre turmas no Web.</td>
 </tr>
 <tr>
 <td>“Não foi possível conectar ao servidor. Verifique a rede.”</td>
@@ -2068,7 +2188,8 @@
 <ul>
 <li><strong>Somente leitura</strong> na v1 (pendência PT-06/PF-05): para cadastrar ou alterar dados, use o Frontend Web.</li>
 <li>As listas são ordenadas por nome (instrutores) e por código (turmas).</li>
-<li>O aplicativo faz cache em memória das consultas de apoio; <strong>Atualizar</strong> força a recarga dos dados da tela.</li>
+<li>Os filtros de <strong>Instrutores</strong> e <strong>Turmas</strong> ficam visíveis no resumo da tela e podem ser removidos rapidamente pelo botão <strong>Limpar</strong>.</li>
+<li>O aplicativo faz cache em memória das consultas de apoio; <strong>Atualizar</strong> força a recarga dos dados da tela e reaplica os filtros ativos.</li>
 </ul>
 <h2 id="10-referencias">10. Referências<a class="headerlink" href="#10-referencias" title="Permanent link">&para;</a></h2>
 <ul>
