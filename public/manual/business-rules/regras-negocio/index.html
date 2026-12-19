@@ -1862,9 +1862,10 @@
 <hr />
 <h2 id="1-perfis-usuarios-e-permissoes-func-4">1. Perfis, usuários e permissões (Func. §4)<a class="headerlink" href="#1-perfis-usuarios-e-permissoes-func-4" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Perfis iniciais: <strong>Administrador</strong> (acesso completo), <strong>Coordenação</strong> (gestão funcional + envio de e-mail conforme permissão), <strong>Consulta</strong> (somente visualização).</li>
+<li>Perfis iniciais: <strong>Administrador</strong> (acesso completo), <strong>Coordenação</strong> (gestão funcional + envio de e-mail conforme permissão), <strong>Consulta</strong> (somente visualização; não pode adicionar, editar ou apagar registros).</li>
 <li>Permissões configuráveis; não depender do nome do perfil.</li>
 <li>Backend valida permissões em toda operação protegida.</li>
+<li>Operações de escrita em registros (adicionar, editar, ativar/inativar, remover) exigem <code>REGISTROS_GERENCIAR</code> ou a permissão específica da operação.</li>
 <li>Permissão especial: <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
 <li>Envio de e-mail exige autorização específica.</li>
 <li>Mobile: somente coordenação/usuários autorizados; não disponível a instrutores na v1.</li>

@@ -1870,8 +1870,8 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Web e Mobile
-<strong>Versão do manual:</strong> 0.1
-<strong>Última revisão:</strong> 17/12/2026</p>
+<strong>Versão do manual:</strong> 0.3
+<strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
 <p>Reunir mensagens de erro e situações recorrentes (acesso, sessão, conflitos de agenda, permissão, e-mail e rede) com a causa provável e a ação recomendada.</p>
@@ -1933,7 +1933,8 @@
 <h2 id="3-permissao-negada-ou-acao-indisponivel">3. Permissão negada ou ação indisponível<a class="headerlink" href="#3-permissao-negada-ou-acao-indisponivel" title="Permanent link">&para;</a></h2>
 <ul>
 <li>O backend valida as permissões em toda operação protegida. A mensagem devolvida pela API (<em>detail</em>) é exibida no Web e no Mobile.</li>
-<li><strong>Reorganização:</strong> exige <code>CALENDARIO_REORGANIZAR_PERIODOS</code>. No Mobile a ação fica oculta sem a permissão; no Web a ação aparece, mas a operação é recusada.</li>
+<li><strong>Cadastros, programações e encontros:</strong> adicionar, editar, ativar/inativar e remover exigem <code>REGISTROS_GERENCIAR</code>. O perfil <strong>Consulta</strong> não possui essa permissão e não pode alterar nenhum registro; as ações de escrita ficam ocultas no Web e são recusadas pela API (HTTP 403).</li>
+<li><strong>Reorganização:</strong> exige <code>CALENDARIO_REORGANIZAR_PERIODOS</code>. No Mobile e no Web a ação fica oculta sem a permissão; chamadas diretas à API são recusadas.</li>
 <li><strong>Usuários, auditoria, comunicação e aptidão:</strong> permissões específicas (<code>USUARIOS_ADMINISTRAR</code>, <code>AUDITORIA_CONSULTAR</code>, <code>EMAIL_ENVIAR</code>, <code>INSTRUTOR_APTIDAO_ALTERAR</code>).</li>
 <li><strong>Ação:</strong> solicite ao administrador a permissão/perfil adequado e verifique se é necessário entrar novamente após a alteração.</li>
 </ul>

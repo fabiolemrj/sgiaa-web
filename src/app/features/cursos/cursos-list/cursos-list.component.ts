@@ -13,6 +13,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 import { Curso } from '../models/curso.models';
 import { CursoService } from '../services/curso.service';
 import { CursoFormComponent } from '../curso-form/curso-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-cursos-list',
@@ -32,6 +33,7 @@ import { CursoFormComponent } from '../curso-form/curso-form.component';
   styleUrl: './cursos-list.component.scss'
 })
 export class CursosListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly cursoService = inject(CursoService);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);

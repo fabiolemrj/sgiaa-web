@@ -16,6 +16,7 @@ import { CursoService } from '../../cursos/services/curso.service';
 import { Modulo } from '../models/modulo.models';
 import { ModuloService } from '../services/modulo.service';
 import { ModuloFormComponent } from '../modulo-form/modulo-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-modulos-list',
@@ -35,6 +36,7 @@ import { ModuloFormComponent } from '../modulo-form/modulo-form.component';
   styleUrl: './modulos-list.component.scss'
 })
 export class ModulosListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly moduloService = inject(ModuloService);
   private readonly cursoService = inject(CursoService);
   private readonly dialog = inject(MatDialog);

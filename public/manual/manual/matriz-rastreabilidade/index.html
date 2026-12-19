@@ -1779,7 +1779,7 @@
 
 
 <h1 id="matriz-de-rastreabilidade-manual-do-usuario-sgiaa">Matriz de rastreabilidade — Manual do Usuário SGIAA<a class="headerlink" href="#matriz-de-rastreabilidade-manual-do-usuario-sgiaa" title="Permanent link">&para;</a></h1>
-<p><strong>Versão:</strong> 0.2
+<p><strong>Versão:</strong> 0.3
 <strong>Última atualização:</strong> 19/12/2026</p>
 <p>Controle de cobertura do manual: cada tela/operação deve apontar para a regra funcional, a permissão exigida, o capítulo que a documenta e as capturas de tela.</p>
 <p><strong>Legenda de status:</strong> <code>A documentar</code> · <code>Em redação</code> · <code>Em revisão</code> · <code>Validado</code> · <code>Bloqueado</code></p>
@@ -2149,8 +2149,8 @@
 <tbody>
 <tr>
 <td>1</td>
-<td>No Web, os itens de menu e a ação <strong>Reorganizar período</strong> não são ocultados por permissão na interface; a recusa ocorre no backend.</td>
-<td>Documentar que a ação pode aparecer mesmo sem permissão e que o sistema recusa a operação; orientar a solicitar permissão ao administrador.</td>
+<td>No Web, os itens de menu não são ocultados por permissão; as ações de escrita (adicionar, editar, remover, ativar/inativar) e <strong>Reorganizar período</strong> ficam ocultas sem a permissão correspondente, e o backend recusa a operação.</td>
+<td>Documentar que o perfil Consulta é somente visualização, que as ações de escrita ficam ocultas e que o backend valida as permissões.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -2201,6 +2201,11 @@
 <td>11</td>
 <td>Cursos, módulos, disciplinas, ambientes e períodos letivos só oferecem <strong>Inativar</strong> (sem reativar/excluir na UI); Turmas só oferecem <strong>Cancelar</strong>; Feriados/Recessos oferecem <strong>Remover</strong>.</td>
 <td>Registrar as ações disponíveis como limitações da versão.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Operações de escrita em cadastros, programações e encontros exigem <code>REGISTROS_GERENCIAR</code> (ou permissão específica, como <code>INSTRUTOR_APTIDAO_ALTERAR</code>).</td>
+<td>Explicar em Permissões e FAQ que o perfil Consulta não adiciona, edita nem apaga registros.</td>
 </tr>
 </tbody>
 </table>

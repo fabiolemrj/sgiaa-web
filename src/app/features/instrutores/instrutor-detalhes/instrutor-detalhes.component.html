@@ -22,10 +22,12 @@
       </div>
 
       <div class="detail-actions">
-        <button mat-button (click)="editar()">
-          <mat-icon>edit</mat-icon>
-          Editar
-        </button>
+        @if (auth.canManageRecords()) {
+          <button mat-button (click)="editar()">
+            <mat-icon>edit</mat-icon>
+            Editar
+          </button>
+        }
         <a mat-button routerLink="/instrutores">
           <mat-icon>arrow_back</mat-icon>
           Voltar

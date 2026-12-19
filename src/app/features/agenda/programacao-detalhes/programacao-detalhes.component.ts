@@ -22,6 +22,7 @@ import { EncontroFormComponent } from './encontro-form.component';
 import { HistoricoDialogComponent } from './historico-dialog.component';
 import { ReorganizacaoDialogComponent } from './reorganizacao-dialog.component';
 import { SituacaoDialogComponent } from './situacao-dialog.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-programacao-detalhes',
@@ -40,6 +41,7 @@ import { SituacaoDialogComponent } from './situacao-dialog.component';
   styleUrl: './programacao-detalhes.component.scss'
 })
 export class ProgramacaoDetalhesComponent implements OnInit {
+  readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly agendaService = inject(AgendaService);
   private readonly disciplinaService = inject(DisciplinaService);

@@ -13,6 +13,7 @@ import { Aptidao, rotuloStatusAptidao } from '../../models/instrutor.models';
 import { InstrutorService } from '../../services/instrutor.service';
 import { AptidaoAvaliarComponent } from '../aptidao-avaliar/aptidao-avaliar.component';
 import { AptidaoFormComponent } from '../aptidao-form/aptidao-form.component';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-aptidao-list',
@@ -29,6 +30,7 @@ import { AptidaoFormComponent } from '../aptidao-form/aptidao-form.component';
   styleUrl: './aptidao-list.component.scss'
 })
 export class AptidaoListComponent implements OnInit {
+  readonly auth = inject(AuthService);
   @Input({ required: true }) instrutorId!: number;
 
   private readonly instrutorService = inject(InstrutorService);

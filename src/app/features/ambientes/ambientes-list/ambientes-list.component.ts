@@ -13,6 +13,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 import { Ambiente } from '../models/ambiente.models';
 import { AmbienteService } from '../services/ambiente.service';
 import { AmbienteFormComponent } from '../ambiente-form/ambiente-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-ambientes-list',
@@ -32,6 +33,7 @@ import { AmbienteFormComponent } from '../ambiente-form/ambiente-form.component'
   styleUrl: './ambientes-list.component.scss'
 })
 export class AmbientesListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly ambienteService = inject(AmbienteService);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);

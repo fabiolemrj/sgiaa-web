@@ -1864,57 +1864,57 @@
 <tr>
 <td><code>/api/v1/instrutores</code></td>
 <td>CRUD lógico, consulta e filtros</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/instrutores/{id}/qualificacoes</code></td>
 <td>gerenciar qualificações</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/instrutores/{id}/disponibilidades</code></td>
 <td>gerenciar disponibilidade</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/instrutores/{id}/aptidoes</code></td>
 <td>consultar e avaliar aptidões</td>
-<td>coordenação/admin</td>
+<td><code>INSTRUTOR_APTIDAO_ALTERAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/cursos</code></td>
 <td>cursos</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/modulos</code></td>
 <td>módulos</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/disciplinas</code></td>
 <td>disciplinas e sequência</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/ambientes</code></td>
 <td>ambientes e recursos</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/turmas</code></td>
 <td>turmas</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/periodos-letivos</code></td>
 <td>períodos letivos</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/feriados-recessos</code></td>
 <td>datas sem aula</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/agenda</code></td>
@@ -1924,22 +1924,22 @@
 <tr>
 <td><code>/api/v1/programacoes</code></td>
 <td>criar e consultar programações</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/programacoes/{id}/gerar-previa</code></td>
 <td>simular geração automática</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/programacoes/{id}/confirmar-geracao</code></td>
 <td>confirmar geração</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/encontros/{id}</code></td>
 <td>consultar/alterar encontro</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/encontros/{id}/historico</code></td>
@@ -1949,7 +1949,7 @@
 <tr>
 <td><code>/api/v1/programacoes/{id}/recalcular-previa</code></td>
 <td>simular recálculo</td>
-<td>coordenação/admin</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
 <td><code>/api/v1/agenda/reorganizacoes/previa</code></td>
@@ -1985,6 +1985,7 @@
 </table>
 <blockquote>
 <p>O agente deve ajustar os endpoints ao padrão efetivo da solução e registrar os contratos finais aqui, sem criar rotas redundantes.</p>
+<p><strong>Operações de escrita:</strong> requisições <code>POST</code>, <code>PUT</code> e <code>DELETE</code> de cadastros, programações e encontros exigem a permissão <code>REGISTROS_GERENCIAR</code> (ou a permissão específica indicada, como <code>INSTRUTOR_APTIDAO_ALTERAR</code>, <code>EMAIL_ENVIAR</code>, <code>CALENDARIO_REORGANIZAR_PERIODOS</code> e <code>USUARIOS_ADMINISTRAR</code>). O perfil <strong>Consulta</strong> não recebe essas permissões por padrão e recebe <code>403 Forbidden</code> ao tentar alterar registros.</p>
 </blockquote>
 <h3 id="51-e-mail-implementado">5.1 E-mail (implementado)<a class="headerlink" href="#51-e-mail-implementado" title="Permanent link">&para;</a></h3>
 <ul>
@@ -2014,9 +2015,11 @@
 <h2 id="6-autorizacao">6. Autorização<a class="headerlink" href="#6-autorizacao" title="Permanent link">&para;</a></h2>
 <ul>
 <li>RBAC por perfis e permissões configuráveis; verificação no backend em toda operação protegida.</li>
+<li>Operações de escrita em registros (adicionar, editar, inativar, ativar e remover): <code>REGISTROS_GERENCIAR</code>.</li>
 <li>Permissão especial: <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
-<li>Permissões para operações sensíveis: administração de usuários, alteração de aptidão, envio de e-mail, auditoria.</li>
-<li>Web e Mobile obedecem à mesma política.</li>
+<li>Permissões para operações sensíveis: administração de usuários (<code>USUARIOS_ADMINISTRAR</code>), alteração de aptidão (<code>INSTRUTOR_APTIDAO_ALTERAR</code>), envio de e-mail (<code>EMAIL_ENVIAR</code>), auditoria (<code>AUDITORIA_CONSULTAR</code>).</li>
+<li>O perfil <strong>Consulta</strong> é somente leitura: não recebe permissões de escrita por padrão e não pode adicionar, editar ou apagar nenhum registro.</li>
+<li>Web e Mobile obedecem à mesma política; o Web oculta ações de escrita sem a permissão correspondente e o backend é a autoridade final.</li>
 </ul>
 <hr />
 <h2 id="7-requisitos-transversais">7. Requisitos transversais<a class="headerlink" href="#7-requisitos-transversais" title="Permanent link">&para;</a></h2>

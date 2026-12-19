@@ -13,6 +13,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 import { FeriadoRecesso } from '../models/feriado-recesso.models';
 import { FeriadoRecessoService } from '../services/feriado-recesso.service';
 import { FeriadoRecessoFormComponent } from '../feriado-recesso-form/feriado-recesso-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-feriados-recessos-list',
@@ -32,6 +33,7 @@ import { FeriadoRecessoFormComponent } from '../feriado-recesso-form/feriado-rec
   styleUrl: './feriados-recessos-list.component.scss'
 })
 export class FeriadosRecessosListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly feriadoService = inject(FeriadoRecessoService);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);

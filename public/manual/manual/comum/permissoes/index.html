@@ -1802,11 +1802,14 @@
 
 <h1 id="perfis-e-permissoes-manual-do-usuario-sgiaa">Perfis e permissões — Manual do Usuário SGIAA<a class="headerlink" href="#perfis-e-permissoes-manual-do-usuario-sgiaa" title="Permanent link">&para;</a></h1>
 <p><strong>Status:</strong> Em elaboração
-<strong>Plataforma:</strong> Web e Mobile</p>
+<strong>Plataforma:</strong> Web e Mobile
+<strong>Versão do manual:</strong> 0.3
+<strong>Última revisão:</strong> 19/12/2026</p>
 <h2 id="como-funciona">Como funciona<a class="headerlink" href="#como-funciona" title="Permanent link">&para;</a></h2>
 <ul>
 <li>O acesso é controlado por <strong>perfis</strong> que reúnem <strong>permissões</strong> configuráveis.</li>
 <li>O backend valida as permissões em toda operação protegida; o Frontend Web e o Mobile apenas exibem ou ocultam ações conforme a sessão.</li>
+<li>O perfil <strong>Consulta</strong> não tem permissão para adicionar, editar ou apagar nenhum registro do sistema (somente visualização).</li>
 <li>Não presuma permissões pelo nome do perfil: um perfil pode ser alterado por um administrador.</li>
 <li>Quando uma ação não estiver disponível, confirme com o administrador se o seu perfil possui a permissão necessária.</li>
 </ul>
@@ -1820,6 +1823,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>REGISTROS_GERENCIAR</code></td>
+<td>Adicionar, editar, inativar, ativar e remover registros do sistema (cadastros, programações e encontros).</td>
+<td>Web (listas, formulários e detalhes das telas de cadastros, Programações e Agenda)</td>
+</tr>
 <tr>
 <td><code>CALENDARIO_REORGANIZAR_PERIODOS</code></td>
 <td>Gerar prévia e confirmar a reorganização inteligente de uma programação.</td>
@@ -1863,11 +1871,11 @@
 </tr>
 <tr>
 <td><strong>Coordenação</strong></td>
-<td><code>CALENDARIO_REORGANIZAR_PERIODOS</code>, <code>INSTRUTOR_APTIDAO_ALTERAR</code>, <code>EMAIL_ENVIAR</code>, <code>AUDITORIA_CONSULTAR</code> (sem <code>USUARIOS_ADMINISTRAR</code> por padrão).</td>
+<td><code>REGISTROS_GERENCIAR</code>, <code>CALENDARIO_REORGANIZAR_PERIODOS</code>, <code>INSTRUTOR_APTIDAO_ALTERAR</code>, <code>EMAIL_ENVIAR</code>, <code>AUDITORIA_CONSULTAR</code> (sem <code>USUARIOS_ADMINISTRAR</code> por padrão).</td>
 </tr>
 <tr>
 <td><strong>Consulta</strong></td>
-<td>Nenhuma permissão especial por padrão (visualização).</td>
+<td>Nenhuma permissão por padrão (somente visualização; não pode adicionar, editar ou apagar registros).</td>
 </tr>
 </tbody>
 </table>
@@ -1918,7 +1926,7 @@
 </table>
 <h2 id="observacoes-para-o-redator-do-manual">Observações para o redator do manual<a class="headerlink" href="#observacoes-para-o-redator-do-manual" title="Permanent link">&para;</a></h2>
 <ul>
-<li>No Web, a ação <strong>Reorganizar período</strong> aparece no menu de ações da programação; a autorização efetiva ocorre no backend. Documentar que, sem a permissão, a operação é recusada.</li>
+<li>No Web, os botões de adicionar, editar, remover, ativar/inativar e a ação <strong>Reorganizar período</strong> ficam ocultos quando o usuário não possui a permissão correspondente; a autorização efetiva ocorre no backend, que recusa a operação com HTTP 403.</li>
 <li>No Mobile, a ação de reorganização é exibida somente quando o usuário possui <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
 <li>Em caso de sessão expirada (HTTP 401), o usuário volta à tela de login e deve autenticar-se novamente.</li>
 </ul>

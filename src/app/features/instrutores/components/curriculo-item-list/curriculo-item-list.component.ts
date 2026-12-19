@@ -10,6 +10,7 @@ import { ConfirmDialogComponent } from '../../../../shared/components/confirm-di
 import { CurriculoItem, CurriculoTipo, CURRICULO_CONFIG } from '../../models/instrutor.models';
 import { InstrutorService } from '../../services/instrutor.service';
 import { CurriculoItemFormComponent } from '../curriculo-item-form/curriculo-item-form.component';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-curriculo-item-list',
@@ -26,6 +27,7 @@ import { CurriculoItemFormComponent } from '../curriculo-item-form/curriculo-ite
   styleUrl: './curriculo-item-list.component.scss'
 })
 export class CurriculoItemListComponent implements OnInit {
+  readonly auth = inject(AuthService);
   @Input({ required: true }) instrutorId!: number;
   @Input({ required: true }) tipo!: CurriculoTipo;
 

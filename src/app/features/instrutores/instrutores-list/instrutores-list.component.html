@@ -1,10 +1,12 @@
 <div class="page">
   <div class="header">
     <h2>Instrutores</h2>
-    <button mat-flat-button color="primary" (click)="novoInstrutor()">
-      <mat-icon>add</mat-icon>
-      Novo instrutor
-    </button>
+    @if (auth.canManageRecords()) {
+      <button mat-flat-button color="primary" (click)="novoInstrutor()">
+        <mat-icon>add</mat-icon>
+        Novo instrutor
+      </button>
+    }
   </div>
 
   <mat-form-field appearance="outline" class="filter">
@@ -52,17 +54,19 @@
           <button mat-icon-button matTooltip="Detalhes" (click)="verDetalhes(instrutor)">
             <mat-icon>visibility</mat-icon>
           </button>
-          <button mat-icon-button matTooltip="Editar" (click)="editar(instrutor)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          @if (instrutor.situacao === 1) {
-            <button mat-icon-button matTooltip="Inativar" (click)="inativar(instrutor)">
-              <mat-icon>delete</mat-icon>
+          @if (auth.canManageRecords()) {
+            <button mat-icon-button matTooltip="Editar" (click)="editar(instrutor)">
+              <mat-icon>edit</mat-icon>
             </button>
-          } @else {
-            <button mat-icon-button matTooltip="Ativar" (click)="ativar(instrutor)">
-              <mat-icon>check_circle</mat-icon>
-            </button>
+            @if (instrutor.situacao === 1) {
+              <button mat-icon-button matTooltip="Inativar" (click)="inativar(instrutor)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            } @else {
+              <button mat-icon-button matTooltip="Ativar" (click)="ativar(instrutor)">
+                <mat-icon>check_circle</mat-icon>
+              </button>
+            }
           }
         </td>
       </ng-container>

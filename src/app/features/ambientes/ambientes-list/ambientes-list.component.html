@@ -1,10 +1,12 @@
 <div class="page">
   <div class="header">
     <h2>Ambientes</h2>
-    <button mat-flat-button color="primary" (click)="novoAmbiente()">
-      <mat-icon>add</mat-icon>
-      Novo ambiente
-    </button>
+    @if (auth.canManageRecords()) {
+      <button mat-flat-button color="primary" (click)="novoAmbiente()">
+        <mat-icon>add</mat-icon>
+        Novo ambiente
+      </button>
+    }
   </div>
 
   <mat-form-field appearance="outline" class="filter">
@@ -42,16 +44,18 @@
       <ng-container matColumnDef="acoes">
         <th mat-header-cell *matHeaderCellDef>Ações</th>
         <td mat-cell *matCellDef="let ambiente">
-          <button mat-icon-button matTooltip="Editar" (click)="editar(ambiente)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button
-            mat-icon-button
-            matTooltip="Inativar"
-            [disabled]="ambiente.situacao === 2"
-            (click)="inativar(ambiente)">
-            <mat-icon>delete</mat-icon>
-          </button>
+          @if (auth.canManageRecords()) {
+            <button mat-icon-button matTooltip="Editar" (click)="editar(ambiente)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              matTooltip="Inativar"
+              [disabled]="ambiente.situacao === 2"
+              (click)="inativar(ambiente)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
         </td>
       </ng-container>
 

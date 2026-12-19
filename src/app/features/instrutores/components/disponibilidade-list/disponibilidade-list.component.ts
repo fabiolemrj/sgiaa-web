@@ -15,6 +15,7 @@ import {
 } from '../../models/instrutor.models';
 import { InstrutorService } from '../../services/instrutor.service';
 import { DisponibilidadeFormComponent } from '../disponibilidade-form/disponibilidade-form.component';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-disponibilidade-list',
@@ -31,6 +32,7 @@ import { DisponibilidadeFormComponent } from '../disponibilidade-form/disponibil
   styleUrl: './disponibilidade-list.component.scss'
 })
 export class DisponibilidadeListComponent implements OnInit {
+  readonly auth = inject(AuthService);
   @Input({ required: true }) instrutorId!: number;
 
   private readonly instrutorService = inject(InstrutorService);

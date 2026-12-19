@@ -12,6 +12,7 @@ import { DisponibilidadeListComponent } from '../components/disponibilidade-list
 import { Instrutor } from '../models/instrutor.models';
 import { InstrutorService } from '../services/instrutor.service';
 import { InstrutorFormComponent } from '../instrutor-form/instrutor-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-instrutor-detalhes',
@@ -31,6 +32,7 @@ import { InstrutorFormComponent } from '../instrutor-form/instrutor-form.compone
   styleUrl: './instrutor-detalhes.component.scss'
 })
 export class InstrutorDetalhesComponent {
+  readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly instrutorService = inject(InstrutorService);
   private readonly dialog = inject(MatDialog);

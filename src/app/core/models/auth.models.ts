@@ -15,3 +15,14 @@ export interface UsuarioAtual {
   email: string;
   permissoes: string[];
 }
+
+export const PERMISSOES = {
+  CalendarioReorganizarPeriodos: 'CALENDARIO_REORGANIZAR_PERIODOS',
+  UsuariosAdministrar: 'USUARIOS_ADMINISTRAR',
+  InstrutorAptidaoAlterar: 'INSTRUTOR_APTIDAO_ALTERAR',
+  EmailEnviar: 'EMAIL_ENVIAR',
+  AuditoriaConsultar: 'AUDITORIA_CONSULTAR',
+  RegistrosGerenciar: 'REGISTROS_GERENCIAR'
+} as const;
+
+export type PermissaoNome = (typeof PERMISSOES)[keyof typeof PERMISSOES];

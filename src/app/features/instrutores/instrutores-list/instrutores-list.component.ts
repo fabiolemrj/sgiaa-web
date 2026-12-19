@@ -14,6 +14,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 import { Instrutor } from '../models/instrutor.models';
 import { InstrutorService } from '../services/instrutor.service';
 import { InstrutorFormComponent } from '../instrutor-form/instrutor-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-instrutores-list',
@@ -33,6 +34,7 @@ import { InstrutorFormComponent } from '../instrutor-form/instrutor-form.compone
   styleUrl: './instrutores-list.component.scss'
 })
 export class InstrutoresListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly instrutorService = inject(InstrutorService);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);

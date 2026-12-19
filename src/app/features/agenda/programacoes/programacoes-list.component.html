@@ -1,10 +1,12 @@
 <div class="page">
   <div class="header">
     <h2>Programações</h2>
-    <button mat-flat-button color="primary" (click)="novo()">
-      <mat-icon>add</mat-icon>
-      Nova programação
-    </button>
+    @if (auth.canManageRecords()) {
+      <button mat-flat-button color="primary" (click)="novo()">
+        <mat-icon>add</mat-icon>
+        Nova programação
+      </button>
+    }
   </div>
 
   <div class="table-wrap">
@@ -49,20 +51,22 @@
           <button mat-icon-button matTooltip="Detalhes" (click)="verDetalhes(programacao)">
             <mat-icon>visibility</mat-icon>
           </button>
-          <button mat-icon-button matTooltip="Editar" (click)="editar(programacao)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button mat-icon-button matTooltip="Remover" (click)="remover(programacao)">
-            <mat-icon>delete</mat-icon>
-          </button>
-          <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Geração">
-            <mat-icon>auto_awesome</mat-icon>
-          </button>
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="gerarPrevia(programacao)">Gerar prévia</button>
-            <button mat-menu-item (click)="confirmarGeracao(programacao)">Confirmar geração</button>
-            <button mat-menu-item (click)="recalcular(programacao)">Recalcular</button>
-          </mat-menu>
+          @if (auth.canManageRecords()) {
+            <button mat-icon-button matTooltip="Editar" (click)="editar(programacao)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Remover" (click)="remover(programacao)">
+              <mat-icon>delete</mat-icon>
+            </button>
+            <button mat-icon-button [matMenuTriggerFor]="menu" matTooltip="Geração">
+              <mat-icon>auto_awesome</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="gerarPrevia(programacao)">Gerar prévia</button>
+              <button mat-menu-item (click)="confirmarGeracao(programacao)">Confirmar geração</button>
+              <button mat-menu-item (click)="recalcular(programacao)">Recalcular</button>
+            </mat-menu>
+          }
         </td>
       </ng-container>
 

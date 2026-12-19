@@ -2,7 +2,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { LoginRequest, TokenResponse, UsuarioAtual } from '../models/auth.models';
+import { LoginRequest, PermissaoNome, PERMISSOES, TokenResponse, UsuarioAtual } from '../models/auth.models';
 
 const ACCESS_TOKEN_KEY = 'sgiaa.access_token';
 const REFRESH_TOKEN_KEY = 'sgiaa.refresh_token';
@@ -26,6 +26,22 @@ export class AuthService {
   );
 
   readonly isAuthenticated = computed(() => !!this.accessToken());
+
+  readonly permissions = computed<ReadonlySet<string>>(
+    () => new Set(this.currentUser().permissoes.map((p) => p.toUpperCase()))
+  );
+
+  readonly canManageRecords = computed(() =>
+    this.permissions().has(PERMISSOES.RegistrosGerenciar)
+  );
+
+  readonly canManageAptitudes = computed(() =>
+    this.permissions().has(PERMISSOES.InstrutorAptidaoAlterar)
+  );
+
+  readonly canReorganize = computed(() =>
+    this.permissions().has(PERMISSOES.CalendarioReorganizarPeriodos)
+  );
 
   readonly currentUser = computed<UsuarioAtual>(() => {
     const payload = this.tokenPayload();
@@ -72,6 +88,10 @@ export class AuthService {
     localStorage.removeItem(ACCESS_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
     this.accessToken.set(null);
+  }
+
+  hasPermission(permission: PermissaoNome | string): boolean {
+    return this.permissions().has(permission.toUpperCase());
   }
 
   getAccessToken(): string | null {

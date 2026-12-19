@@ -1,10 +1,12 @@
 <div class="page">
   <div class="header">
     <h2>Módulos</h2>
-    <button mat-flat-button color="primary" (click)="novoModulo()">
-      <mat-icon>add</mat-icon>
-      Novo módulo
-    </button>
+    @if (auth.canManageRecords()) {
+      <button mat-flat-button color="primary" (click)="novoModulo()">
+        <mat-icon>add</mat-icon>
+        Novo módulo
+      </button>
+    }
   </div>
 
   <mat-form-field appearance="outline" class="filter">
@@ -47,16 +49,18 @@
       <ng-container matColumnDef="acoes">
         <th mat-header-cell *matHeaderCellDef>Ações</th>
         <td mat-cell *matCellDef="let modulo">
-          <button mat-icon-button matTooltip="Editar" (click)="editar(modulo)">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button
-            mat-icon-button
-            matTooltip="Inativar"
-            [disabled]="modulo.situacao === 2"
-            (click)="inativar(modulo)">
-            <mat-icon>delete</mat-icon>
-          </button>
+          @if (auth.canManageRecords()) {
+            <button mat-icon-button matTooltip="Editar" (click)="editar(modulo)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button
+              mat-icon-button
+              matTooltip="Inativar"
+              [disabled]="modulo.situacao === 2"
+              (click)="inativar(modulo)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
         </td>
       </ng-container>
 

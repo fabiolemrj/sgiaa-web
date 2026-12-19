@@ -19,6 +19,7 @@ import { AgendaService } from '../services/agenda.service';
 import { ProgramacaoFormComponent } from './programacao-form.component';
 import { PreviaGeracaoDialogComponent } from './previa-geracao-dialog.component';
 import { PreviaRecalculoDialogComponent } from './previa-recalculo-dialog.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-programacoes-list',
@@ -36,6 +37,7 @@ import { PreviaRecalculoDialogComponent } from './previa-recalculo-dialog.compon
   styleUrl: './programacoes-list.component.scss'
 })
 export class ProgramacoesListComponent implements OnInit {
+  readonly auth = inject(AuthService);
   private readonly agendaService = inject(AgendaService);
   private readonly disciplinaService = inject(DisciplinaService);
   private readonly turmaService = inject(TurmaService);

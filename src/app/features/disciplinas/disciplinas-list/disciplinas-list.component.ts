@@ -16,6 +16,7 @@ import { ModuloService } from '../../modulos/services/modulo.service';
 import { Disciplina } from '../models/disciplina.models';
 import { DisciplinaService } from '../services/disciplina.service';
 import { DisciplinaFormComponent } from '../disciplina-form/disciplina-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-disciplinas-list',
@@ -35,6 +36,7 @@ import { DisciplinaFormComponent } from '../disciplina-form/disciplina-form.comp
   styleUrl: './disciplinas-list.component.scss'
 })
 export class DisciplinasListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly disciplinaService = inject(DisciplinaService);
   private readonly moduloService = inject(ModuloService);
   private readonly dialog = inject(MatDialog);

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatDividerModule } from '@angular/material/divider';
@@ -60,14 +61,16 @@ export interface AgendaEventoDialogData {
         <mat-icon>history</mat-icon>
         Histórico
       </button>
-      <button mat-button (click)="alterarSituacao()">
-        <mat-icon>rule</mat-icon>
-        Situação
-      </button>
-      <button mat-flat-button color="primary" (click)="remanejar()">
-        <mat-icon>edit_calendar</mat-icon>
-        Remanejar
-      </button>
+      @if (auth.canManageRecords()) {
+        <button mat-button (click)="alterarSituacao()">
+          <mat-icon>rule</mat-icon>
+          Situação
+        </button>
+        <button mat-flat-button color="primary" (click)="remanejar()">
+          <mat-icon>edit_calendar</mat-icon>
+          Remanejar
+        </button>
+      }
     </mat-dialog-actions>
   `,
   styles: [
@@ -101,6 +104,7 @@ export interface AgendaEventoDialogData {
   ]
 })
 export class AgendaEventoDialogComponent {
+  readonly auth = inject(AuthService);
   readonly dialogRef = inject(MatDialogRef<AgendaEventoDialogComponent>);
   readonly data = inject<AgendaEventoDialogData>(MAT_DIALOG_DATA);
   private readonly agendaService = inject(AgendaService);

@@ -18,6 +18,7 @@ import { PeriodoLetivoService } from '../../periodos-letivos/services/periodo-le
 import { Turma } from '../models/turma.models';
 import { TurmaService } from '../services/turma.service';
 import { TurmaFormComponent } from '../turma-form/turma-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-turmas-list',
@@ -37,6 +38,7 @@ import { TurmaFormComponent } from '../turma-form/turma-form.component';
   styleUrl: './turmas-list.component.scss'
 })
 export class TurmasListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly turmaService = inject(TurmaService);
   private readonly cursoService = inject(CursoService);
   private readonly periodoService = inject(PeriodoLetivoService);

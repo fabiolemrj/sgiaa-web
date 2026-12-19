@@ -13,6 +13,7 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
 import { PeriodoLetivo } from '../models/periodo-letivo.models';
 import { PeriodoLetivoService } from '../services/periodo-letivo.service';
 import { PeriodoLetivoFormComponent } from '../periodo-letivo-form/periodo-letivo-form.component';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-periodos-letivos-list',
@@ -32,6 +33,7 @@ import { PeriodoLetivoFormComponent } from '../periodo-letivo-form/periodo-letiv
   styleUrl: './periodos-letivos-list.component.scss'
 })
 export class PeriodosLetivosListComponent implements AfterViewInit {
+  readonly auth = inject(AuthService);
   private readonly periodoService = inject(PeriodoLetivoService);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
