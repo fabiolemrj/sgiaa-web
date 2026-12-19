@@ -1734,6 +1734,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#54-ocorrencias-da-turma-implementado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Ocorrências da turma (implementado)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1907,6 +1918,11 @@
 <td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
 </tr>
 <tr>
+<td><code>/api/v1/turmas/{turmaId}/ocorrencias</code></td>
+<td>consultar, criar, editar e remover ocorrências da turma</td>
+<td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
+</tr>
+<tr>
 <td><code>/api/v1/periodos-letivos</code></td>
 <td>períodos letivos</td>
 <td><code>REGISTROS_GERENCIAR</code> (escrita)</td>
@@ -2011,6 +2027,80 @@
 <li>Configuração opcional por ambiente: <code>Sistema:DireitosAutorais:Titular</code>, <code>Sistema:DireitosAutorais:Ano</code> e <code>Sistema:RepositorioUrl</code> (URL para obtenção do código-fonte, conforme AGPL). Padrão atual: titular <strong>Fabio Leite</strong>, ano 2026; sem configuração o ano usa o ano corrente.</li>
 <li>A versão da API é obtida do assembly (<code>Version</code>/<code>InformationalVersion</code>).</li>
 </ul>
+<h3 id="54-ocorrencias-da-turma-implementado">5.4 Ocorrências da turma (implementado)<a class="headerlink" href="#54-ocorrencias-da-turma-implementado" title="Permanent link">&para;</a></h3>
+<p>Prefixo: <code>/api/v1/turmas/{turmaId:int}/ocorrencias</code>. A turma deve existir (<code>404</code> caso contrário) e a ocorrência deve pertencer à turma informada (<code>404</code> caso contrário).</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Rota</th>
+<th>Permissão</th>
+<th>Resposta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/v1/turmas/{turmaId}/ocorrencias</code></td>
+<td><code>[Authorize]</code></td>
+<td><code>200</code> com lista ordenada por <code>dataOcorrencia</code> e <code>id</code> decrescentes</td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/v1/turmas/{turmaId}/ocorrencias/{id}</code></td>
+<td><code>[Authorize]</code></td>
+<td><code>200</code> ou <code>404</code></td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/api/v1/turmas/{turmaId}/ocorrencias</code></td>
+<td><code>REGISTROS_GERENCIAR</code></td>
+<td><code>201 Created</code> com <code>Location</code></td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/v1/turmas/{turmaId}/ocorrencias/{id}</code></td>
+<td><code>REGISTROS_GERENCIAR</code></td>
+<td><code>204 No Content</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/v1/turmas/{turmaId}/ocorrencias/{id}</code></td>
+<td><code>REGISTROS_GERENCIAR</code></td>
+<td><code>204 No Content</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Criar/Atualizar (<code>POST</code>/<code>PUT</code>):</strong></p>
+<pre><code class="language-json">{
+  &quot;tipo&quot;: 5,
+  &quot;dataOcorrencia&quot;: &quot;2026-12-19&quot;,
+  &quot;descricao&quot;: &quot;Pontuação da turma&quot;,
+  &quot;pontuacao&quot;: 9,
+  &quot;instrutorId&quot;: 3
+}
+</code></pre>
+<p><strong>Resposta:</strong></p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 1,
+  &quot;turmaId&quot;: 10,
+  &quot;tipo&quot;: 5,
+  &quot;dataOcorrencia&quot;: &quot;2026-12-19&quot;,
+  &quot;descricao&quot;: &quot;Pontuação da turma&quot;,
+  &quot;pontuacao&quot;: 9,
+  &quot;instrutorId&quot;: 3,
+  &quot;instrutorNome&quot;: &quot;Nome do instrutor&quot;
+}
+</code></pre>
+<ul>
+<li><code>tipo</code>: <code>1</code> = Problema, <code>2</code> = Deficiência, <code>3</code> = Caso de sucesso, <code>4</code> = Observação de participante, <code>5</code> = Pontuação do instrutor.</li>
+<li><code>dataOcorrencia</code>: obrigatória e deve estar entre <code>dataInicio</code> e <code>dataFim</code> da turma.</li>
+<li><code>descricao</code>: obrigatória, não vazia, até 2.000 caracteres.</li>
+<li><code>pontuacao</code>: obrigatória (inteiro de 0 a 10) para <code>tipo = 5</code>; deve ser nula nos demais tipos.</li>
+<li><code>instrutorId</code>: obrigatório para <code>tipo = 5</code>; opcional nos demais tipos; quando informado, o instrutor deve existir.</li>
+<li>Turma cancelada: escrita retorna <code>400</code>; consulta continua disponível.</li>
+<li>Auditoria: módulo <code>Turmas</code>, operações <code>CriarOcorrencia</code>, <code>AtualizarOcorrencia</code> e <code>RemoverOcorrencia</code>.</li>
+</ul>
 <hr />
 <h2 id="6-autorizacao">6. Autorização<a class="headerlink" href="#6-autorizacao" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2018,7 +2108,7 @@
 <li>Operações de escrita em registros (adicionar, editar, inativar, ativar e remover): <code>REGISTROS_GERENCIAR</code>.</li>
 <li>Permissão especial: <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
 <li>Permissões para operações sensíveis: administração de usuários (<code>USUARIOS_ADMINISTRAR</code>), alteração de aptidão (<code>INSTRUTOR_APTIDAO_ALTERAR</code>), envio de e-mail (<code>EMAIL_ENVIAR</code>), auditoria (<code>AUDITORIA_CONSULTAR</code>).</li>
-<li>O perfil <strong>Consulta</strong> é somente leitura: não recebe permissões de escrita por padrão e não pode adicionar, editar ou apagar nenhum registro.</li>
+<li>O perfil <strong>Consulta</strong> é somente leitura: não recebe permissões de escrita por padrão e não pode adicionar, editar ou apagar nenhum registro, inclusive ocorrências de turma (consulta permitida, escrita retorna <code>403</code>).</li>
 <li>Web e Mobile obedecem à mesma política; o Web oculta ações de escrita sem a permissão correspondente e o backend é a autoridade final.</li>
 </ul>
 <hr />

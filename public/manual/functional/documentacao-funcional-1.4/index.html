@@ -2012,6 +2012,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#113-ocorrencias-da-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 Ocorrências da turma
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2619,6 +2630,9 @@ pelas aplicações Web e Mobile.</p>
 <li>Definição opcional de sequência de realização de disciplinas.</li>
 <li>Cadastro de ambientes/salas e recursos.</li>
 <li>Cadastro de turmas e períodos letivos opcionais.</li>
+<li>Registro de ocorrências vinculadas a cada turma (problemas,
+    deficiências, casos de sucesso, observações de participantes e
+    pontuações do instrutor).</li>
 <li>Agenda acadêmica com visualizações diária, semanal e mensal.</li>
 <li>Filtros combináveis por curso, disciplina, instrutor e turma.</li>
 <li>Programação individual de aulas e geração automática de encontros.</li>
@@ -2830,6 +2844,42 @@ Quantidade de alunos. - Situação: ativa, concluída ou cancelada.</p>
     diferentes fica para evolução futura.</li>
 <li>A modelagem deve permitir essa evolução sem reformulação
     significativa.</li>
+</ul>
+<h3 id="113-ocorrencias-da-turma">11.3 Ocorrências da turma<a class="headerlink" href="#113-ocorrencias-da-turma" title="Permanent link">&para;</a></h3>
+<p>Cada turma pode possuir uma sublista vinculada de ocorrências (relação
+1:N), destinada a registrar fatos observados durante o período da turma.
+As ocorrências são classificadas nos seguintes tipos:</p>
+<ul>
+<li><strong>Problema</strong>.</li>
+<li><strong>Deficiência</strong>.</li>
+<li><strong>Caso de sucesso</strong>.</li>
+<li><strong>Observação de participante</strong>.</li>
+<li><strong>Pontuação do instrutor</strong>.</li>
+</ul>
+<p>Campos da ocorrência:</p>
+<ul>
+<li>Tipo (obrigatório).</li>
+<li>Data da ocorrência (obrigatória, dentro do período da turma).</li>
+<li>Descrição (obrigatória, texto livre de até 2.000 caracteres).</li>
+<li>Pontuação (obrigatória apenas para <strong>Pontuação do instrutor</strong>,
+    inteiro de 0 a 10; nos demais tipos deve ser nula).</li>
+<li>Instrutor (opcional nos demais tipos e obrigatório para
+    <strong>Pontuação do instrutor</strong>; quando informado, deve existir).</li>
+</ul>
+<p>Regras:</p>
+<ul>
+<li>A ocorrência só existe vinculada a uma turma cadastrada.</li>
+<li>A sublista é ordenada da ocorrência mais recente para a mais antiga.</li>
+<li>Turmas canceladas não aceitam inclusão, alteração nem remoção de
+    ocorrências; a consulta permanece permitida.</li>
+<li>A consulta é permitida a qualquer usuário autenticado, inclusive ao
+    perfil <strong>Consulta</strong>.</li>
+<li>A inclusão, alteração e remoção exigem a permissão
+    <code>REGISTROS_GERENCIAR</code>.</li>
+<li>A remoção é física, exige confirmação na interface e é registrada na
+    auditoria, assim como a inclusão e a alteração.</li>
+<li>A ocorrência não altera a situação da turma nem gera encontros na
+    agenda.</li>
 </ul>
 <h2 id="12-periodos-letivos">12. Períodos letivos<a class="headerlink" href="#12-periodos-letivos" title="Permanent link">&para;</a></h2>
 <p>O cadastro de período letivo é opcional.</p>
@@ -3053,6 +3103,7 @@ Mobile sem decisão adicional.</p>
 <h3 id="191-eventos-a-registrar">19.1 Eventos a registrar<a class="headerlink" href="#191-eventos-a-registrar" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Inclusões, alterações e exclusões.</li>
+<li>Inclusão, alteração e remoção de ocorrências da turma.</li>
 <li>Login, logout e tentativas não autorizadas.</li>
 <li>Alterações de permissões.</li>
 <li>Criação de agendamento.</li>

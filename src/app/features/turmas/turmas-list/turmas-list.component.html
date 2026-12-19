@@ -59,6 +59,9 @@
       <ng-container matColumnDef="acoes">
         <th mat-header-cell *matHeaderCellDef>Ações</th>
         <td mat-cell *matCellDef="let turma">
+          <a mat-icon-button matTooltip="Detalhes" [routerLink]="['/turmas', turma.id]">
+            <mat-icon>visibility</mat-icon>
+          </a>
           @if (auth.canManageRecords()) {
             <button mat-icon-button matTooltip="Editar" (click)="editar(turma)">
               <mat-icon>edit</mat-icon>

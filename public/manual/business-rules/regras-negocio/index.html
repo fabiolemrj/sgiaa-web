@@ -1931,6 +1931,12 @@
 <li>Sem cadastro individual de alunos.</li>
 <li>Disciplina pode ser oferecida em turmas diferentes; cada turma com programação/instrutor/ambiente distintos.</li>
 <li>Na v1, cada disciplina de uma turma tem um único instrutor responsável (divisão entre instrutores é evolução futura).</li>
+<li>Ocorrências da turma (Func. §11.3): sublista 1:N vinculada a uma turma existente, com tipo <strong>Problema</strong>, <strong>Deficiência</strong>, <strong>Caso de sucesso</strong>, <strong>Observação de participante</strong> ou <strong>Pontuação do instrutor</strong>.</li>
+<li>Ocorrência: data obrigatória dentro do período da turma (<code>DataInicio</code> a <code>DataFim</code>), descrição obrigatória de até 2.000 caracteres e instrutor opcional (obrigatório para pontuação e validado quando informado).</li>
+<li>Pontuação: obrigatória e inteira de 0 a 10 somente para <strong>Pontuação do instrutor</strong>; deve ser nula nos demais tipos.</li>
+<li>Ocorrências são ordenadas por data e identificador decrescentes; remoção física com confirmação e auditoria.</li>
+<li>Turmas canceladas permitem apenas consulta de ocorrências; inclusão, alteração e remoção retornam erro de validação.</li>
+<li>Consulta de ocorrências permitida a qualquer usuário autenticado (inclui Consulta); escrita exige <code>REGISTROS_GERENCIAR</code>.</li>
 </ul>
 <h2 id="10-periodos-letivos-func-12">10. Períodos letivos (Func. §12)<a class="headerlink" href="#10-periodos-letivos-func-12" title="Permanent link">&para;</a></h2>
 <ul>

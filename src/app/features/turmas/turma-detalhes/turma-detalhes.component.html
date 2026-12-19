@@ -1,0 +1,42 @@
+<div class="page">
+  @if (loading()) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (turma(); as turma) {
+    <div class="detail-header">
+      <div class="detail-info">
+        <h2>{{ turma.codigo }}</h2>
+        <p class="subtitle">
+          {{ nomeCurso(turma.cursoId) }}
+          <span>· {{ nomePeriodo(turma.periodoLetivoId) }}</span>
+          <span>· {{ formatarData(turma.dataInicio) }} a {{ formatarData(turma.dataFim) }}</span>
+          <span>· {{ turma.quantidadeAlunos }} alunos</span>
+        </p>
+        <span class="badge" [class]="rotuloSituacao(turma.situacao).classe">
+          {{ rotuloSituacao(turma.situacao).texto }}
+        </span>
+      </div>
+
+      <div class="detail-actions">
+        @if (auth.canManageRecords()) {
+          <button mat-button (click)="editar()">
+            <mat-icon>edit</mat-icon>
+            Editar
+          </button>
+        }
+        <a mat-button routerLink="/turmas">
+          <mat-icon>arrow_back</mat-icon>
+          Voltar
+        </a>
+      </div>
+    </div>
+
+    <app-turma-ocorrencia-list [turma]="turma" />
+  } @else {
+    <div class="not-found">
+      <p>Turma não encontrada.</p>
+      <a mat-button routerLink="/turmas">Voltar para turmas</a>
+    </div>
+  }
+</div>

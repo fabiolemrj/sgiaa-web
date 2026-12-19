@@ -1870,7 +1870,7 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Web e Mobile
-<strong>Versão do manual:</strong> 0.3
+<strong>Versão do manual:</strong> 0.4
 <strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
@@ -1933,7 +1933,7 @@
 <h2 id="3-permissao-negada-ou-acao-indisponivel">3. Permissão negada ou ação indisponível<a class="headerlink" href="#3-permissao-negada-ou-acao-indisponivel" title="Permanent link">&para;</a></h2>
 <ul>
 <li>O backend valida as permissões em toda operação protegida. A mensagem devolvida pela API (<em>detail</em>) é exibida no Web e no Mobile.</li>
-<li><strong>Cadastros, programações e encontros:</strong> adicionar, editar, ativar/inativar e remover exigem <code>REGISTROS_GERENCIAR</code>. O perfil <strong>Consulta</strong> não possui essa permissão e não pode alterar nenhum registro; as ações de escrita ficam ocultas no Web e são recusadas pela API (HTTP 403).</li>
+<li><strong>Cadastros, ocorrências de turma, programações e encontros:</strong> adicionar, editar, ativar/inativar e remover exigem <code>REGISTROS_GERENCIAR</code>. O perfil <strong>Consulta</strong> não possui essa permissão e não pode alterar nenhum registro; as ações de escrita ficam ocultas no Web e são recusadas pela API (HTTP 403). Em <strong>Turmas</strong>, o perfil Consulta pode abrir os detalhes e consultar as ocorrências.</li>
 <li><strong>Reorganização:</strong> exige <code>CALENDARIO_REORGANIZAR_PERIODOS</code>. No Mobile e no Web a ação fica oculta sem a permissão; chamadas diretas à API são recusadas.</li>
 <li><strong>Usuários, auditoria, comunicação e aptidão:</strong> permissões específicas (<code>USUARIOS_ADMINISTRAR</code>, <code>AUDITORIA_CONSULTAR</code>, <code>EMAIL_ENVIAR</code>, <code>INSTRUTOR_APTIDAO_ALTERAR</code>).</li>
 <li><strong>Ação:</strong> solicite ao administrador a permissão/perfil adequado e verifique se é necessário entrar novamente após a alteração.</li>
@@ -2059,6 +2059,36 @@
 <td>“Nenhuma disciplina ativa disponível para vínculo.”</td>
 <td>Sem disciplinas ativas para criar aptidão.</td>
 <td>Cadastre/ative disciplinas.</td>
+</tr>
+<tr>
+<td>“A data deve estar entre a data inicial e a data final da turma.”</td>
+<td>Data da ocorrência fora do período da turma.</td>
+<td>Informe uma data dentro do período da turma.</td>
+</tr>
+<tr>
+<td>“A pontuação deve estar entre 0 e 10” / “Informe a pontuação”</td>
+<td>Pontuação ausente ou fora da faixa na ocorrência de <strong>Pontuação do instrutor</strong>.</td>
+<td>Informe um inteiro de 0 a 10.</td>
+</tr>
+<tr>
+<td>“Informe o instrutor para ocorrências do tipo Pontuação do instrutor.”</td>
+<td>Ocorrência de pontuação sem instrutor.</td>
+<td>Selecione um instrutor cadastrado.</td>
+</tr>
+<tr>
+<td>“A pontuação só é permitida para ocorrências do tipo Pontuação do instrutor.”</td>
+<td>Pontuação informada em tipo diferente.</td>
+<td>Remova a pontuação ou altere o tipo.</td>
+</tr>
+<tr>
+<td>“Não é possível alterar ocorrências de uma turma cancelada.”</td>
+<td>Tentativa de escrita em ocorrência de turma cancelada.</td>
+<td>A turma cancelada permite somente consulta.</td>
+</tr>
+<tr>
+<td>“A descrição deve ter no máximo 2000 caracteres.”</td>
+<td>Descrição de ocorrência acima do limite.</td>
+<td>Reduza o texto para até 2.000 caracteres.</td>
 </tr>
 </tbody>
 </table>

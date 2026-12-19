@@ -4,6 +4,10 @@ Aplicação Angular 20 do SGIAA — Sistema de Gestão de Instrutores e Agenda A
 
 Este repositório foi extraído do monorepo `fabiolemrj/SGIAA`, que permanece como versão de referência.
 
+## Turmas e ocorrências
+
+A lista de turmas possui a ação **Detalhes** (`/turmas/:id`), que exibe os dados da turma e a sublista de ocorrências (Problema, Deficiência, Caso de sucesso, Observação de participante e Pontuação do instrutor). A consulta é liberada para usuários autenticados; as ações de escrita (turma e ocorrências) são ocultadas sem a permissão `REGISTROS_GERENCIAR` e também validadas pelo backend. Turmas canceladas exibem as ocorrências somente para consulta.
+
 ## Estrutura
 
 ```text

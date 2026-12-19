@@ -1815,10 +1815,13 @@
 <li>Capacidade máxima numérica, validada contra a quantidade de alunos da turma quando o ambiente for informado.</li>
 </ul>
 <h3 id="25-turmas-e-periodos">2.5 Turmas e períodos<a class="headerlink" href="#25-turmas-e-periodos" title="Permanent link">&para;</a></h3>
-<p><code>turma</code>, <code>periodo_letivo</code> (opcional), associação turma × período.</p>
+<p><code>turma</code>, <code>turma_ocorrencia</code>, <code>periodo_letivo</code> (opcional), associação turma × período.</p>
 <ul>
 <li>Turma armazena quantidade de alunos (sem cadastro individual na v1).</li>
 <li>Funcionamento da agenda não depende de períodos cadastrados.</li>
+<li><code>turma_ocorrencia</code>: sublista 1:N de ocorrências da turma, com <code>turma_id</code> (FK obrigatória, <code>ON DELETE CASCADE</code>), <code>tipo</code> (<code>1..5</code>), <code>data_ocorrencia</code> (<code>date</code>), <code>descricao</code> (<code>varchar(2000)</code>), <code>pontuacao</code> (inteiro opcional, 0–10) e <code>instrutor_id</code> (FK opcional, <code>ON DELETE SET NULL</code>). Índice <code>(turma_id, data_ocorrencia, id)</code> para a listagem ordenada; índice em <code>instrutor_id</code>.</li>
+<li>Tipos de ocorrência: Problema (1), Deficiência (2), Caso de sucesso (3), Observação de participante (4) e Pontuação do instrutor (5).</li>
+<li>Migração <code>Fase9TurmaOcorrencias</code> cria a tabela e os índices.</li>
 </ul>
 <h3 id="26-agenda">2.6 Agenda<a class="headerlink" href="#26-agenda" title="Permanent link">&para;</a></h3>
 <p><code>programacao</code>, <code>programacao_disciplina</code> (ou estrutura equivalente), <code>encontro</code>, <code>encontro_historico</code>, <code>feriado_recesso</code>, <code>reorganizacao_calendario</code> (ou registro de operação equivalente).</p>

@@ -1,4 +1,5 @@
 import { AfterViewInit, Component, inject, signal, ViewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -32,7 +33,8 @@ import { AuthService } from '../../../core/services/auth.service';
     MatSnackBarModule,
     MatSortModule,
     MatTableModule,
-    MatTooltipModule
+    MatTooltipModule,
+    RouterLink
   ],
   templateUrl: './turmas-list.component.html',
   styleUrl: './turmas-list.component.scss'

@@ -1860,7 +1860,7 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Web e Mobile
-<strong>Versão do manual:</strong> 0.3
+<strong>Versão do manual:</strong> 0.4
 <strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
@@ -1883,7 +1883,9 @@ Não. O envio manual de e-mail está disponível somente no Web na v1.</p>
 <p><strong>Posso cadastrar instrutores ou turmas no Mobile?</strong>
 Não. No Mobile essas telas são somente leitura; use o Web para cadastros e alterações.</p>
 <p><strong>O perfil Consulta pode adicionar, editar ou excluir registros?</strong>
-Não. O perfil <strong>Consulta</strong> é somente visualização: não pode adicionar, editar ou apagar nenhum registro do sistema. As ações de escrita ficam ocultas na interface e o backend também recusa a operação (HTTP 403). Para cadastrar ou alterar dados, solicite ao administrador um perfil com a permissão <code>REGISTROS_GERENCIAR</code> (ou a permissão específica da operação).</p>
+Não. O perfil <strong>Consulta</strong> é somente visualização: não pode adicionar, editar ou apagar nenhum registro do sistema, inclusive ocorrências de turma. As ações de escrita ficam ocultas na interface e o backend também recusa a operação (HTTP 403). Para cadastrar ou alterar dados, solicite ao administrador um perfil com a permissão <code>REGISTROS_GERENCIAR</code> (ou a permissão específica da operação).</p>
+<p><strong>Onde registro ocorrências de uma turma?</strong>
+No Web, abra <strong>Turmas</strong>, clique em <strong>Detalhes</strong> na linha da turma e use a seção <strong>Ocorrências</strong> para adicionar, editar ou remover ocorrências (requer <code>REGISTROS_GERENCIAR</code>). Turmas canceladas permitem somente consulta, e o Mobile não exibe ocorrências nesta versão.</p>
 <p><strong>O Mobile atende instrutores?</strong>
 Não. O Mobile é destinado à coordenação e a usuários autorizados.</p>
 <h3 id="agenda-e-programacoes">Agenda e programações<a class="headerlink" href="#agenda-e-programacoes" title="Permanent link">&para;</a></h3>

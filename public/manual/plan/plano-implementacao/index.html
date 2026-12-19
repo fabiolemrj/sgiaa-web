@@ -1772,6 +1772,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#fase-8-evolucao-planejada-ocorrencias-da-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fase 8 — Evolução planejada: Ocorrências da turma
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2202,6 +2213,13 @@
 <li>[x] Docker Compose (backend, frontend, MySQL): Dockerfiles separados, rede interna, health checks (API, MySQL e Web), volume persistente e <code>.dockerignore</code>.</li>
 <li>[x] GitHub Actions: restore, build, testes, validação Docker, artefatos de API/Web e deploy com aprovação (GHCR + SSH, <code>deploy.yml</code> + <code>deploy/scripts/deploy-remote.sh</code>) implementados; lint do frontend configurado (ESLint + angular-eslint) e executado no CI.</li>
 <li>[x] Documentação de deploy, backup e restore (procedimentos Docker Compose, validação e recuperação em <code>docs/deployment/implantacao.md</code>).</li>
+</ul>
+<h3 id="fase-8-evolucao-planejada-ocorrencias-da-turma">Fase 8 — Evolução planejada: Ocorrências da turma<a class="headerlink" href="#fase-8-evolucao-planejada-ocorrencias-da-turma" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[x] Planejamento aprovado — ver <a href="../plano-ocorrencias-turma/"><code>plano-ocorrencias-turma.md</code></a>.</li>
+<li>[x] Backend: entidade <code>TurmaOcorrencia</code>, enum de tipos, migration, CRUD <code>/api/v1/turmas/{turmaId}/ocorrencias</code>, autorização <code>REGISTROS_GERENCIAR</code>, auditoria e testes.</li>
+<li>[x] Web: página de detalhes da turma com sublista de ocorrências (criar/editar/remover condicionados à permissão de escrita; Consulta somente leitura).</li>
+<li>[x] Manual e contrato da API atualizados e manual publicado regenerado.</li>
 </ul>
 <hr />
 <h2 id="7-pendencias-que-bloqueiam-decisoes">7. Pendências que bloqueiam decisões<a class="headerlink" href="#7-pendencias-que-bloqueiam-decisoes" title="Permanent link">&para;</a></h2>

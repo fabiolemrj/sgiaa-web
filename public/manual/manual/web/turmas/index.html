@@ -1000,6 +1000,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#54-consultar-os-detalhes-e-as-ocorrencias-de-uma-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Consultar os detalhes e as ocorrências de uma turma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-registrar-uma-ocorrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Registrar uma ocorrência
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-editar-uma-ocorrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Editar uma ocorrência
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-remover-uma-ocorrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Remover uma ocorrência
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1908,6 +1952,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#54-consultar-os-detalhes-e-as-ocorrencias-de-uma-turma" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Consultar os detalhes e as ocorrências de uma turma
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-registrar-uma-ocorrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Registrar uma ocorrência
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-editar-uma-ocorrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Editar uma ocorrência
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-remover-uma-ocorrencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Remover uma ocorrência
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1992,20 +2080,22 @@
 <blockquote>
 <p><strong>Status:</strong> Em revisão
 <strong>Plataforma:</strong> Web (Angular)
-<strong>Versão do manual:</strong> 0.1
-<strong>Última revisão:</strong> 17/12/2026</p>
+<strong>Versão do manual:</strong> 0.4
+<strong>Última revisão:</strong> 19/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
-<p>Cadastrar, consultar, editar e cancelar turmas, vinculando-as a um curso e, opcionalmente, a um período letivo.</p>
+<p>Cadastrar, consultar, editar e cancelar turmas, vinculando-as a um curso e, opcionalmente, a um período letivo, e registrar as ocorrências observadas durante o período da turma (problemas, deficiências, casos de sucesso, observações de participantes e pontuações do instrutor).</p>
 <h2 id="2-quem-pode-usar">2. Quem pode usar<a class="headerlink" href="#2-quem-pode-usar" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Perfis com acesso de gestão (Administrador, Coordenação), conforme permissões validadas pelo backend.</li>
+<li><strong>Consulta da lista, dos detalhes e das ocorrências:</strong> qualquer usuário autenticado, inclusive o perfil <strong>Consulta</strong>.</li>
+<li><strong>Cadastro, edição, cancelamento de turmas e gestão de ocorrências</strong> (criar, editar e remover): perfis com a permissão <code>REGISTROS_GERENCIAR</code> (Administrador e Coordenação por padrão), validada pelo backend.</li>
 </ul>
 <h2 id="3-antes-de-comecar">3. Antes de começar<a class="headerlink" href="#3-antes-de-comecar" title="Permanent link">&para;</a></h2>
 <ul>
 <li>O curso da turma deve estar cadastrado.</li>
 <li>Opcionalmente, o período letivo deve estar cadastrado.</li>
 <li>Tenha em mãos o código, as datas de início/fim e a quantidade de alunos.</li>
+<li>Para registrar uma ocorrência, tenha a data em que ela foi observada, o tipo, a descrição e, no caso de <strong>Pontuação do instrutor</strong>, a pontuação (0 a 10) e o instrutor cadastrado.</li>
 </ul>
 <h2 id="4-tela">4. Tela<a class="headerlink" href="#4-tela" title="Permanent link">&para;</a></h2>
 <p><strong>Lista de Turmas:</strong></p>
@@ -2013,8 +2103,24 @@
 <li>Título <strong>Turmas</strong> e botão <strong>Nova turma</strong>.</li>
 <li>Campo <strong>Buscar</strong> com o texto <strong>Filtrar por código</strong>.</li>
 <li>Colunas: <strong>Código</strong>, <strong>Curso</strong>, <strong>Período letivo</strong>, <strong>Início</strong>, <strong>Fim</strong>, <strong>Alunos</strong>, <strong>Situação</strong> (<em>Ativa</em>, <em>Concluída</em> ou <em>Cancelada</em>) e <strong>Ações</strong>.</li>
-<li>Em <strong>Ações</strong>: <strong>Editar</strong> e <strong>Cancelar</strong> (desabilitado para turmas canceladas).</li>
+<li>Em <strong>Ações</strong>: <strong>Detalhes</strong> (ícone de visualização, visível para todos os usuários autenticados), <strong>Editar</strong> e <strong>Cancelar</strong> (desabilitado para turmas canceladas; ações de escrita ocultas sem <code>REGISTROS_GERENCIAR</code>).</li>
 <li>Sem registros: <strong>Nenhuma turma encontrada.</strong></li>
+</ul>
+<p><strong>Detalhes da turma:</strong></p>
+<ul>
+<li>Cabeçalho com código, curso, período letivo, datas de início/fim, quantidade de alunos e situação (<em>Ativa</em>, <em>Concluída</em> ou <em>Cancelada</em>).</li>
+<li>Botões <strong>Editar</strong> (oculto sem <code>REGISTROS_GERENCIAR</code>) e <strong>Voltar</strong>.</li>
+<li>Seção <strong>Ocorrências</strong>:</li>
+<li>Título <strong>Ocorrências</strong> e botão <strong>Nova ocorrência</strong> (oculto sem <code>REGISTROS_GERENCIAR</code> ou em turma cancelada).</li>
+<li>Colunas: <strong>Data</strong>, <strong>Tipo</strong>, <strong>Descrição</strong>, <strong>Instrutor</strong>, <strong>Pontuação</strong> e <strong>Ações</strong>.</li>
+<li>Em <strong>Ações</strong>: <strong>Editar</strong> e <strong>Remover</strong> (ocultos sem <code>REGISTROS_GERENCIAR</code> ou em turma cancelada).</li>
+<li>Sem registros: <strong>Nenhuma ocorrência registrada.</strong></li>
+<li>Em turma cancelada, aviso: <strong>Turma cancelada: as ocorrências estão disponíveis somente para consulta.</strong></li>
+</ul>
+<p><strong>Diálogo Nova ocorrência / Editar ocorrência:</strong></p>
+<ul>
+<li>Campos: <strong>Tipo</strong>, <strong>Data da ocorrência</strong>, <strong>Descrição</strong>, <strong>Pontuação</strong> (exibida apenas para <em>Pontuação do instrutor</em>) e <strong>Instrutor</strong> (obrigatório para <em>Pontuação do instrutor</em>; opcional nos demais tipos, com a opção <strong>Nenhum</strong>).</li>
+<li>Botões <strong>Cancelar</strong> e <strong>Criar</strong> (nova) ou <strong>Salvar</strong> (edição).</li>
 </ul>
 <p><strong>Diálogo Nova turma / Editar turma:</strong></p>
 <ul>
@@ -2034,7 +2140,7 @@
 <p><strong>Resultado esperado:</strong> a turma é criada e a mensagem <strong>Turma criada.</strong> é exibida.</p>
 <h3 id="52-editar-uma-turma">5.2 Editar uma turma<a class="headerlink" href="#52-editar-uma-turma" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Na lista, clique em <strong>Editar</strong>.</li>
+<li>Na lista ou em <strong>Detalhes da turma</strong>, clique em <strong>Editar</strong>.</li>
 <li>Altere <strong>Código</strong>, <strong>Período letivo</strong>, datas e/ou <strong>Quantidade de alunos</strong>. O curso não pode ser alterado na edição.</li>
 <li>Clique em <strong>Salvar</strong>.</li>
 </ol>
@@ -2045,6 +2151,38 @@
 <li>No diálogo <strong>Cancelar turma</strong>, confirme <strong>Deseja cancelar a turma "<código>"?</strong></li>
 </ol>
 <p><strong>Resultado esperado:</strong> a situação passa para <strong>Cancelada</strong> e a mensagem <strong>Turma cancelada.</strong> é exibida.</p>
+<h3 id="54-consultar-os-detalhes-e-as-ocorrencias-de-uma-turma">5.4 Consultar os detalhes e as ocorrências de uma turma<a class="headerlink" href="#54-consultar-os-detalhes-e-as-ocorrencias-de-uma-turma" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Acesse <strong>Turmas</strong> no menu lateral.</li>
+<li>Na coluna <strong>Ações</strong>, clique em <strong>Detalhes</strong> (ícone de visualização).</li>
+<li>Consulte os dados da turma e a seção <strong>Ocorrências</strong>, ordenada da ocorrência mais recente para a mais antiga.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a página <strong>Detalhes da turma</strong> exibe o cabeçalho com os dados da turma e a tabela de ocorrências (ou <strong>Nenhuma ocorrência registrada.</strong>). Para voltar, clique em <strong>Voltar</strong>.</p>
+<h3 id="55-registrar-uma-ocorrencia">5.5 Registrar uma ocorrência<a class="headerlink" href="#55-registrar-uma-ocorrencia" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Em <strong>Detalhes da turma</strong>, na seção <strong>Ocorrências</strong>, clique em <strong>Nova ocorrência</strong>.</li>
+<li>Selecione o <strong>Tipo</strong>.</li>
+<li>Informe a <strong>Data da ocorrência</strong> (dentro do período da turma).</li>
+<li>Preencha a <strong>Descrição</strong>.</li>
+<li>Se o tipo for <strong>Pontuação do instrutor</strong>, informe a <strong>Pontuação</strong> (0 a 10) e selecione o <strong>Instrutor</strong>.</li>
+<li>Nos demais tipos, opcionalmente selecione um <strong>Instrutor</strong> ou mantenha <strong>Nenhum</strong>.</li>
+<li>Clique em <strong>Criar</strong>.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a ocorrência é incluída na lista e a mensagem <strong>Ocorrência criada.</strong> é exibida.</p>
+<h3 id="56-editar-uma-ocorrencia">5.6 Editar uma ocorrência<a class="headerlink" href="#56-editar-uma-ocorrencia" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Em <strong>Detalhes da turma</strong>, na linha da ocorrência, clique em <strong>Editar</strong>.</li>
+<li>Altere <strong>Tipo</strong>, <strong>Data da ocorrência</strong>, <strong>Descrição</strong>, <strong>Pontuação</strong> e/ou <strong>Instrutor</strong> conforme as regras do tipo.</li>
+<li>Clique em <strong>Salvar</strong>.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a mensagem <strong>Ocorrência atualizada.</strong> é exibida e a lista é recarregada.</p>
+<h3 id="57-remover-uma-ocorrencia">5.7 Remover uma ocorrência<a class="headerlink" href="#57-remover-uma-ocorrencia" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Em <strong>Detalhes da turma</strong>, na linha da ocorrência, clique em <strong>Remover</strong>.</li>
+<li>No diálogo <strong>Remover ocorrência</strong>, confirme a mensagem <strong>Deseja remover a ocorrência "<tipo>" de <data>?</strong></li>
+<li>Confirme a remoção.</li>
+</ol>
+<p><strong>Resultado esperado:</strong> a ocorrência é removida da lista e a mensagem <strong>Ocorrência removida.</strong> é exibida.</p>
 <h2 id="6-campos-e-regras">6. Campos e regras<a class="headerlink" href="#6-campos-e-regras" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2094,13 +2232,59 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Ocorrências da turma:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Obrigatório</th>
+<th>Regra</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo</td>
+<td>Sim</td>
+<td><strong>Problema</strong>, <strong>Deficiência</strong>, <strong>Caso de sucesso</strong>, <strong>Observação de participante</strong> ou <strong>Pontuação do instrutor</strong>; erro <strong>Selecione o tipo</strong>.</td>
+<td>Caso de sucesso</td>
+</tr>
+<tr>
+<td>Data da ocorrência</td>
+<td>Sim</td>
+<td>Data dentro do período da turma; erros <strong>Informe a data da ocorrência</strong> e <strong>A data deve estar entre a data inicial e a data final da turma.</strong></td>
+<td>19/12/2026</td>
+</tr>
+<tr>
+<td>Descrição</td>
+<td>Sim</td>
+<td>Texto livre não vazio, até 2.000 caracteres; erros <strong>Informe a descrição</strong> e <strong>A descrição deve ter no máximo 2000 caracteres</strong>.</td>
+<td>Turma concluiu o módulo com bom desempenho.</td>
+</tr>
+<tr>
+<td>Pontuação</td>
+<td>Somente para <strong>Pontuação do instrutor</strong></td>
+<td>Inteiro de 0 a 10; erros <strong>Informe a pontuação</strong> e <strong>A pontuação deve estar entre 0 e 10</strong>. Nos demais tipos deve ficar nula.</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Instrutor</td>
+<td>Obrigatório para <strong>Pontuação do instrutor</strong>; opcional nos demais</td>
+<td>Deve ser um instrutor cadastrado; opção <strong>Nenhum</strong> nos demais tipos; erro <strong>Selecione o instrutor</strong>.</td>
+<td>Maria Silva</td>
+</tr>
+</tbody>
+</table>
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Cancelar</strong> exige confirmação; a turma cancelada não pode ser cancelada novamente pela tela.</li>
+<li>A turma cancelada permite apenas consultar os detalhes e as ocorrências; as ações <strong>Nova ocorrência</strong>, <strong>Editar</strong> e <strong>Remover</strong> ficam ocultas e o backend recusa a escrita.</li>
+<li><strong>Remover ocorrência</strong> exige confirmação; a remoção é física e registrada na auditoria, assim como a inclusão e a alteração.</li>
 <li>A turma é usada nas programações e na agenda; a quantidade de alunos é considerada na validação de capacidade do ambiente.</li>
 <li>Não há cadastro individual de alunos.</li>
 <li>Cada disciplina de uma turma tem um único instrutor responsável na v1.</li>
 <li>A mudança de situação é registrada na auditoria.</li>
+<li>As ocorrências não alteram a situação da turma nem geram encontros na agenda.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>
 <table>
@@ -2152,6 +2336,41 @@
 <td>Falha de validação ou gravação.</td>
 <td>Corrija conforme o detalhe.</td>
 </tr>
+<tr>
+<td>“Não foi possível carregar as ocorrências.”</td>
+<td>Falha ao listar as ocorrências da turma.</td>
+<td>Recarregue a página ou tente novamente.</td>
+</tr>
+<tr>
+<td>“A data deve estar entre a data inicial e a data final da turma.”</td>
+<td>Data da ocorrência fora do período da turma.</td>
+<td>Informe uma data dentro do período da turma.</td>
+</tr>
+<tr>
+<td>“A pontuação deve estar entre 0 e 10” / “Informe a pontuação”</td>
+<td>Pontuação ausente ou fora da faixa para <strong>Pontuação do instrutor</strong>.</td>
+<td>Informe um inteiro de 0 a 10.</td>
+</tr>
+<tr>
+<td>“Selecione o instrutor” / “Instrutor informado não encontrado.”</td>
+<td>Instrutor ausente na pontuação ou vínculo inválido.</td>
+<td>Selecione um instrutor cadastrado.</td>
+</tr>
+<tr>
+<td>“Não é possível alterar ocorrências de uma turma cancelada.”</td>
+<td>Tentativa de escrita em turma cancelada (inclusive chamada direta à API).</td>
+<td>Consulte somente; para alterar, use uma turma ativa ou concluída.</td>
+</tr>
+<tr>
+<td>“Não foi possível salvar a ocorrência. Tente novamente.” (ou <em>detail</em> da API)</td>
+<td>Falha de validação, permissão ou gravação.</td>
+<td>Leia o detalhe, corrija os dados ou solicite a permissão <code>REGISTROS_GERENCIAR</code>.</td>
+</tr>
+<tr>
+<td>“Não foi possível remover a ocorrência.”</td>
+<td>Falha ao remover ou permissão insuficiente.</td>
+<td>Leia o detalhe e tente novamente.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="9-dicas-e-limitacoes">9. Dicas e limitações<a class="headerlink" href="#9-dicas-e-limitacoes" title="Permanent link">&para;</a></h2>
@@ -2159,6 +2378,10 @@
 <li>O curso da turma não pode ser trocado na edição.</li>
 <li>A situação é alterada apenas pela ação <strong>Cancelar</strong>; não há ação na tela para marcar como <strong>Concluída</strong> nem para reativar turma cancelada nesta versão.</li>
 <li>A situação <strong>Concluída</strong> pode ser exibida na lista quando definida pelos dados retornados pela API.</li>
+<li>As ocorrências da turma estão disponíveis apenas no Web nesta versão; o Mobile continua com a consulta de turmas sem a sublista.</li>
+<li>A sublista não possui filtros nem upload de anexos na v1; a ordenação é sempre da ocorrência mais recente para a mais antiga.</li>
+<li>Evite registrar dados pessoais desnecessários na descrição das ocorrências; a descrição é exibida em texto puro e fica disponível a todos os usuários autenticados, inclusive ao perfil Consulta.</li>
+<li>O perfil <strong>Consulta</strong> visualiza ocorrências, mas não visualiza nem executa <strong>Nova ocorrência</strong>, <strong>Editar</strong> ou <strong>Remover</strong>; chamadas diretas de escrita à API retornam HTTP 403.</li>
 </ul>
 <h2 id="10-referencias">10. Referências<a class="headerlink" href="#10-referencias" title="Permanent link">&para;</a></h2>
 <ul>

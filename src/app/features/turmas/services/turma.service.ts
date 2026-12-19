@@ -13,6 +13,10 @@ export class TurmaService {
     return this.http.get<Turma[]>(this.base);
   }
 
+  obterPorId(id: number): Observable<Turma> {
+    return this.http.get<Turma>(`${this.base}/${id}`);
+  }
+
   criar(payload: CriarTurmaPayload): Observable<Turma> {
     return this.http.post<Turma>(this.base, payload);
   }

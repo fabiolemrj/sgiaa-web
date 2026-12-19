@@ -76,6 +76,14 @@ export const routes: Routes = [
         data: { title: 'Turmas' }
       },
       {
+        path: 'turmas/:id',
+        loadComponent: () =>
+          import('./features/turmas/turma-detalhes/turma-detalhes.component').then(
+            (m) => m.TurmaDetalhesComponent
+          ),
+        data: { title: 'Detalhes da turma' }
+      },
+      {
         path: 'periodos-letivos',
         loadComponent: () =>
           import(

@@ -1,0 +1,97 @@
+<h2 mat-dialog-title>
+  {{ isEdit ? 'Editar ocorrência' : 'Nova ocorrência' }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Tipo</mat-label>
+      <mat-select formControlName="tipo">
+        @for (tipo of tipos; track tipo.valor) {
+          <mat-option [value]="tipo.valor">{{ tipo.rotulo }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.tipo.hasError('required')) {
+        <mat-error>Selecione o tipo</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Data da ocorrência</mat-label>
+      <input matInput type="date" formControlName="dataOcorrencia" [min]="dataInicio" [max]="dataFim" />
+      @if (form.controls.dataOcorrencia.hasError('required')) {
+        <mat-error>Informe a data da ocorrência</mat-error>
+      }
+    </mat-form-field>
+
+    @if (form.hasError('dataForaPeriodo')) {
+      <div class="error">A data deve estar entre a data inicial e a data final da turma.</div>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Descrição</mat-label>
+      <textarea
+        matInput
+        rows="4"
+        maxlength="2000"
+        formControlName="descricao"
+        placeholder="Descreva a ocorrência observada"></textarea>
+      @if (form.controls.descricao.hasError('required')) {
+        <mat-error>Informe a descrição</mat-error>
+      }
+      @if (form.controls.descricao.hasError('maxlength')) {
+        <mat-error>A descrição deve ter no máximo 2000 caracteres</mat-error>
+      }
+    </mat-form-field>
+
+    @if (tipoSelecionado() === 5) {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Pontuação</mat-label>
+        <input matInput type="number" min="0" max="10" formControlName="pontuacao" />
+        @if (form.controls.pontuacao.hasError('required')) {
+          <mat-error>Informe a pontuação</mat-error>
+        }
+        @if (form.controls.pontuacao.hasError('min') || form.controls.pontuacao.hasError('max')) {
+          <mat-error>A pontuação deve estar entre 0 e 10</mat-error>
+        }
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ tipoSelecionado() === 5 ? 'Instrutor' : 'Instrutor (opcional)' }}</mat-label>
+      <mat-select formControlName="instrutorId">
+        @if (tipoSelecionado() !== 5) {
+          <mat-option [value]="null">Nenhum</mat-option>
+        }
+        @for (instrutor of instrutores(); track instrutor.id) {
+          <mat-option [value]="instrutor.id">{{ instrutor.nomeCompleto }}</mat-option>
+        }
+      </mat-select>
+      @if (form.controls.instrutorId.hasError('required')) {
+        <mat-error>Selecione o instrutor</mat-error>
+      }
+    </mat-form-field>
+
+    @if (carregandoInstrutores()) {
+      <div class="loading-instrutores">
+        <mat-spinner diameter="18" />
+        <span>Carregando instrutores...</span>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="error">{{ errorMessage() }}</div>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="loading()" (click)="salvar()">
+    @if (loading()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      <span>{{ isEdit ? 'Salvar' : 'Criar' }}</span>
+    }
+  </button>
+</mat-dialog-actions>
