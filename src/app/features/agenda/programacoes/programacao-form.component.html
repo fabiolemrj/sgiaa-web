@@ -34,7 +34,7 @@
 
         <mat-form-field appearance="outline" class="full-width">
           <mat-label>Disciplina</mat-label>
-          <mat-select formControlName="disciplinaId">
+          <mat-select formControlName="disciplinaId" (selectionChange)="aoMudarDisciplina()">
             @for (disciplina of disciplinasFiltradas; track disciplina.id) {
               <mat-option [value]="disciplina.id">{{ disciplina.nome }}</mat-option>
             }
@@ -62,10 +62,17 @@
         <mat-select formControlName="instrutorId">
           <mat-option [value]="null">Sem instrutor</mat-option>
           @for (instrutor of instrutores(); track instrutor.id) {
-            <mat-option [value]="instrutor.id">{{ instrutor.nomeCompleto }}</mat-option>
+            <mat-option [value]="instrutor.id">{{ rotuloInstrutor(instrutor) }}</mat-option>
           }
         </mat-select>
+        <mat-hint>Somente instrutores habilitados para a disciplina selecionada.</mat-hint>
       </mat-form-field>
+
+      @if (carregandoInstrutores()) {
+        <p class="hint">Carregando instrutores habilitados…</p>
+      } @else if (semInstrutoresHabilitados) {
+        <p class="hint">Nenhum instrutor habilitado para a disciplina selecionada.</p>
+      }
 
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Ambiente (opcional)</mat-label>

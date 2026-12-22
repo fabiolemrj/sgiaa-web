@@ -43,6 +43,28 @@
 
     <mat-checkbox formControlName="possuiCertificacoes">Possui certificações</mat-checkbox>
 
+    @if (auth.canManageAptitudes()) {
+      @if (carregandoHabilitacoes()) {
+        <div class="loading-inline">
+          <mat-spinner diameter="24" />
+        </div>
+      } @else {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Disciplinas habilitadas</mat-label>
+          <mat-select formControlName="disciplinasHabilitadas" multiple>
+            @for (disciplina of disciplinas(); track disciplina.id) {
+              <mat-option [value]="disciplina.id">{{ disciplina.nome }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>Somente disciplinas habilitadas (aptidão Apto) permitem alocação.</mat-hint>
+        </mat-form-field>
+
+        @if (disciplinas().length === 0) {
+          <p class="hint">Nenhuma disciplina ativa cadastrada.</p>
+        }
+      }
+    }
+
     @if (errorMessage()) {
       <div class="error">{{ errorMessage() }}</div>
     }

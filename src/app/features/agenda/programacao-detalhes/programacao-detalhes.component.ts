@@ -18,7 +18,7 @@ import { Encontro, formatarHora, Programacao, rotuloSituacaoEncontro } from '../
 import { AgendaService } from '../services/agenda.service';
 import { PreviaGeracaoDialogComponent } from '../programacoes/previa-geracao-dialog.component';
 import { PreviaRecalculoDialogComponent } from '../programacoes/previa-recalculo-dialog.component';
-import { EncontroFormComponent } from './encontro-form.component';
+import { EncontroFormComponent, EncontroFormData } from './encontro-form.component';
 import { HistoricoDialogComponent } from './historico-dialog.component';
 import { ReorganizacaoDialogComponent } from './reorganizacao-dialog.component';
 import { SituacaoDialogComponent } from './situacao-dialog.component';
@@ -177,15 +177,29 @@ export class ProgramacaoDetalhesComponent implements OnInit {
 
   novoEncontro(): void {
     const programacao = this.programacao();
+    if (!programacao) {
+      return;
+    }
+
     this.abrirEncontroForm({
       programacaoId: this.programacaoId,
-      instrutorPadrao: programacao?.instrutorId ?? null,
-      ambientePadrao: programacao?.ambienteId ?? null
+      disciplinaId: programacao.disciplinaId,
+      instrutorPadrao: programacao.instrutorId,
+      ambientePadrao: programacao.ambienteId
     });
   }
 
   remanejar(encontro: Encontro): void {
-    this.abrirEncontroForm({ programacaoId: this.programacaoId, encontro });
+    const programacao = this.programacao();
+    if (!programacao) {
+      return;
+    }
+
+    this.abrirEncontroForm({
+      programacaoId: this.programacaoId,
+      disciplinaId: programacao.disciplinaId,
+      encontro
+    });
   }
 
   alterarSituacao(encontro: Encontro): void {
@@ -210,12 +224,7 @@ export class ProgramacaoDetalhesComponent implements OnInit {
     });
   }
 
-  private abrirEncontroForm(data: {
-    programacaoId: number;
-    encontro?: Encontro;
-    instrutorPadrao?: number | null;
-    ambientePadrao?: number | null;
-  }): void {
+  private abrirEncontroForm(data: EncontroFormData): void {
     const ref = this.dialog.open(EncontroFormComponent, {
       width: '520px',
       data

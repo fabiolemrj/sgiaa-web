@@ -80,8 +80,13 @@ export class ProgramacaoFormComponent implements OnInit {
   readonly disciplinas = signal<Disciplina[]>([]);
   readonly turmas = signal<Turma[]>([]);
   readonly instrutores = signal<Instrutor[]>([]);
+  readonly carregandoInstrutores = signal(false);
   readonly ambientes = signal<Ambiente[]>([]);
   readonly diasSemana = DIAS_SEMANA;
+
+  private instrutorAtual: Instrutor | null = null;
+  private instrutorAtualSemHabilitacaoId: number | null = null;
+  private carregamentoInstrutoresSeq = 0;
 
   readonly form = new FormGroup({
     cursoId: new FormControl<number | null>(null),
@@ -109,6 +114,20 @@ export class ProgramacaoFormComponent implements OnInit {
     return moduloId != null
       ? this.disciplinas().filter((d) => d.moduloId === moduloId && d.situacao === 1)
       : [];
+  }
+
+  get semInstrutoresHabilitados(): boolean {
+    return (
+      this.form.controls.disciplinaId.value != null &&
+      !this.carregandoInstrutores() &&
+      this.instrutores().length === 0
+    );
+  }
+
+  rotuloInstrutor(instrutor: Instrutor): string {
+    return this.instrutorAtualSemHabilitacaoId === instrutor.id
+      ? `${instrutor.nomeCompleto} (sem habilitação)`
+      : instrutor.nomeCompleto;
   }
 
   ngOnInit(): void {
@@ -156,9 +175,16 @@ export class ProgramacaoFormComponent implements OnInit {
         this.modulos.set(modulos);
         this.disciplinas.set(disciplinas);
         this.turmas.set(turmas.filter((t) => t.situacao === 1));
-        this.instrutores.set(instrutores.filter((i) => i.situacao === 1));
         this.ambientes.set(ambientes.filter((a) => a.situacao === 1));
+        this.instrutorAtual =
+          programacao?.instrutorId != null
+            ? (instrutores.find((i) => i.id === programacao.instrutorId) ?? null)
+            : null;
         this.carregando.set(false);
+
+        if (programacao) {
+          this.carregarInstrutoresHabilitados(programacao.disciplinaId);
+        }
       },
       error: () => {
         this.carregando.set(false);
@@ -170,10 +196,52 @@ export class ProgramacaoFormComponent implements OnInit {
   aoMudarCurso(): void {
     this.form.controls.moduloId.reset();
     this.form.controls.disciplinaId.reset();
+    this.aoMudarDisciplina();
   }
 
   aoMudarModulo(): void {
     this.form.controls.disciplinaId.reset();
+    this.aoMudarDisciplina();
+  }
+
+  aoMudarDisciplina(): void {
+    this.form.controls.instrutorId.setValue(null);
+    this.carregarInstrutoresHabilitados(this.form.controls.disciplinaId.value);
+  }
+
+  private carregarInstrutoresHabilitados(disciplinaId: number | null): void {
+    const seq = ++this.carregamentoInstrutoresSeq;
+
+    if (disciplinaId == null) {
+      this.instrutorAtualSemHabilitacaoId = null;
+      this.instrutores.set([]);
+      return;
+    }
+
+    this.carregandoInstrutores.set(true);
+    this.instrutorService.listarAptosPorDisciplina(disciplinaId).subscribe({
+      next: (aptos) => {
+        if (seq !== this.carregamentoInstrutoresSeq) {
+          return;
+        }
+        const atual = this.instrutorAtual;
+        if (atual && !aptos.some((i) => i.id === atual.id)) {
+          this.instrutorAtualSemHabilitacaoId = atual.id;
+          this.instrutores.set([atual, ...aptos]);
+        } else {
+          this.instrutorAtualSemHabilitacaoId = null;
+          this.instrutores.set(aptos);
+        }
+        this.carregandoInstrutores.set(false);
+      },
+      error: () => {
+        if (seq !== this.carregamentoInstrutoresSeq) {
+          return;
+        }
+        this.carregandoInstrutores.set(false);
+        this.errorMessage.set('Não foi possível carregar os instrutores habilitados.');
+      }
+    });
   }
 
   alternarDia(dia: DiaSemana, marcado: boolean): void {

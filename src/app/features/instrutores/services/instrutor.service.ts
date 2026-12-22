@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import {
@@ -35,6 +35,12 @@ export class InstrutorService {
 
   atualizar(id: number, payload: InstrutorPayload): Observable<void> {
     return this.http.put<void>(`${this.base}/${id}`, payload);
+  }
+
+  listarAptosPorDisciplina(disciplinaId: number): Observable<Instrutor[]> {
+    return this.http.get<Instrutor[]>(`${this.base}/aptos`, {
+      params: new HttpParams().set('disciplinaId', String(disciplinaId))
+    });
   }
 
   inativar(id: number): Observable<void> {

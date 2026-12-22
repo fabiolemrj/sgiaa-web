@@ -126,6 +126,10 @@ export const STATUS_APTIDAO: { valor: StatusAptidao; rotulo: string }[] = [
   { valor: 3, rotulo: 'Não apto' }
 ];
 
+export const STATUS_APTIDAO_PENDENTE: StatusAptidao = 1;
+export const STATUS_APTIDAO_APTO: StatusAptidao = 2;
+export const STATUS_APTIDAO_NAO_APTO: StatusAptidao = 3;
+
 export function rotuloDiaSemana(valor: DiaSemana): string {
   return DIAS_SEMANA.find((d) => d.valor === valor)?.rotulo ?? String(valor);
 }

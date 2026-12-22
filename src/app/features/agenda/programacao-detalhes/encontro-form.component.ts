@@ -16,6 +16,7 @@ import { AgendaService } from '../services/agenda.service';
 
 export interface EncontroFormData {
   programacaoId: number;
+  disciplinaId: number;
   encontro?: Encontro;
   instrutorPadrao?: number | null;
   ambientePadrao?: number | null;
@@ -47,6 +48,7 @@ export class EncontroFormComponent implements OnInit {
   readonly carregando = signal(true);
   readonly errorMessage = signal<string | null>(null);
   readonly instrutores = signal<Instrutor[]>([]);
+  readonly instrutorForaDaHabilitacaoId = signal<number | null>(null);
   readonly ambientes = signal<Ambiente[]>([]);
 
   readonly form = new FormGroup({
@@ -74,11 +76,31 @@ export class EncontroFormComponent implements OnInit {
     this.form.updateValueAndValidity();
 
     forkJoin({
-      instrutores: this.instrutorService.listar(),
-      ambientes: this.ambienteService.listar()
+      aptos: this.instrutorService.listarAptosPorDisciplina(this.data.disciplinaId),
+      ambientes: this.ambienteService.listar(),
+      instrutores: this.instrutorService.listar()
     }).subscribe({
-      next: ({ instrutores, ambientes }) => {
-        this.instrutores.set(instrutores.filter((i) => i.situacao === 1));
+      next: ({ aptos, ambientes, instrutores }) => {
+        const habilitados = aptos.filter((i) => i.situacao === 1);
+        const instrutorAtualId = this.form.controls.instrutorId.value;
+
+        if (instrutorAtualId != null && !habilitados.some((i) => i.id === instrutorAtualId)) {
+          if (this.isEdit) {
+            const atual = instrutores.find((i) => i.id === instrutorAtualId);
+            if (atual) {
+              this.instrutorForaDaHabilitacaoId.set(atual.id);
+              this.instrutores.set([atual, ...habilitados]);
+            } else {
+              this.instrutores.set(habilitados);
+            }
+          } else {
+            this.form.controls.instrutorId.setValue(null);
+            this.instrutores.set(habilitados);
+          }
+        } else {
+          this.instrutores.set(habilitados);
+        }
+
         this.ambientes.set(ambientes.filter((a) => a.situacao === 1));
         this.carregando.set(false);
       },
@@ -87,6 +109,12 @@ export class EncontroFormComponent implements OnInit {
         this.errorMessage.set('Não foi possível carregar instrutores e ambientes.');
       }
     });
+  }
+
+  rotuloInstrutor(instrutor: Instrutor): string {
+    return this.instrutorForaDaHabilitacaoId() === instrutor.id
+      ? `${instrutor.nomeCompleto} (sem habilitação)`
+      : instrutor.nomeCompleto;
   }
 
   salvar(): void {
