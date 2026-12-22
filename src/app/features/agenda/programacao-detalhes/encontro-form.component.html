@@ -46,6 +46,13 @@
         </mat-form-field>
       }
 
+      @if (isEdit) {
+        <p class="hint">
+          Ao alterar data ou horário, este encontro fica fixo na nova data e os demais encontros da
+          disciplina e das disciplinas seguintes são reorganizados automaticamente.
+        </p>
+      }
+
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Instrutor (opcional)</mat-label>
         <mat-select formControlName="instrutorId">

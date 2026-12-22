@@ -101,7 +101,9 @@ export class AgendaService {
   }
 
   remanejarEncontro(id: number, payload: AtualizarEncontroPayload): Observable<void> {
-    return this.http.put<void>(`${this.base}/encontros/${id}`, payload);
+    return this.http.put<void>(`${this.base}/encontros/${id}`, payload, {
+      headers: { 'Idempotency-Key': this.novaChaveIdempotencia() }
+    });
   }
 
   alterarSituacao(id: number, situacao: SituacaoEncontro): Observable<void> {

@@ -51,6 +51,8 @@ export interface Encontro {
   instrutorId: number | null;
   ambienteId: number | null;
   situacao: SituacaoEncontro;
+  /** Encontro remanejado manualmente: a data fica fixa nas reorganizações. */
+  fixo?: boolean;
 }
 
 export interface CriarEncontroPayload {
@@ -133,6 +135,7 @@ export interface PreviaRecalculo {
   avisos: string[];
   erros: string[];
   encontrosCanceladosPreservados?: number;
+  encontrosFixadosPreservados?: number;
   novaDataInicial?: string | null;
   novaDataFinal?: string | null;
   ultimaDataOcupada?: string | null;
@@ -146,6 +149,7 @@ export interface PreviaReorganizacaoProgramacao {
   encontrosCriados: PreviaEncontroItem[];
   encontrosRealizadosPreservados: number;
   encontrosCanceladosPreservados: number;
+  encontrosFixadosPreservados?: number;
   dataInicial: string;
   dataFinal: string;
   avisos: string[];

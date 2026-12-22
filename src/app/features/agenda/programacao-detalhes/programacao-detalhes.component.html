@@ -90,6 +90,11 @@
               [class.programada]="encontro.situacao === 1 || encontro.situacao === 4 || encontro.situacao === 5">
               {{ situacaoRotulo(encontro.situacao) }}
             </span>
+            @if (encontro.fixo) {
+              <span class="badge fixo" matTooltip="Data fixada manualmente; não é alterada pela reorganização"
+                >Fixado</span
+              >
+            }
           </td>
         </ng-container>
 

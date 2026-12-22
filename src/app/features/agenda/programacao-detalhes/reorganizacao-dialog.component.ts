@@ -35,7 +35,8 @@ export interface ReorganizacaoDialogData {
               {{ item.encontrosReorganizados.length }} encontro(s) a reorganizar ·
               {{ item.encontrosCriados.length }} a criar ·
               {{ item.encontrosRealizadosPreservados }} realizado(s) preservado(s) ·
-              {{ item.encontrosCanceladosPreservados }} cancelado(s) preservado(s)
+              {{ item.encontrosCanceladosPreservados }} cancelado(s) preservado(s) ·
+              {{ item.encontrosFixadosPreservados ?? 0 }} fixado(s) preservado(s)
             </p>
             <p>
               Novo período: {{ item.dataInicial | date: 'dd/MM/yyyy' }} a
