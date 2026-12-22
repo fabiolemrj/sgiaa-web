@@ -17,8 +17,13 @@ import { formatarHora, PreviaRecalculo } from '../models/agenda.models';
 
       <p>
         {{ data.encontrosRealizadosPreservados }} encontro(s) realizado(s) preservado(s) ·
-        {{ data.encontrosFuturosSubstituidos }} futuro(s) substituído(s).
+        {{ data.encontrosCanceladosPreservados ?? 0 }} cancelado(s) preservado(s) ·
+        {{ data.encontrosFuturosSubstituidos }} futuro(s) reorganizado(s).
       </p>
+
+      @if (data.novaDataInicial && data.novaDataFinal) {
+        <p>Novo período: {{ data.novaDataInicial }} a {{ data.novaDataFinal }}</p>
+      }
 
       <ul class="lista">
         @for (encontro of data.encontrosFuturos; track $index) {

@@ -132,21 +132,45 @@ export interface PreviaRecalculo {
   encontrosFuturosSubstituidos: number;
   avisos: string[];
   erros: string[];
+  encontrosCanceladosPreservados?: number;
+  novaDataInicial?: string | null;
+  novaDataFinal?: string | null;
+  ultimaDataOcupada?: string | null;
 }
 
-export interface PreviaReorganizacao {
+export interface PreviaReorganizacaoProgramacao {
+  programacaoId: number;
+  disciplinaId: number;
   completa: boolean;
-  encontrosRemovidos: Encontro[];
+  encontrosReorganizados: Encontro[];
   encontrosCriados: PreviaEncontroItem[];
   encontrosRealizadosPreservados: number;
+  encontrosCanceladosPreservados: number;
+  dataInicial: string;
+  dataFinal: string;
   avisos: string[];
   erros: string[];
 }
 
+export interface PreviaReorganizacao {
+  completa: boolean;
+  programacoes: PreviaReorganizacaoProgramacao[];
+  erros: string[];
+}
+
+export interface ReorganizacaoProgramacaoResultado {
+  programacaoId: number;
+  disciplinaId: number;
+  encontrosReorganizados: number;
+  encontrosCriados: number;
+  encontrosCanceladosPreservados: number;
+  dataInicial: string;
+  dataFinal: string;
+}
+
 export interface ConfirmacaoReorganizacao {
   programacaoId: number;
-  encontrosRemovidos: number;
-  encontrosCriados: number;
+  programacoes: ReorganizacaoProgramacaoResultado[];
 }
 
 export const DIAS_SEMANA: { valor: DiaSemana; rotulo: string }[] = [

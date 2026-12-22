@@ -105,7 +105,11 @@ export class AgendaService {
   }
 
   alterarSituacao(id: number, situacao: SituacaoEncontro): Observable<void> {
-    return this.http.post<void>(`${this.base}/encontros/${id}/situacao`, { situacao });
+    return this.http.post<void>(
+      `${this.base}/encontros/${id}/situacao`,
+      { situacao },
+      { headers: { 'Idempotency-Key': this.novaChaveIdempotencia() } }
+    );
   }
 
   obterHistorico(id: number): Observable<EncontroHistorico[]> {
@@ -124,7 +128,16 @@ export class AgendaService {
     return this.http.post<ConfirmacaoReorganizacao>(
       `${this.base}/agenda/reorganizacoes/confirmar`,
       {},
-      { params: new HttpParams().set('programacaoId', String(programacaoId)) }
+      {
+        params: new HttpParams().set('programacaoId', String(programacaoId)),
+        headers: { 'Idempotency-Key': this.novaChaveIdempotencia() }
+      }
     );
+  }
+
+  private novaChaveIdempotencia(): string {
+    return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
   }
 }

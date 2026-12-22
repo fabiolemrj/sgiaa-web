@@ -30,6 +30,13 @@ export interface SituacaoDialogData {
           <mat-radio-button [value]="opcao.valor">{{ opcao.rotulo }}</mat-radio-button>
         }
       </mat-radio-group>
+      @if (situacao.value === 3) {
+        <p class="aviso">
+          Ao cancelar, o sistema reorganiza automaticamente a programação e as disciplinas
+          subsequentes da turma. Cancelar o último encontro reduz o período ocupado e antecipa
+          as disciplinas seguintes.
+        </p>
+      }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
       <button mat-button [disabled]="loading()" (click)="dialogRef.close(false)">Cancelar</button>
@@ -49,6 +56,12 @@ export interface SituacaoDialogData {
         flex-direction: column;
         gap: 0.5rem;
         padding: 0.5rem 0;
+      }
+
+      .aviso {
+        color: #b06000;
+        font-size: 0.875rem;
+        margin: 0;
       }
 
       button[mat-flat-button] {

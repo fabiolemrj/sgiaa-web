@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -12,7 +13,7 @@ export interface ReorganizacaoDialogData {
 
 @Component({
   selector: 'app-reorganizacao-dialog',
-  imports: [MatButtonModule, MatDialogModule, MatProgressSpinnerModule, MatSnackBarModule],
+  imports: [DatePipe, MatButtonModule, MatDialogModule, MatProgressSpinnerModule, MatSnackBarModule],
   template: `
     <h2 mat-dialog-title>Reorganizar período</h2>
     <mat-dialog-content>
@@ -22,20 +23,35 @@ export interface ReorganizacaoDialogData {
         </div>
       } @else if (previa(); as previa) {
         @if (previa.completa) {
-          <p class="ok">A reorganização cobre toda a carga horária.</p>
+          <p class="ok">A reorganização cobre toda a carga horária das disciplinas da cadeia.</p>
         } @else {
-          <p class="alerta">O período não comporta toda a carga horária.</p>
+          <p class="alerta">A reorganização não cobre toda a carga horária das disciplinas.</p>
         }
 
-        <p>
-          {{ previa.encontrosRemovidos.length }} encontro(s) a remover ·
-          {{ previa.encontrosCriados.length }} a criar ·
-          {{ previa.encontrosRealizadosPreservados }} realizado(s) preservado(s).
-        </p>
-
-        @for (aviso of previa.avisos; track $index) {
-          <p class="alerta">{{ aviso }}</p>
+        @for (item of previa.programacoes; track item.programacaoId) {
+          <section class="programacao">
+            <h3>Disciplina #{{ item.disciplinaId }} · Programação #{{ item.programacaoId }}</h3>
+            <p>
+              {{ item.encontrosReorganizados.length }} encontro(s) a reorganizar ·
+              {{ item.encontrosCriados.length }} a criar ·
+              {{ item.encontrosRealizadosPreservados }} realizado(s) preservado(s) ·
+              {{ item.encontrosCanceladosPreservados }} cancelado(s) preservado(s)
+            </p>
+            <p>
+              Novo período: {{ item.dataInicial | date: 'dd/MM/yyyy' }} a
+              {{ item.dataFinal | date: 'dd/MM/yyyy' }}
+            </p>
+            @for (aviso of item.avisos; track $index) {
+              <p class="alerta">{{ aviso }}</p>
+            }
+            @for (erro of item.erros; track $index) {
+              <p class="erro">{{ erro }}</p>
+            }
+          </section>
+        } @empty {
+          <p class="alerta">Nenhuma programação com encontros para reorganizar.</p>
         }
+
         @for (erro of previa.erros; track $index) {
           <p class="erro">{{ erro }}</p>
         }
@@ -62,6 +78,16 @@ export interface ReorganizacaoDialogData {
         display: flex;
         justify-content: center;
         padding: 1rem 0;
+      }
+
+      .programacao {
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+        padding: 0.5rem 0;
+      }
+
+      .programacao h3 {
+        margin: 0 0 0.25rem;
+        font-size: 0.95rem;
       }
 
       .ok {
@@ -96,7 +122,14 @@ export class ReorganizacaoDialogComponent implements OnInit {
 
   get confirmarDesabilitado(): boolean {
     const previa = this.previa();
-    return this.carregando() || this.confirmando() || !previa || previa.erros.length > 0;
+    return (
+      this.carregando() ||
+      this.confirmando() ||
+      !previa ||
+      previa.erros.length > 0 ||
+      !previa.completa ||
+      previa.programacoes.length === 0
+    );
   }
 
   ngOnInit(): void {
