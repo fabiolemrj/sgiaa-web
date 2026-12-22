@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap, throwError } from 'rxjs';
+import { Observable, finalize, map, shareReplay, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LoginRequest, PermissaoNome, PERMISSOES, TokenResponse, UsuarioAtual } from '../models/auth.models';
 
@@ -12,6 +12,7 @@ interface JwtPayload {
   name?: string;
   unique_name?: string;
   email?: string;
+  exp?: number;
   permissao?: string | string[];
   'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'?: string;
   'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'?: string;
@@ -25,7 +26,17 @@ export class AuthService {
     this.decodeToken(this.accessToken())
   );
 
-  readonly isAuthenticated = computed(() => !!this.accessToken());
+  readonly tokenExpiraEm = computed<number | null>(() => {
+    const exp = this.tokenPayload()?.exp;
+    return typeof exp === 'number' ? exp * 1000 : null;
+  });
+
+  private refreshEmAndamento$: Observable<string> | null = null;
+
+  isAuthenticated(): boolean {
+    const expiraEm = this.tokenExpiraEm();
+    return !!this.accessToken() && expiraEm != null && expiraEm > Date.now();
+  }
 
   readonly permissions = computed<ReadonlySet<string>>(
     () => new Set(this.currentUser().permissoes.map((p) => p.toUpperCase()))
@@ -82,6 +93,20 @@ export class AuthService {
     return this.http
       .post<TokenResponse>(`${environment.apiUrl}/auth/refresh`, { refreshToken })
       .pipe(tap((res) => this.storeTokens(res)));
+  }
+
+  renovarToken(): Observable<string> {
+    if (!this.refreshEmAndamento$) {
+      this.refreshEmAndamento$ = this.refresh().pipe(
+        map((res) => res.accessToken),
+        finalize(() => {
+          this.refreshEmAndamento$ = null;
+        }),
+        shareReplay(1)
+      );
+    }
+
+    return this.refreshEmAndamento$;
   }
 
   logout(): void {

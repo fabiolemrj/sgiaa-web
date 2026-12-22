@@ -1,5 +1,5 @@
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -60,8 +60,37 @@ export class ShellComponent {
     { path: '/sobre', label: 'Sobre', icon: 'info' }
   ];
 
+  constructor() {
+    effect((onCleanup) => {
+      const expiraEm = this.authService.tokenExpiraEm();
+      if (expiraEm == null) {
+        return;
+      }
+
+      const restante = expiraEm - Date.now();
+      const timer = setTimeout(() => this.renovarOuSair(), Math.max(restante, 0));
+      onCleanup(() => clearTimeout(timer));
+    });
+  }
+
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/login']);
+  }
+
+  private renovarOuSair(): void {
+    const expiraEm = this.authService.tokenExpiraEm();
+    if (expiraEm != null && expiraEm > Date.now()) {
+      return;
+    }
+
+    if (!this.authService.getRefreshToken()) {
+      this.logout();
+      return;
+    }
+
+    this.authService.renovarToken().subscribe({
+      error: () => this.logout()
+    });
   }
 }

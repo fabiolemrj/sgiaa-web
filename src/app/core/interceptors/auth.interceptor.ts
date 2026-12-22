@@ -7,12 +7,10 @@ import {
 } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, catchError, finalize, map, shareReplay, switchMap, throwError } from 'rxjs';
+import { Observable, catchError, switchMap, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 
 const AUTH_ENDPOINTS = ['/auth/login', '/auth/refresh'];
-
-let refreshToken$: Observable<string> | null = null;
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
@@ -51,17 +49,7 @@ function refreshAndRetry(
     return throwError(() => new Error('Sessão expirada.'));
   }
 
-  if (!refreshToken$) {
-    refreshToken$ = auth.refresh().pipe(
-      map((res) => res.accessToken),
-      finalize(() => {
-        refreshToken$ = null;
-      }),
-      shareReplay(1)
-    );
-  }
-
-  return refreshToken$.pipe(
+  return auth.renovarToken().pipe(
     switchMap((newToken) =>
       next(req.clone({ setHeaders: { Authorization: `Bearer ${newToken}` } }))
     )
