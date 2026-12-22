@@ -2235,8 +2235,8 @@
 <p><strong>Resultado esperado:</strong> o encontro é criado e a mensagem <strong>Encontro criado.</strong> é exibida.</p>
 <h3 id="59-remanejar-alterar-situacao-ou-consultar-historico">5.9 Remanejar, alterar situação ou consultar histórico<a class="headerlink" href="#59-remanejar-alterar-situacao-ou-consultar-historico" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Remanejar</strong> (lápis no calendário): abre <strong>Remanejar encontro</strong> com <strong>Data</strong>, <strong>Hora de início</strong>, <strong>Hora de término</strong>, <strong>Instrutor (opcional)</strong> e <strong>Ambiente (opcional)</strong>; clique em <strong>Salvar</strong>. Resultado: <strong>Encontro remanejado.</strong></li>
-<li><strong>Alterar situação</strong> (ícone de regra): abre <strong>Alterar situação</strong> com as opções <strong>Programada</strong>, <strong>Realizada</strong>, <strong>Cancelada</strong>, <strong>Remarcada</strong> e <strong>Pendente</strong>; clique em <strong>Salvar</strong>. Resultado: <strong>Situação atualizada.</strong></li>
+<li><strong>Remanejar</strong> (lápis no calendário): abre <strong>Remanejar encontro</strong> com <strong>Data</strong>, <strong>Hora de início</strong>, <strong>Hora de término</strong>, <strong>Instrutor (opcional)</strong> e <strong>Ambiente (opcional)</strong>; clique em <strong>Salvar</strong>. Resultado: <strong>Encontro remanejado.</strong> Ao alterar data ou horário, o encontro fica <strong>Fixado</strong> na nova data (selo <strong>Fixado</strong> na tabela) e o restante da disciplina e as disciplinas subsequentes da turma são reorganizados automaticamente; encontros conflitantes são remanejados.</li>
+<li><strong>Alterar situação</strong> (ícone de regra): abre <strong>Alterar situação</strong> com as opções <strong>Programada</strong>, <strong>Realizada</strong>, <strong>Cancelada</strong>, <strong>Remarcada</strong> e <strong>Pendente</strong>; clique em <strong>Salvar</strong>. Resultado: <strong>Situação atualizada.</strong> Ao escolher <strong>Cancelada</strong>, a programação e as disciplinas subsequentes da turma são reorganizadas automaticamente (ver <a href="../reorganizacao/">Reorganização</a>).</li>
 <li><strong>Histórico</strong> (ícone de relógio): abre <strong>Histórico do encontro</strong>; clique em <strong>Fechar</strong>. Sem registros: <strong>Sem registros de histórico.</strong></li>
 </ul>
 <h2 id="6-campos-e-regras">6. Campos e regras<a class="headerlink" href="#6-campos-e-regras" title="Permanent link">&para;</a></h2>
@@ -2321,7 +2321,8 @@
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Gerar prévia</strong> não grava dados; <strong>Confirmar geração</strong> grava os encontros e revalida as condições.</li>
-<li>A confirmação é recusada quando: a programação já possui encontros gerados; há conflitos de instrutor ou ambiente; o período é insuficiente para a carga horária; ou nenhum encontro foi gerado.</li>
+<li>A confirmação é recusada quando: a programação já possui encontros gerados; há conflitos de instrutor ou ambiente; o período é insuficiente para a carga horária; a disciplina iniciaria antes do término previsto da disciplina anterior da sequência curricular; ou nenhum encontro foi gerado.</li>
+<li>Encontros remanejados manualmente (data/horário) ficam marcados como <strong>Fixado</strong> e são preservados nas reorganizações seguintes; encontros cancelados também são preservados (situação <strong>Cancelada</strong> e histórico).</li>
 <li>A carga não divisível resulta no último encontro com duração reduzida; feriados e recessos são ignorados no cálculo, preservando a carga horária prevista.</li>
 <li><strong>Recalcular</strong> exibe apenas a prévia nesta versão.</li>
 <li><strong>Remover</strong> exclui a programação definida no diálogo de confirmação; a ação não é desfeita pela mensagem de sucesso exibida.</li>

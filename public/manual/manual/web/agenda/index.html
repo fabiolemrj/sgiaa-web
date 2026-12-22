@@ -2194,6 +2194,9 @@
 <li>Clique em <strong>Salvar</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> a situação é atualizada, o diálogo fecha e a agenda é recarregada. A alteração é registrada na auditoria e no histórico do encontro.</p>
+<blockquote>
+<p><strong>Cancelamento:</strong> ao selecionar <strong>Cancelada</strong>, o diálogo exibe um aviso e, ao salvar, o sistema cancela o encontro e <strong>reorganiza automaticamente</strong> a programação e as disciplinas subsequentes da turma, na mesma operação (ver <a href="../reorganizacao/">Reorganização</a> — seção 7). Se o encontro não for o último encontro ativo da disciplina, a carga é reposta nos encontros seguintes; se for o último, o período da disciplina é reduzido e as disciplinas seguintes são antecipadas.</p>
+</blockquote>
 <h3 id="57-remanejar-o-encontro">5.7 Remanejar o encontro<a class="headerlink" href="#57-remanejar-o-encontro" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Nos detalhes do encontro, clique em <strong>Remanejar</strong>.</li>
@@ -2201,6 +2204,9 @@
 <li>Clique em <strong>Salvar</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> o encontro é atualizado, o diálogo fecha e a agenda é recarregada. Conflitos de disponibilidade, aptidão, sobreposição ou capacidade impedem o salvamento e exibem o motivo.</p>
+<blockquote>
+<p><strong>Remanejamento manual com reorganização:</strong> ao alterar <strong>Data</strong> ou <strong>Horário</strong>, o encontro é marcado como <strong>Fixado</strong> na nova data e o sistema <strong>reorganiza automaticamente</strong> o restante da disciplina e as disciplinas subsequentes da turma. Se a nova data coincidir com outro encontro da disciplina, o encontro conflitante é remanejado automaticamente para a próxima data livre. Alterar apenas instrutor/ambiente não fixa o encontro nem dispara reorganização.</p>
+</blockquote>
 <h3 id="58-consultar-o-historico-do-encontro">5.8 Consultar o histórico do encontro<a class="headerlink" href="#58-consultar-o-historico-do-encontro" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Nos detalhes do encontro, clique em <strong>Histórico</strong>.</li>
@@ -2264,9 +2270,11 @@
 </table>
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Alterar situação e remanejar aplicam-se ao encontro selecionado e são registrados no histórico e na auditoria.</li>
-<li>Alterações não modificam automaticamente os demais encontros da programação.</li>
-<li>Encontros com situação <strong>Realizada</strong> são preservados pela reorganização e pelo recálculo.</li>
+<li>Alterar situação e remanejar são registrados no histórico do encontro e na auditoria.</li>
+<li><strong>Cancelar</strong> um encontro (<code>Situação = Cancelada</code>) reorganiza automaticamente a programação e as disciplinas subsequentes da turma, na mesma transação; o encontro cancelado e seu histórico são preservados e a data cancelada não é reutilizada.</li>
+<li>Alterar <strong>data/horário</strong> no <strong>Remanejar</strong> fixa o encontro na nova data e reorganiza o restante da disciplina e as disciplinas subsequentes; alterar apenas instrutor/ambiente não altera os demais encontros.</li>
+<li>Demais alterações de situação (Programada, Realizada, Remarcada, Pendente) aplicam-se somente ao encontro selecionado.</li>
+<li>Encontros com situação <strong>Realizada</strong>, <strong>Cancelada</strong> ou <strong>Fixado</strong> são preservados pela reorganização e pelo recálculo.</li>
 <li>Se a agenda abrir sem encontros no período atual na primeira carga, o sistema procura a data do primeiro encontro existente e posiciona o calendário nesse período.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>

@@ -1832,6 +1832,14 @@
 - O histórico de alterações.
 - Os recursos efetivamente associados a cada encontro.</p>
 <p>Uma disciplina em turmas diferentes gera programações independentes.</p>
+<p><strong>Colunas e controles implementados:</strong></p>
+<ul>
+<li><code>programacao.versao</code> (<code>int</code>): token de concorrência otimista; incrementado a cada alteração da programação (atualização, reorganização) e verificado no <code>UPDATE</code> — alterações simultâneas resultam em <code>409 Conflito</code>.</li>
+<li><code>encontro.fixo</code> (<code>tinyint(1)</code>/booleano): encontro remanejado manualmente; permanece na data escolhida e não é recalculado pela reorganização; sua data não é reutilizada no recálculo.</li>
+<li><code>encontro</code> com situação <strong>Cancelada</strong> e <code>encontro_historico</code> são preservados pela reorganização; apenas encontros futuros não realizados, não cancelados e não fixos são repositionados.</li>
+<li><code>idempotencia_requisicao</code> (<code>id</code>, <code>chave</code> varchar(100), <code>endpoint</code> varchar(200), <code>criado_em_utc</code>; índice único <code>(endpoint, chave)</code>): controle de <code>Idempotency-Key</code> das operações de reorganização, cancelamento e remanejamento de encontro.</li>
+<li>Migrations <code>Fase10ReorganizacaoCadeia</code> (<code>programacao.versao</code> e <code>idempotencia_requisicao</code>) e <code>Fase11EncontroFixo</code> (<code>encontro.fixo</code>).</li>
+</ul>
 <h3 id="27-e-mail-e-auditoria">2.7 E-mail e auditoria<a class="headerlink" href="#27-e-mail-e-auditoria" title="Permanent link">&para;</a></h3>
 <p><code>email_envio</code>, <code>email_envio_tentativa</code> (se separar solicitação de tentativas), <code>auditoria_evento</code>.</p>
 <ul>
@@ -1854,10 +1862,13 @@
 <ul>
 <li>Confirmação da geração de programação.</li>
 <li>Recálculo de encontros após mudança de carga horária.</li>
-<li>Reorganização de calendário.</li>
+<li>Reorganização de calendário (em cadeia: programação e disciplinas subsequentes da turma).</li>
+<li>Cancelamento de encontro com reorganização da cadeia (mesma transação).</li>
+<li>Remanejamento manual de encontro com reorganização da cadeia (mesma transação).</li>
 <li>Alteração em lote de encontros futuros.</li>
 </ul>
 <p>Em falha de validação obrigatória, rollback integral (nenhuma parte permanece aplicada).</p>
+<p>Implementação: <code>IUnitOfWork</code>/<code>UnitOfWork</code> abre a transação (<code>BeginTransactionAsync</code>/<code>CommitAsync</code>/<code>RollbackAsync</code>) e todas as gravações (encontros, período/versão das programações e evento de auditoria) participam dela; o <code>SaveChanges</code> do lote de encontros também é atômico por si só.</p>
 <hr />
 <h2 id="5-migrations">5. Migrations<a class="headerlink" href="#5-migrations" title="Permanent link">&para;</a></h2>
 <ul>

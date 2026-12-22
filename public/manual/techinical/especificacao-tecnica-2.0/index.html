@@ -3385,6 +3385,22 @@ Orientação de correção, quando possível.</p>
 <li>Registrar usuário, instante, motivo, escopo, valores
     anteriores/novos e resultado.</li>
 </ul>
+<p><strong>Implementação atual (API):</strong></p>
+<ul>
+<li><code>CalendarReorganizationService</code> planeja a cadeia (programação +
+    disciplinas subsequentes da turma, pela ordem de <code>DisciplinaSequencia</code>)
+    via <code>CalendarGenerationService.RecalcularPreviaAsync</code> e grava em
+    transação única aberta por <code>IUnitOfWork</code> (<code>BeginTransactionAsync</code> /
+    <code>CommitAsync</code> / <code>RollbackAsync</code>), incluindo o evento de auditoria.</li>
+<li>Concorrência otimista pelo token <code>programacao.versao</code> (409 em
+    alteração simultânea) e idempotência pelo cabeçalho <code>Idempotency-Key</code>
+    (tabela <code>idempotencia_requisicao</code>).</li>
+<li>Encontros realizados, cancelados e fixos (<code>encontro.fixo</code>) são
+    preservados; o recálculo bloqueia datas de cancelados e fixos.</li>
+<li>Cancelamento de encontro (<code>POST /encontros/{id}/situacao</code>) e
+    remanejamento manual (<code>PUT /encontros/{id}</code>) disparam a reorganização
+    da cadeia na mesma transação.</li>
+</ul>
 <h2 id="14-autenticacao-e-autorizacao">14. Autenticação e autorização<a class="headerlink" href="#14-autenticacao-e-autorizacao" title="Permanent link">&para;</a></h2>
 <h3 id="141-autenticacao">14.1 Autenticação<a class="headerlink" href="#141-autenticacao" title="Permanent link">&para;</a></h3>
 <ul>

@@ -1912,13 +1912,18 @@
 
 <h1 id="reorganizacao-da-programacao-manual-do-usuario-web">Reorganização da programação — Manual do Usuário (Web)<a class="headerlink" href="#reorganizacao-da-programacao-manual-do-usuario-web" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>Status:</strong> Em revisão
+<p><strong>Status:</strong> Atualizado
 <strong>Plataforma:</strong> Web (Angular)
-<strong>Versão do manual:</strong> 0.1
-<strong>Última revisão:</strong> 17/12/2026</p>
+<strong>Versão do manual:</strong> 0.2
+<strong>Última revisão:</strong> 22/12/2026</p>
 </blockquote>
 <h2 id="1-objetivo">1. Objetivo<a class="headerlink" href="#1-objetivo" title="Permanent link">&para;</a></h2>
-<p>Reorganizar uma programação (encurtar, ampliar, antecipar ou prorrogar o período e reorganizar os encontros subsequentes) com prévia obrigatória e confirmação explícita.</p>
+<p>Reorganizar a programação acadêmica da turma — encurtar, ampliar, antecipar ou prorrogar o período e <strong>remanejar todos os encontros subsequentes da turma</strong> (disciplina atual e disciplinas seguintes, na ordem da sequência curricular) — com prévia obrigatória e confirmação explícita.</p>
+<p>A reorganização também acontece <strong>automaticamente</strong> em duas situações:</p>
+<ul>
+<li><strong>Cancelamento de encontro</strong>: ao alterar a situação de um encontro para <strong>Cancelada</strong>, a programação e as disciplinas subsequentes da turma são reorganizadas na mesma operação.</li>
+<li><strong>Remanejamento manual de encontro</strong>: ao alterar a data ou o horário de um encontro, ele é <strong>fixado</strong> na nova data e o restante da disciplina e as disciplinas subsequentes são reorganizados.</li>
+</ul>
 <h2 id="2-quem-pode-usar">2. Quem pode usar<a class="headerlink" href="#2-quem-pode-usar" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Exige a permissão <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
@@ -1931,20 +1936,25 @@
 <li>A programação deve existir e possuir encontros gerados.</li>
 <li>A disciplina deve ter carga horária e duração configuradas.</li>
 <li>É necessário possuir a permissão <code>CALENDARIO_REORGANIZAR_PERIODOS</code> (solicite ao administrador caso não a possua).</li>
+<li>As disciplinas devem estar na sequência curricular do curso (<code>DisciplinaSequencia</code>) para que a cadeia seja respeitada na ordem configurada.</li>
 </ul>
 <h2 id="4-tela">4. Tela<a class="headerlink" href="#4-tela" title="Permanent link">&para;</a></h2>
 <p><strong>Detalhes da programação:</strong></p>
 <ul>
 <li>Menu <strong>Geração</strong> com as opções <strong>Gerar prévia</strong>, <strong>Confirmar geração</strong>, <strong>Recalcular</strong> e <strong>Reorganizar período</strong>.</li>
-<li>Seção <strong>Encontros</strong> com a tabela de encontros da programação.</li>
+<li>Seção <strong>Encontros</strong> com a tabela de encontros da programação; encontros remanejados manualmente aparecem com o selo <strong>Fixado</strong>.</li>
+<li>Ações por encontro: <strong>Remanejar</strong> (data, horário, instrutor e ambiente) e <strong>Alterar situação</strong>.</li>
 </ul>
 <p><strong>Diálogo Reorganizar período:</strong></p>
 <ul>
 <li>Título <strong>Reorganizar período</strong>.</li>
 <li>Indicador de carregamento enquanto a prévia é gerada.</li>
-<li>Mensagem <strong>A reorganização cobre toda a carga horária.</strong> (verde) ou <strong>O período não comporta toda a carga horária.</strong> (alerta).</li>
-<li>Resumo no formato <strong>N encontro(s) a remover · N a criar · N realizado(s) preservado(s).</strong></li>
-<li>Lista de <strong>avisos</strong> (alerta) e <strong>erros</strong> (vermelho).</li>
+<li>Mensagem <strong>A reorganização cobre toda a carga horária das disciplinas da cadeia.</strong> (verde) ou <strong>A reorganização não cobre toda a carga horária das disciplinas.</strong> (alerta).</li>
+<li>Um bloco por disciplina da cadeia (<strong>Disciplina #N · Programação #N</strong>) com:</li>
+<li><strong>N encontro(s) a reorganizar · N a criar · N realizado(s) preservado(s) · N cancelado(s) preservado(s) · N fixado(s) preservado(s)</strong>;</li>
+<li><strong>Novo período: dd/MM/aaaa a dd/MM/aaaa</strong>;</li>
+<li>avisos (alerta) e erros (vermelho) daquela disciplina.</li>
+<li>Lista consolidada de <strong>erros</strong> da cadeia (vermelho).</li>
 <li>Botões <strong>Cancelar</strong> e <strong>Confirmar</strong>.</li>
 </ul>
 <p><em>(As capturas de tela serão adicionadas conforme o <a href="../../assets/">padrão de capturas</a>.)</em></p>
@@ -1953,15 +1963,16 @@
 <li>Acesse <strong>Programações</strong> e clique em <strong>Detalhes</strong> na programação desejada.</li>
 <li>No menu <strong>Geração</strong>, clique em <strong>Reorganizar período</strong>.</li>
 <li>Aguarde o carregamento da prévia.</li>
-<li>Analise:</li>
+<li>Analise, para cada disciplina da cadeia:</li>
 <li>se a reorganização cobre toda a carga horária;</li>
-<li>a quantidade de encontros a remover, a criar e de realizados preservados;</li>
+<li>a quantidade de encontros a reorganizar, a criar e de realizados, cancelados e fixados preservados;</li>
+<li>o novo período calculado;</li>
 <li>os avisos e possíveis erros.</li>
-<li>Se houver <strong>erros</strong>, o botão <strong>Confirmar</strong> fica desabilitado; clique em <strong>Cancelar</strong> e corrija os dados da programação.</li>
+<li>Se houver <strong>erros</strong> (ou a prévia não estiver completa), o botão <strong>Confirmar</strong> fica desabilitado; clique em <strong>Cancelar</strong> e corrija os dados da programação.</li>
 <li>Sem erros, clique em <strong>Confirmar</strong>.</li>
 <li>Aguarde a mensagem <strong>Reorganização confirmada.</strong> e a atualização dos encontros.</li>
 </ol>
-<p><strong>Resultado esperado:</strong> os encontros são recalculados e reorganizados conforme a prévia, os encontros realizados são preservados, a programação é atualizada e a operação é registrada na auditoria.</p>
+<p><strong>Resultado esperado:</strong> todas as disciplinas da cadeia são recalculadas e reorganizadas conforme a prévia (a disciplina atual e as subsequentes da mesma turma, na ordem da sequência curricular), os encontros realizados, cancelados e fixados são preservados, o período das programações é atualizado e a operação é registrada na auditoria.</p>
 <h2 id="6-campos-e-regras">6. Campos e regras<a class="headerlink" href="#6-campos-e-regras" title="Permanent link">&para;</a></h2>
 <p>A reorganização não possui campos de formulário próprios: utiliza os dados da programação e da disciplina.</p>
 <table>
@@ -1977,20 +1988,44 @@
 <td>Encurtar, ampliar, antecipar ou prorrogar o período e reorganizar os encontros subsequentes.</td>
 </tr>
 <tr>
+<td>Escopo</td>
+<td>A programação informada <strong>e todas as disciplinas subsequentes da mesma turma</strong> (ordem da sequência curricular do curso).</td>
+</tr>
+<tr>
 <td>Recálculo</td>
-<td>Recalcula os encontros, não apenas os desloca.</td>
+<td>Recalcula os encontros de cada disciplina da cadeia; não apenas desloca datas.</td>
+</tr>
+<tr>
+<td>Posicionamento em cadeia</td>
+<td>Cada disciplina subsequente inicia no primeiro dia disponível após o término da anterior, respeitando os dias da semana configurados.</td>
 </tr>
 <tr>
 <td>Carga horária</td>
-<td>Preserva a carga prevista, salvo autorização específica.</td>
+<td>Preserva a carga prevista, salvo cancelamento do último encontro ativo (ver seção 7).</td>
 </tr>
 <tr>
 <td>Sequência</td>
-<td>Respeita a sequência de disciplinas definida no curso.</td>
+<td>Respeita a sequência de disciplinas do curso; a geração de encontros recusa disciplina que iniciaria antes do término previsto da anterior.</td>
 </tr>
 <tr>
 <td>Encontros realizados</td>
 <td>Preservados; nunca são removidos ou alterados.</td>
+</tr>
+<tr>
+<td>Encontros cancelados</td>
+<td>Preservados com a situação <strong>Cancelada</strong> e histórico; a data do encontro cancelado não é reutilizada.</td>
+</tr>
+<tr>
+<td>Encontros fixados</td>
+<td>Encontros remanejados manualmente ficam <strong>fixos</strong> na data escolhida e não são recalculados.</td>
+</tr>
+<tr>
+<td>Dias e horários</td>
+<td>Mantém os dias da semana, horário de início e duração configurados na programação.</td>
+</tr>
+<tr>
+<td>Feriados e recessos</td>
+<td>Datas cadastradas em <strong>Feriados e recessos</strong> são evitadas no cálculo e no recálculo.</td>
 </tr>
 <tr>
 <td>Validação</td>
@@ -1998,7 +2033,15 @@
 </tr>
 <tr>
 <td>Transação</td>
-<td>A confirmação é aplicada de forma transacional: ou tudo é gravado, ou nada é alterado.</td>
+<td>A operação é transacional (tudo ou nada), incluindo o cancelamento e o registro de auditoria.</td>
+</tr>
+<tr>
+<td>Concorrência</td>
+<td>Alterações simultâneas na mesma programação são recusadas com <code>409 Conflito</code>.</td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td>O cliente pode enviar o cabeçalho <code>Idempotency-Key</code>; a repetição da mesma chave é recusada com <code>409</code>.</td>
 </tr>
 <tr>
 <td>Prévia</td>
@@ -2012,10 +2055,23 @@
 </table>
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
-<li>A prévia é calculada a partir do estado atual da programação e da disciplina.</li>
+<li>A prévia é calculada a partir do estado atual de todas as programações da cadeia.</li>
 <li>A confirmação revalida as condições antes de gravar; alterações concorrentes podem fazer a confirmação falhar.</li>
-<li>A operação registra auditoria e histórico dos encontros envolvidos.</li>
-<li>Encontros realizados são mantidos; encontros futuros são substituídos conforme a nova organização.</li>
+<li>A operação registra auditoria (uma por programação reorganizada) e histórico dos encontros remanejados.</li>
+<li>Encontros realizados, cancelados e fixados são mantidos; os demais encontros futuros são reposicionados conforme a nova organização.</li>
+</ul>
+<p><strong>Cancelamento de encontro (automático):</strong></p>
+<ul>
+<li>Cancelar um encontro <strong>não é o último encontro ativo</strong> da disciplina: a carga é <strong>reposta</strong> — os encontros seguintes da disciplina são reorganizados (a data cancelada fica bloqueada) e as disciplinas subsequentes são reposicionadas.</li>
+<li>Cancelar o <strong>último encontro ativo</strong> da disciplina: não há reposição — o período da disciplina é reduzido e as disciplinas subsequentes são <strong>antecipadas</strong> para as primeiras datas disponíveis.</li>
+<li>O encontro cancelado e seu histórico permanecem consultáveis; a operação é transacional (se a reorganização falhar, o cancelamento é desfeito).</li>
+</ul>
+<p><strong>Remanejamento manual de encontro:</strong></p>
+<ul>
+<li>Alterar data/horário de um encontro o marca como <strong>Fixado</strong>; o encontro permanece na data escolhida e o restante da disciplina e as disciplinas subsequentes são reorganizados.</li>
+<li>Se a data escolhida coincidir com outro encontro da disciplina (ou da cadeia), o encontro conflitante é remanejado automaticamente para a próxima data livre.</li>
+<li>Dois encontros <strong>fixados</strong> no mesmo horário da mesma programação são recusados (<code>409</code>).</li>
+<li>Alterar apenas instrutor/ambiente (sem mudar data/horário) não fixa o encontro nem dispara reorganização.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>
 <table>
@@ -2038,6 +2094,21 @@
 <td>Feche o diálogo, revise a programação e gere nova prévia.</td>
 </tr>
 <tr>
+<td>“A reorganização não pode ser confirmada: …”</td>
+<td>Conflito de instrutor/ambiente, indisponibilidade, sequência curricular, encontro fixado sobreposto ou anterior ao término da disciplina anterior.</td>
+<td>Corrija os dados indicados na mensagem e gere nova prévia.</td>
+</tr>
+<tr>
+<td>“O registro foi alterado por outra operação. Recarregue os dados e tente novamente.”</td>
+<td>Duas operações simultâneas sobre a mesma programação.</td>
+<td>Recarregue a tela e tente novamente.</td>
+</tr>
+<tr>
+<td>“Requisição já processada para esta chave de idempotência.”</td>
+<td>Reenvio da mesma requisição com o mesmo <code>Idempotency-Key</code>.</td>
+<td>Recarregue a tela para ver o resultado já aplicado.</td>
+</tr>
+<tr>
 <td>“O período não comporta toda a carga horária.”</td>
 <td>A carga prevista não cabe no período configurado.</td>
 <td>Ajuste datas, dias semanais ou carga/duração.</td>
@@ -2051,8 +2122,10 @@
 </table>
 <h2 id="9-dicas-e-limitacoes">9. Dicas e limitações<a class="headerlink" href="#9-dicas-e-limitacoes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Sempre revise a prévia antes de confirmar; a confirmação altera vários encontros.</li>
-<li>Não use a reorganização para ajustes pontuais de um único encontro; para isso, use <strong>Remanejar</strong> na programação ou na agenda.</li>
+<li>Sempre revise a prévia antes de confirmar; a confirmação altera encontros de várias disciplinas.</li>
+<li>Para ajustes pontuais de um único encontro, use <strong>Remanejar</strong>; o encontro ficará fixo e o restante será reorganizado a partir dele.</li>
+<li>Um encontro <strong>fixado</strong> não é movido pelas reorganizações seguintes; para liberá-lo, cancele o encontro ou ajuste a programação.</li>
+<li>Disciplinas sem encontros gerados não participam da cadeia (não são criadas automaticamente).</li>
 <li>No Web a ação não é ocultada pela permissão; a recusa ocorre no backend.</li>
 <li>No Mobile a ação só é exibida quando o usuário possui a permissão.</li>
 </ul>

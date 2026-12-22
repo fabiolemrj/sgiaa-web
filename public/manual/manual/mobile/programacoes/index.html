@@ -2060,11 +2060,11 @@
 <li>Aguarde a geração da prévia.</li>
 <li>Analise o diálogo exibido:</li>
 <li>Se aparecer <strong>Não é possível reorganizar</strong>, leia os erros/avisos e toque em <strong>OK</strong>. Corrija a programação no Web antes de tentar novamente.</li>
-<li>Se aparecer <strong>Confirmar reorganização</strong>, verifique as quantidades de encontros removidos, criados e realizados preservados, além dos avisos.</li>
+<li>Se aparecer <strong>Confirmar reorganização</strong>, verifique, para cada disciplina da cadeia (disciplina atual e disciplinas subsequentes da turma), as quantidades de encontros a reorganizar, a criar, realizados, cancelados e fixados preservados, o novo período e os avisos.</li>
 <li>Toque em <strong>Confirmar</strong> para aplicar ou em <strong>Cancelar</strong> para desistir.</li>
 <li>Aguarde o diálogo <strong>Reorganização concluída</strong> e toque em <strong>OK</strong>.</li>
 </ol>
-<p><strong>Resultado esperado:</strong> os encontros são reorganizados, os encontros realizados são preservados e a lista de encontros é atualizada. A operação é registrada na auditoria.</p>
+<p><strong>Resultado esperado:</strong> os encontros da disciplina e das disciplinas subsequentes da turma são reorganizados, os encontros realizados, cancelados e fixados são preservados e a lista de encontros é atualizada. A operação é registrada na auditoria.</p>
 <h2 id="6-campos-e-regras">6. Campos e regras<a class="headerlink" href="#6-campos-e-regras" title="Permanent link">&para;</a></h2>
 <p>Não há campos de formulário para cadastro nestas telas. A tela <strong>Filtros de programações</strong> possui filtros combináveis aplicados localmente sobre os dados carregados:</p>
 <table>
@@ -2119,12 +2119,24 @@
 <td>Explícita, pelos botões <strong>Confirmar</strong> / <strong>Cancelar</strong>.</td>
 </tr>
 <tr>
+<td>Escopo</td>
+<td>A programação exibida e todas as disciplinas subsequentes da mesma turma (ordem da sequência curricular).</td>
+</tr>
+<tr>
 <td>Carga horária</td>
-<td>Se a prévia não cobrir toda a carga horária, a reorganização não é permitida.</td>
+<td>Se a prévia não cobrir toda a carga horária das disciplinas da cadeia, a reorganização não é permitida.</td>
 </tr>
 <tr>
 <td>Encontros realizados</td>
 <td>Preservados pela reorganização.</td>
+</tr>
+<tr>
+<td>Encontros cancelados</td>
+<td>Preservados (situação <strong>Cancelada</strong> e histórico); a data cancelada não é reutilizada.</td>
+</tr>
+<tr>
+<td>Encontros fixados</td>
+<td>Remanejados manualmente no Web aparecem com <strong>Data fixada manualmente</strong> e são preservados.</td>
 </tr>
 <tr>
 <td>Permissão</td>
@@ -2135,8 +2147,9 @@
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>A prévia não grava alterações; a confirmação aplica a reorganização de forma transacional e revalida as condições no backend.</li>
-<li>Encontros realizados não são removidos nem alterados.</li>
-<li>A reorganização gera registro na auditoria e histórico dos encontros.</li>
+<li>Encontros realizados, cancelados e fixados não são removidos nem alterados.</li>
+<li>A reorganização gera registro na auditoria e histórico dos encontros remanejados.</li>
+<li>Cancelamentos e remanejamentos manuais de encontros são feitos no Web; o Mobile apenas consulta o resultado já reorganizado.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>
 <table>

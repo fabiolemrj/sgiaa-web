@@ -2333,6 +2333,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#174-reorganizacao-em-cadeia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        17.4 Reorganização em cadeia
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3056,6 +3067,32 @@ recalculando encontros.</p>
 <li>As regras normais de conflito continuam válidas.</li>
 <li>O sistema deve indicar claramente quais encontros e períodos serão
     afetados.</li>
+</ul>
+<h3 id="174-reorganizacao-em-cadeia">17.4 Reorganização em cadeia<a class="headerlink" href="#174-reorganizacao-em-cadeia" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A reorganização abrange a disciplina informada <strong>e todas as
+    disciplinas subsequentes da mesma turma</strong>, na ordem da sequência
+    curricular do curso; cada uma inicia no primeiro dia disponível
+    após o término da anterior.</li>
+<li>Disciplinas sem encontros gerados não são criadas automaticamente e
+    não interrompem a cadeia.</li>
+<li>Encontros realizados, cancelados e fixados manualmente são
+    preservados (com seus históricos).</li>
+<li>O cancelamento de um encontro dispara a reorganização da cadeia na
+    mesma transação:<ul>
+<li>se o encontro cancelado <strong>não</strong> for o último encontro ativo da
+    disciplina, a carga é reposta nos encontros seguintes (a data
+    cancelada não é reutilizada);</li>
+<li>se for o último encontro ativo, o período da disciplina é
+    reduzido e as disciplinas subsequentes são antecipadas.</li>
+</ul>
+</li>
+<li>O remanejamento manual de data/horário fixa o encontro na nova data
+    e reorganiza o restante da disciplina e as disciplinas subsequentes;
+    encontros conflitantes são remanejados automaticamente.</li>
+<li>A geração de encontros e o recálculo recusam disciplina que
+    iniciaria antes do término previsto da disciplina anterior da
+    sequência curricular.</li>
 </ul>
 <h2 id="18-comunicacao-por-e-mail">18. Comunicação por e-mail<a class="headerlink" href="#18-comunicacao-por-e-mail" title="Permanent link">&para;</a></h2>
 <h3 id="181-modalidade">18.1 Modalidade<a class="headerlink" href="#181-modalidade" title="Permanent link">&para;</a></h3>

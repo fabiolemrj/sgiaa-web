@@ -1756,6 +1756,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#56-reorganizacao-em-cadeia-cancelamento-e-remanejamento-implementado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 Reorganização em cadeia, cancelamento e remanejamento (implementado)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2123,6 +2134,20 @@
 <li><code>GET /api/v1/instrutores/aptos?disciplinaId={id}</code>: retorna os instrutores <strong>ativos</strong> com aptidão <strong>Apto</strong> para a disciplina informada (<code>InstrutorResponse[]</code>, ordenado por nome). Usado pelas telas de programação e encontro para restringir a seleção de instrutor.</li>
 <li><code>POST /api/v1/programacoes</code> e <code>PUT /api/v1/programacoes/{id}</code>: quando <code>instrutorId</code> é informado (e, na atualização, diferente do instrutor atual), o instrutor deve existir, estar ativo e possuir aptidão <strong>Apto</strong> para a disciplina da programação; caso contrário retorna <code>400</code> com <code>detail</code> <code>O instrutor não está apto para a disciplina.</code>.</li>
 <li><code>POST /api/v1/encontros</code> e <code>PUT /api/v1/encontros/{id}</code>: mesma validação usando a disciplina da programação do encontro, aplicada ao informar um instrutor (e, no remanejamento, diferente do instrutor atual).</li>
+</ul>
+<h3 id="56-reorganizacao-em-cadeia-cancelamento-e-remanejamento-implementado">5.6 Reorganização em cadeia, cancelamento e remanejamento (implementado)<a class="headerlink" href="#56-reorganizacao-em-cadeia-cancelamento-e-remanejamento-implementado" title="Permanent link">&para;</a></h3>
+<p><strong>Escopo da reorganização:</strong> a programação informada e todas as programações das disciplinas subsequentes da mesma turma e curso, ordenadas pela sequência curricular (<code>DisciplinaSequencia</code>). Cada disciplina subsequente inicia no primeiro dia disponível após o término da anterior, respeitando dias da semana, horário, duração, feriados/recessos, disponibilidade/aptidão do instrutor e ambiente. O período (<code>dataInicial</code>/<code>dataFinal</code>) das programações é ajustado quando antecipado ou estendido.</p>
+<ul>
+<li><code>GET /api/v1/programacoes/{id}/recalcular-previa</code>: resposta <code>PreviaRecalculoResponse</code> ganhou os campos opcionais <code>encontrosCanceladosPreservados</code>, <code>encontrosFixadosPreservados</code>, <code>novaDataInicial</code>, <code>novaDataFinal</code> e <code>ultimaDataOcupada</code>. Encontros cancelados e fixados são preservados; datas canceladas e fixadas não são reutilizadas no recálculo.</li>
+<li><code>EncontroResponse</code> ganhou o campo <code>fixo</code> (<code>bool</code>): <code>true</code> quando o encontro foi remanejado manualmente e sua data não é alterada pela reorganização.</li>
+<li><code>POST /api/v1/agenda/reorganizacoes/previa?programacaoId={id}</code>: retorna <code>{ completa, programacoes: [{ programacaoId, disciplinaId, completa, encontrosReorganizados, encontrosCriados, encontrosRealizadosPreservados, encontrosCanceladosPreservados, encontrosFixadosPreservados, dataInicial, dataFinal, avisos, erros }], erros }</code>. Não grava dados.</li>
+<li><code>POST /api/v1/agenda/reorganizacoes/confirmar?programacaoId={id}</code>: executa a reorganização da cadeia em <strong>uma única transação</strong> (encontros, período das programações e auditoria). Retorna <code>{ programacaoId, programacoes: [{ programacaoId, disciplinaId, encontrosReorganizados, encontrosCriados, encontrosCanceladosPreservados, dataInicial, dataFinal, encontrosFixadosPreservados }] }</code>. Retorna <code>409</code> quando há erro de validação (conflito, indisponibilidade, sequência curricular, encontro fixado sobreposto/anterior), quando a prévia não cobre a carga horária ou quando há alteração concorrente.</li>
+<li><code>POST /api/v1/encontros/{id}/situacao</code>: ao informar <code>situacao = Cancelada</code>, cancela o encontro e reorganiza a cadeia na mesma transação (rollback de tudo se a reorganização falhar). Encontro cancelado e histórico são preservados; se não for o último encontro ativo, a carga é reposta nos encontros seguintes; se for o último, o período reduz e as disciplinas seguintes são antecipadas. Demais situações continuam alterando apenas o encontro.</li>
+<li><code>PUT /api/v1/encontros/{id}</code> (remanejar): ao alterar <code>data</code>, <code>horaInicio</code> ou <code>horaFim</code>, o encontro é marcado como <strong>fixo</strong> (<code>fixo = true</code>) e a cadeia é reorganizada na mesma transação; encontros conflitantes da mesma disciplina/cadeia são remanejados automaticamente. Dois encontros fixos sobrepostos na mesma programação, ou encontro fixado antes do término da disciplina anterior, retornam <code>409</code>. Alterar apenas instrutor/ambiente não fixa nem reorganiza.</li>
+<li><strong>Sequência curricular:</strong> <code>gerar-previa</code>/<code>confirmar-geracao</code> retornam erro (<code>erros</code> na prévia e <code>409</code> na confirmação) quando a disciplina iniciaria antes do término previsto da disciplina anterior da sequência na mesma turma.</li>
+<li><strong>Concorrência:</strong> <code>programacao.versao</code> é token de concorrência otimista; alterações simultâneas retornam <code>409</code> com <code>detail</code> <code>O registro foi alterado por outra operação. Recarregue os dados e tente novamente.</code>.</li>
+<li><strong>Idempotência:</strong> os endpoints de escrita acima aceitam o cabeçalho <code>Idempotency-Key</code>; a repetição da mesma chave para o mesmo endpoint retorna <code>409</code> com <code>detail</code> <code>Requisição já processada para esta chave de idempotência.</code>. Registro na tabela <code>idempotencia_requisicao</code> (<code>endpoint</code>, <code>chave</code>).</li>
+<li><strong>Auditoria:</strong> um evento <code>Agenda</code>/<code>Reorganizar</code> por programação reorganizada (<code>valoresNovos</code> com encontros reorganizados/criados, cancelados e fixados preservados e o novo período).</li>
 </ul>
 <hr />
 <h2 id="6-autorizacao">6. Autorização<a class="headerlink" href="#6-autorizacao" title="Permanent link">&para;</a></h2>
