@@ -2033,7 +2033,8 @@
 <ul>
 <li>Botão <strong>Filtros</strong>, resumo dos filtros ativos (ex.: <strong>Busca: … · Situação: Ativo</strong> ou <strong>Sem filtros</strong>) e botão <strong>Limpar</strong> (exibido quando há filtros ativos).</li>
 <li>Botão <strong>Atualizar instrutores</strong>.</li>
-<li>Cartões com: <strong>Nome completo</strong>, resumo de contato (e-mails e telefones cadastrados), <strong>Escolaridade</strong> e situação (<strong>Ativo</strong>/<em>Inativo</em>).</li>
+<li>Cartões com: <strong>Nome completo</strong>, resumo de contato (e-mails e telefones cadastrados), <strong>Escolaridade</strong>, habilitações (<strong>Habilitações: …</strong> ou <strong>Sem habilitações</strong>) e situação (<strong>Ativo</strong>/<em>Inativo</em>).</li>
+<li>As habilitações exibidas são as disciplinas com aptidão <strong>Apto</strong> cadastradas no Web.</li>
 <li>Sem registros: <strong>Nenhum instrutor encontrado.</strong></li>
 <li>Indicador de carregamento e mensagem de erro, quando aplicável.</li>
 </ul>
@@ -2042,6 +2043,7 @@
 <li>Título <strong>Filtros de instrutores</strong> e botão <strong>Cancelar</strong>.</li>
 <li>Campo <strong>Busca</strong> (placeholder <strong>Nome, e-mail ou telefone</strong>).</li>
 <li>Campo <strong>Situação</strong> com as opções <strong>Todas</strong>, <strong>Ativo</strong> e <strong>Inativo</strong>.</li>
+<li>Campo <strong>Disciplina habilitada</strong> com a opção <strong>Todas</strong> e as disciplinas cadastradas; exibe somente instrutores habilitados (aptidão <strong>Apto</strong>) na disciplina selecionada.</li>
 <li>Botões <strong>Limpar filtros</strong> e <strong>Aplicar filtros</strong>.</li>
 </ul>
 <p><strong>Turmas (título <strong>Turmas</strong>):</strong></p>
@@ -2069,7 +2071,7 @@
 <li>Opcionalmente, toque em <strong>Filtros</strong> para refinar a lista (ver 5.3).</li>
 <li>Percorra a lista ordenada por nome.</li>
 </ol>
-<p><strong>Resultado esperado:</strong> os instrutores são exibidos em cartões com nome, contatos, escolaridade e situação.</p>
+<p><strong>Resultado esperado:</strong> os instrutores são exibidos em cartões com nome, contatos, escolaridade, habilitações (disciplinas com aptidão <strong>Apto</strong>) e situação.</p>
 <h3 id="52-consultar-turmas">5.2 Consultar turmas<a class="headerlink" href="#52-consultar-turmas" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Abra <strong>Turmas</strong> no menu lateral ou pelo atalho da tela Início.</li>
@@ -2081,7 +2083,7 @@
 <h3 id="53-filtrar-instrutores">5.3 Filtrar instrutores<a class="headerlink" href="#53-filtrar-instrutores" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Na tela <strong>Instrutores</strong>, toque em <strong>Filtros</strong>.</li>
-<li>Preencha <strong>Busca</strong> (parte do nome, e-mail ou telefone) e/ou selecione <strong>Situação</strong> (<strong>Todas</strong>, <strong>Ativo</strong> ou <strong>Inativo</strong>).</li>
+<li>Preencha <strong>Busca</strong> (parte do nome, e-mail ou telefone), selecione <strong>Situação</strong> (<strong>Todas</strong>, <strong>Ativo</strong> ou <strong>Inativo</strong>) e/ou <strong>Disciplina habilitada</strong> (<strong>Todas</strong> ou uma disciplina cadastrada).</li>
 <li>Toque em <strong>Aplicar filtros</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> a lista exibe apenas os instrutores compatíveis com os filtros e o resumo dos filtros aparece no topo da tela. Para remover todos os filtros, toque em <strong>Limpar</strong> na tela <strong>Instrutores</strong> ou em <strong>Limpar filtros</strong> na tela de filtros. <strong>Cancelar</strong> fecha a tela de filtros sem aplicar alterações.</p>
@@ -2117,6 +2119,12 @@
 <td><strong>Todas</strong>, <strong>Ativo</strong> ou <strong>Inativo</strong>.</td>
 </tr>
 <tr>
+<td>Instrutores</td>
+<td>Disciplina habilitada</td>
+<td>Não</td>
+<td><strong>Todas</strong> ou uma disciplina cadastrada; mantém somente instrutores com aptidão <strong>Apto</strong> na disciplina.</td>
+</tr>
+<tr>
 <td>Turmas</td>
 <td>Busca</td>
 <td>Não</td>
@@ -2140,6 +2148,7 @@
 <h2 id="7-previas-confirmacoes-e-efeitos">7. Prévias, confirmações e efeitos<a class="headerlink" href="#7-previas-confirmacoes-e-efeitos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>As telas são <strong>somente leitura</strong>: não há inclusão, alteração nem exclusão de instrutores ou turmas no Mobile.</li>
+<li>O vínculo instrutor × disciplina (habilitação/aptidão <strong>Apto</strong>) é mantido no Web: no Mobile ele é apenas consultado e usado no filtro <strong>Disciplina habilitada</strong>; a alocação de instrutores em programações e encontros também ocorre somente no Web e exige habilitação.</li>
 <li>Nenhuma ação altera dados.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>
@@ -2189,6 +2198,7 @@
 <li><strong>Somente leitura</strong> na v1 (pendência PT-06/PF-05): para cadastrar ou alterar dados, use o Frontend Web.</li>
 <li>As listas são ordenadas por nome (instrutores) e por código (turmas).</li>
 <li>Os filtros de <strong>Instrutores</strong> e <strong>Turmas</strong> ficam visíveis no resumo da tela e podem ser removidos rapidamente pelo botão <strong>Limpar</strong>.</li>
+<li>As habilitações dos instrutores vêm do cadastro do Web; instrutores sem aptidão <strong>Apto</strong> exibem <strong>Sem habilitações</strong> e não aparecem ao filtrar por uma disciplina.</li>
 <li>O aplicativo faz cache em memória das consultas de apoio; <strong>Atualizar</strong> força a recarga dos dados da tela e reaplica os filtros ativos.</li>
 </ul>
 <h2 id="10-referencias">10. Referências<a class="headerlink" href="#10-referencias" title="Permanent link">&para;</a></h2>

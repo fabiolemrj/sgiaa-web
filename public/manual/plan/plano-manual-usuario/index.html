@@ -2065,7 +2065,7 @@
 <p><strong>Diferenças que o manual deve deixar explícitas:</strong>
 - Mobile não possui cadastros completos nem envio de e-mail na v1.
 - Mobile não atende instrutores.
-- Renovação automática de token não implementada: em sessão expirada, o usuário volta ao login.
+- Renovação automática de token implementada: ao expirar/invalidar, o sistema tenta renovar via refresh token; se a renovação falhar, o usuário volta ao login.
 - Funcionalidades dependem de permissão resolvida pelo backend; o app apenas exibe ou oculta ações.</p>
 <hr />
 <h2 id="5-template-padrao-de-cada-secao-do-manual">5. Template padrão de cada seção do manual<a class="headerlink" href="#5-template-padrao-de-cada-secao-do-manual" title="Permanent link">&para;</a></h2>
@@ -2226,8 +2226,8 @@
 </tr>
 <tr>
 <td>Renovação automática de token</td>
-<td>Sessão expirada gera logout</td>
-<td>Documentar comportamento atual e como refazer login.</td>
+<td>Sessão expirada tenta renovar via refresh token</td>
+<td>Documentar que o logout ocorre apenas quando a renovação não é possível, e como refazer login.</td>
 </tr>
 <tr>
 <td>Interface em evolução</td>

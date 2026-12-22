@@ -1928,7 +1928,7 @@
 <ul>
 <li>No Web, os botões de adicionar, editar, remover, ativar/inativar e a ação <strong>Reorganizar período</strong> ficam ocultos quando o usuário não possui a permissão correspondente; a autorização efetiva ocorre no backend, que recusa a operação com HTTP 403.</li>
 <li>No Mobile, a ação de reorganização é exibida somente quando o usuário possui <code>CALENDARIO_REORGANIZAR_PERIODOS</code>.</li>
-<li>Em caso de sessão expirada (HTTP 401), o usuário volta à tela de login e deve autenticar-se novamente.</li>
+<li>Em caso de token expirado ou inválido, o sistema tenta renovar a sessão automaticamente; se a renovação falhar, o usuário volta à tela de login e deve autenticar-se novamente.</li>
 </ul>
 
 

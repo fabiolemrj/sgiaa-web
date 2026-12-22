@@ -2174,8 +2174,8 @@
 </tr>
 <tr>
 <td>4</td>
-<td>Renovação automática de token não implementada; HTTP 401 encerra a sessão.</td>
-<td>Documentar que o usuário deve refazer o login ao ser redirecionado.</td>
+<td>Renovação automática de token via refresh token implementada no Web e no Mobile; quando a renovação não é possível (refresh ausente, expirado ou recusado), a sessão é encerrada e o usuário volta ao login.</td>
+<td>Documentar que o usuário deve refazer o login apenas quando a renovação automática falhar.</td>
 </tr>
 <tr>
 <td>5</td>

@@ -2086,7 +2086,8 @@
 </ul>
 <p><strong>Diálogo Novo instrutor / Editar instrutor:</strong></p>
 <ul>
-<li>Campos: <strong>Nome completo</strong>, <strong>E-mail corporativo</strong>, <strong>E-mail pessoal</strong>, <strong>Telefone pessoal</strong>, <strong>Telefone adicional</strong>, <strong>Escolaridade</strong> e caixa <strong>Possui certificações</strong>.</li>
+<li>Campos: <strong>Nome completo</strong>, <strong>E-mail corporativo</strong>, <strong>E-mail pessoal</strong>, <strong>Telefone pessoal</strong>, <strong>Telefone adicional</strong>, <strong>Escolaridade</strong>, caixa <strong>Possui certificações</strong> e, para perfis com <code>INSTRUTOR_APTIDAO_ALTERAR</code>, o campo de seleção múltipla <strong>Disciplinas habilitadas</strong> (somente disciplinas ativas).</li>
+<li>O campo <strong>Disciplinas habilitadas</strong> representa a habilitação do instrutor (aptidão <strong>Apto</strong>): marcar cria/avalia a aptidão como <strong>Apto</strong>; desmarcar avalia a aptidão existente como <strong>Não apto</strong>.</li>
 <li>Botões <strong>Cancelar</strong> e <strong>Criar</strong> (novo) ou <strong>Salvar</strong> (edição).</li>
 </ul>
 <p><strong>Detalhes do instrutor:</strong></p>
@@ -2122,13 +2123,14 @@
 <li>Clique em <strong>Novo instrutor</strong>.</li>
 <li>Preencha <strong>Nome completo</strong> e os demais dados desejados (e-mails, telefones, escolaridade).</li>
 <li>Marque <strong>Possui certificações</strong> se aplicável.</li>
+<li>Se possuir a permissão <code>INSTRUTOR_APTIDAO_ALTERAR</code>, selecione em <strong>Disciplinas habilitadas</strong> as disciplinas para as quais o instrutor está habilitado (aptidão <strong>Apto</strong>).</li>
 <li>Clique em <strong>Criar</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> o instrutor é criado e a mensagem <strong>Instrutor criado.</strong> é exibida; a lista é atualizada.</p>
 <h3 id="52-editar-um-instrutor">5.2 Editar um instrutor<a class="headerlink" href="#52-editar-um-instrutor" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Na lista, clique em <strong>Editar</strong> (ícone de lápis) ou abra os <strong>Detalhes</strong> e clique em <strong>Editar</strong>.</li>
-<li>Altere os dados desejados.</li>
+<li>Altere os dados desejados e, se tiver <code>INSTRUTOR_APTIDAO_ALTERAR</code>, ajuste <strong>Disciplinas habilitadas</strong>.</li>
 <li>Clique em <strong>Salvar</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> a mensagem <strong>Instrutor atualizado.</strong> é exibida e os dados são atualizados.</p>
@@ -2205,6 +2207,12 @@
 <td>—</td>
 </tr>
 <tr>
+<td>Disciplinas habilitadas</td>
+<td>Não</td>
+<td>Somente disciplinas ativas; exige <code>INSTRUTOR_APTIDAO_ALTERAR</code>. Marcar cria/avalia a aptidão como <strong>Apto</strong>; desmarcar avalia como <strong>Não apto</strong>.</td>
+<td>Algoritmos</td>
+</tr>
+<tr>
 <td>Nome/Título (currículo)</td>
 <td>Sim</td>
 <td>Até 200 caracteres; erro <strong>Informe o nome/título</strong>.</td>
@@ -2272,7 +2280,8 @@
 <li><strong>Ativar</strong> devolve o instrutor à situação ativa.</li>
 <li>Alterações de disponibilidade não apagam o histórico.</li>
 <li>Formações e certificações <strong>não</strong> concedem aptidão automaticamente; a decisão de aptidão é humana e registrada.</li>
-<li>Somente <strong>Apto</strong> habilita novos agendamentos.</li>
+<li>Somente <strong>Apto</strong> habilita novos agendamentos: nas programações e encontros, a lista de instrutores exibe apenas instrutores habilitados para a disciplina.</li>
+<li>No cadastro do instrutor, <strong>Disciplinas habilitadas</strong> sincroniza a aptidão: marcar cria/avalia como <strong>Apto</strong> e desmarcar avalia a aptidão existente como <strong>Não apto</strong>.</li>
 <li>As alterações são registradas na auditoria.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>

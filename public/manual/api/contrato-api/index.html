@@ -1745,6 +1745,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#55-habilitacao-do-instrutor-para-alocacao-implementado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Habilitação do instrutor para alocação (implementado)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1891,6 +1902,11 @@
 <td><code>/api/v1/instrutores/{id}/aptidoes</code></td>
 <td>consultar e avaliar aptidões</td>
 <td><code>INSTRUTOR_APTIDAO_ALTERAR</code> (escrita)</td>
+</tr>
+<tr>
+<td><code>/api/v1/instrutores/aptos</code></td>
+<td>instrutores ativos com aptidão <strong>Apto</strong> para uma disciplina (<code>disciplinaId</code>)</td>
+<td>autenticado (consulta)</td>
 </tr>
 <tr>
 <td><code>/api/v1/cursos</code></td>
@@ -2100,6 +2116,13 @@
 <li><code>instrutorId</code>: obrigatório para <code>tipo = 5</code>; opcional nos demais tipos; quando informado, o instrutor deve existir.</li>
 <li>Turma cancelada: escrita retorna <code>400</code>; consulta continua disponível.</li>
 <li>Auditoria: módulo <code>Turmas</code>, operações <code>CriarOcorrencia</code>, <code>AtualizarOcorrencia</code> e <code>RemoverOcorrencia</code>.</li>
+</ul>
+<h3 id="55-habilitacao-do-instrutor-para-alocacao-implementado">5.5 Habilitação do instrutor para alocação (implementado)<a class="headerlink" href="#55-habilitacao-do-instrutor-para-alocacao-implementado" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>InstrutorResponse</code> inclui <code>disciplinasAptas</code> (<code>int[]</code>): ids das disciplinas com aptidão <strong>Apto</strong> do instrutor, retornados em <code>GET /api/v1/instrutores</code>, <code>GET /api/v1/instrutores/{id}</code> e <code>GET /api/v1/instrutores/aptos</code>.</li>
+<li><code>GET /api/v1/instrutores/aptos?disciplinaId={id}</code>: retorna os instrutores <strong>ativos</strong> com aptidão <strong>Apto</strong> para a disciplina informada (<code>InstrutorResponse[]</code>, ordenado por nome). Usado pelas telas de programação e encontro para restringir a seleção de instrutor.</li>
+<li><code>POST /api/v1/programacoes</code> e <code>PUT /api/v1/programacoes/{id}</code>: quando <code>instrutorId</code> é informado (e, na atualização, diferente do instrutor atual), o instrutor deve existir, estar ativo e possuir aptidão <strong>Apto</strong> para a disciplina da programação; caso contrário retorna <code>400</code> com <code>detail</code> <code>O instrutor não está apto para a disciplina.</code>.</li>
+<li><code>POST /api/v1/encontros</code> e <code>PUT /api/v1/encontros/{id}</code>: mesma validação usando a disciplina da programação do encontro, aplicada ao informar um instrutor (e, no remanejamento, diferente do instrutor atual).</li>
 </ul>
 <hr />
 <h2 id="6-autorizacao">6. Autorização<a class="headerlink" href="#6-autorizacao" title="Permanent link">&para;</a></h2>

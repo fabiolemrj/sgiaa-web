@@ -1806,11 +1806,11 @@
 </tr>
 <tr>
 <td><strong>Instrutores</strong></td>
-<td>Consulta somente leitura dos instrutores cadastrados, com filtros por busca (nome, e-mail ou telefone) e situação (Ativo/Inativo).</td>
+<td>Consulta somente leitura dos instrutores cadastrados, exibindo habilitações (disciplinas com aptidão Apto), com filtros por busca (nome, e-mail ou telefone), situação (Ativo/Inativo) e disciplina habilitada.</td>
 </tr>
 <tr>
 <td><strong>Filtros de Instrutores</strong></td>
-<td>Modal com campos Busca e Situação, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Instrutores.</td>
+<td>Modal com campos Busca, Situação e Disciplina habilitada, com ações Limpar e Aplicar; filtros ativos ficam visíveis na lista de Instrutores.</td>
 </tr>
 <tr>
 <td><strong>Turmas</strong></td>
@@ -1884,7 +1884,7 @@ dotnet workload install maui-android
 </tr>
 <tr>
 <td>Renovação automática de token</td>
-<td>O <code>refreshToken</code> é persistido, mas a renovação automática ainda não foi implementada; em 401 a sessão é encerrada e o usuário refaz o login.</td>
+<td>Implementada: token expirado/inválido é renovado via <code>auth/refresh</code>; se a renovação falhar (refresh ausente, expirado ou recusado), a sessão é encerrada e o usuário refaz o login.</td>
 </tr>
 </tbody>
 </table>

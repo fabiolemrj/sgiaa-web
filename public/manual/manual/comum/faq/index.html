@@ -1907,11 +1907,11 @@ Nesta versão, a interface Web não possui tela para configurar a sequência de 
 Datas sem aula. Elas são ignoradas no cálculo dos encontros, que avançam para a próxima data disponível preservando a carga horária. Alterar feriados não regera automaticamente os encontros existentes.</p>
 <h3 id="conta-e-sistema">Conta e sistema<a class="headerlink" href="#conta-e-sistema" title="Permanent link">&para;</a></h3>
 <p><strong>Como sair com segurança?</strong>
-No Web, clique em <strong>Sair</strong> na barra superior; no Mobile, abra o menu lateral e toque em <strong>Sair</strong>. Ao expirar a sessão, você é redirecionado ao login (não há renovação automática de token nesta versão).</p>
+No Web, clique em <strong>Sair</strong> na barra superior; no Mobile, abra o menu lateral e toque em <strong>Sair</strong>. Se o token expirar ou ficar inválido, o sistema tenta renovar a sessão automaticamente; quando a renovação não é possível, você é redirecionado ao login.</p>
 <p><strong>Onde consulto a versão e a licença do sistema?</strong>
 No Web, em <strong>Sobre</strong> (menu lateral ou atalho do Início). No Mobile, abra o <strong>menu lateral</strong> e toque em <strong>Sobre</strong>; a tela <strong>Licença AGPL-3.0</strong> permite ler o texto integral offline.</p>
 <p><strong>Por que preciso entrar novamente?</strong>
-A sessão expirou ou foi invalidada (HTTP 401). Entre novamente com suas credenciais.</p>
+A sessão expirou ou foi invalidada e não foi possível renová-la automaticamente. Entre novamente com suas credenciais.</p>
 <h2 id="3-referencias">3. Referências<a class="headerlink" href="#3-referencias" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../">Manual do Usuário — visão geral</a>.</li>

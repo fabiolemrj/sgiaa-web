@@ -2152,6 +2152,7 @@
 <p><strong>Diálogo Nova programação / Editar programação:</strong></p>
 <ul>
 <li>Campos: <strong>Curso</strong>, <strong>Módulo</strong>, <strong>Disciplina</strong>, <strong>Turma</strong> (somente na criação), <strong>Instrutor (opcional)</strong>, <strong>Ambiente (opcional)</strong>, <strong>Data inicial</strong>, <strong>Data final</strong>, <strong>Hora de início</strong>, <strong>Hora de término</strong> e <strong>Dias da semana</strong> (Segunda a Domingo).</li>
+<li><strong>Instrutor (opcional)</strong> exibe somente instrutores ativos com aptidão <strong>Apto</strong> para a disciplina selecionada; sem instrutores habilitados, é exibido <strong>Nenhum instrutor habilitado para a disciplina selecionada.</strong>.</li>
 <li>Botões <strong>Cancelar</strong> e <strong>Criar</strong> (na criação) ou <strong>Salvar</strong> (na edição).</li>
 </ul>
 <p><strong>Detalhes da programação:</strong></p>
@@ -2170,7 +2171,7 @@
 <li>Clique em <strong>Nova programação</strong>.</li>
 <li>Selecione <strong>Curso</strong>, depois <strong>Módulo</strong> e <strong>Disciplina</strong> (as listas são filtradas pelos itens ativos do nível anterior).</li>
 <li>Selecione a <strong>Turma</strong>.</li>
-<li>Opcionalmente, selecione <strong>Instrutor</strong> (ou <strong>Sem instrutor</strong>) e <strong>Ambiente</strong> (ou <strong>Sem ambiente</strong>).</li>
+<li>Opcionalmente, selecione <strong>Instrutor</strong> (somente habilitados com aptidão <strong>Apto</strong> para a disciplina, ou <strong>Sem instrutor</strong>) e <strong>Ambiente</strong> (ou <strong>Sem ambiente</strong>).</li>
 <li>Informe <strong>Data inicial</strong>, <strong>Data final</strong>, <strong>Hora de início</strong> e <strong>Hora de término</strong>.</li>
 <li>Marque ao menos um dia em <strong>Dias da semana</strong>.</li>
 <li>Clique em <strong>Criar</strong>.</li>
@@ -2179,7 +2180,7 @@
 <h3 id="52-editar-uma-programacao">5.2 Editar uma programação<a class="headerlink" href="#52-editar-uma-programacao" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Na lista, clique em <strong>Editar</strong> (ícone de lápis) na programação desejada.</li>
-<li>Altere <strong>Instrutor</strong>, <strong>Ambiente</strong>, <strong>Data inicial</strong>, <strong>Data final</strong>, horários e/ou <strong>Dias da semana</strong>. Curso, módulo, disciplina e turma não são alterados na edição.</li>
+<li>Altere <strong>Instrutor</strong> (somente habilitados para a disciplina), <strong>Ambiente</strong>, <strong>Data inicial</strong>, <strong>Data final</strong>, horários e/ou <strong>Dias da semana</strong>. Curso, módulo, disciplina e turma não são alterados na edição. Se o instrutor atual não possuir habilitação, ele aparece como <strong>&lt;nome&gt; (sem habilitação)</strong> enquanto não for trocado.</li>
 <li>Clique em <strong>Salvar</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> a programação é atualizada e a mensagem <strong>Programação atualizada.</strong> é exibida.</p>
@@ -2228,7 +2229,7 @@
 <h3 id="58-criar-um-encontro-manualmente">5.8 Criar um encontro manualmente<a class="headerlink" href="#58-criar-um-encontro-manualmente" title="Permanent link">&para;</a></h3>
 <ol>
 <li>Em <strong>Detalhes da programação</strong>, clique em <strong>Novo encontro</strong>.</li>
-<li>No diálogo <strong>Novo encontro</strong>, preencha <strong>Data</strong>, <strong>Hora de início</strong>, <strong>Hora de término</strong>, <strong>Duração (minutos)</strong>, e opcionalmente <strong>Instrutor</strong> e <strong>Ambiente</strong> (previamente preenchidos com os dados da programação).</li>
+<li>No diálogo <strong>Novo encontro</strong>, preencha <strong>Data</strong>, <strong>Hora de início</strong>, <strong>Hora de término</strong>, <strong>Duração (minutos)</strong>, e opcionalmente <strong>Instrutor</strong> (somente habilitados para a disciplina da programação) e <strong>Ambiente</strong> (previamente preenchidos com os dados da programação).</li>
 <li>Clique em <strong>Criar</strong>.</li>
 </ol>
 <p><strong>Resultado esperado:</strong> o encontro é criado e a mensagem <strong>Encontro criado.</strong> é exibida.</p>
@@ -2276,7 +2277,7 @@
 <tr>
 <td>Instrutor (opcional)</td>
 <td>Não</td>
-<td>Lista apenas instrutores ativos; “Sem instrutor” é permitido.</td>
+<td>Lista apenas instrutores ativos com aptidão <strong>Apto</strong> para a disciplina; “Sem instrutor” é permitido.</td>
 <td>—</td>
 </tr>
 <tr>
@@ -2405,7 +2406,7 @@
 </table>
 <h2 id="9-dicas-e-limitacoes">9. Dicas e limitações<a class="headerlink" href="#9-dicas-e-limitacoes" title="Permanent link">&para;</a></h2>
 <ul>
-<li>As opções de curso, módulo, disciplina, turma, instrutor e ambiente exibidas nos formulários consideram apenas registros ativos.</li>
+<li>As opções de curso, módulo, disciplina, turma, instrutor e ambiente exibidas nos formulários consideram apenas registros ativos; instrutores também precisam estar habilitados (aptidão <strong>Apto</strong>) para a disciplina.</li>
 <li>Na edição, os vínculos de curso, módulo, disciplina e turma não são alterados; para trocar esses dados, crie outra programação.</li>
 <li>A geração não escolhe instrutor, ambiente nem horário: esses dados precisam ser informados na programação.</li>
 <li>A prévia de recálculo é apenas informativa nesta versão.</li>

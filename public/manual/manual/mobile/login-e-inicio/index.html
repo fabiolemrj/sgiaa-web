@@ -2072,7 +2072,7 @@
 <ul>
 <li>O login apenas autentica o usuário; nenhum dado é alterado.</li>
 <li>A sessão é armazenada de forma segura no dispositivo e restaurada na abertura enquanto o token for válido.</li>
-<li>Em HTTP 401 (sessão expirada/inválida), a sessão é limpa e o aplicativo retorna ao <strong>Login</strong>; não há renovação automática de token nesta versão.</li>
+<li>Se o token expirar ou for invalidado (HTTP 401), o aplicativo tenta renovar a sessão automaticamente com o refresh token. Se a renovação não for possível (refresh token ausente, expirado ou recusado), a sessão é limpa e o aplicativo retorna ao <strong>Login</strong>.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>
 <table>
@@ -2111,7 +2111,7 @@
 </tr>
 <tr>
 <td>Retorno inesperado ao <strong>Login</strong></td>
-<td>Sessão expirada ou invalidada.</td>
+<td>Sessão expirada ou invalidada sem renovação automática possível.</td>
 <td>Entre novamente com suas credenciais.</td>
 </tr>
 </tbody>

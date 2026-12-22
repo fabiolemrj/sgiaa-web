@@ -2015,7 +2015,7 @@
 </tr>
 <tr>
 <td>Retorno inesperado à tela de <strong>Login</strong></td>
-<td>Sessão expirada ou invalidada (HTTP 401).</td>
+<td>Sessão expirada ou invalidada sem renovação automática possível.</td>
 <td>Entre novamente com suas credenciais.</td>
 </tr>
 <tr>
@@ -2029,7 +2029,7 @@
 <ul>
 <li><strong>Sem envio de e-mail</strong> no Mobile (pendência PF-04/PT-05).</li>
 <li><strong>Sem cadastros completos</strong>: Instrutores e Turmas são somente leitura (pendência PT-06/PF-05).</li>
-<li>Não há renovação automática de token: em sessão expirada, o usuário volta ao Login.</li>
+<li>Se o token expirar ou ficar inválido, o aplicativo tenta renovar a sessão automaticamente com o refresh token; quando a renovação não é possível, o usuário volta ao Login.</li>
 <li>As ações disponíveis dependem das permissões validadas no backend; no Mobile a ação de reorganização só é exibida quando o usuário possui a permissão específica.</li>
 <li>As listas de Instrutores, Programações e Turmas possuem filtros locais aplicados sobre os dados carregados da API.</li>
 <li>Em desenvolvimento, o Android permite tráfego HTTP local; em produção, exige-se HTTPS.</li>

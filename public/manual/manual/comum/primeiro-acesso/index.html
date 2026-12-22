@@ -2074,8 +2074,7 @@
 <ul>
 <li>O login apenas autentica o usuário; nenhum dado do sistema é alterado.</li>
 <li>As permissões do usuário são carregadas na autenticação e refletem as ações que o backend autorizará.</li>
-<li>Se a sessão expirar ou for considerada inválida (HTTP 401), o sistema encerra a sessão e retorna ao login. No Web o redirecionamento é automático; no Mobile o aplicativo volta à tela de login.</li>
-<li>Não há renovação automática de token nesta versão: após a expiração, é necessário entrar novamente.</li>
+<li>Se o token expirar ou for considerado inválido, o sistema tenta renovar a sessão automaticamente com o refresh token. Se a renovação não for possível (refresh token ausente, expirado ou recusado), a sessão é encerrada e o sistema retorna ao login. No Web o redirecionamento é automático; no Mobile o aplicativo volta à tela de login.</li>
 </ul>
 <h2 id="8-erros-e-mensagens">8. Erros e mensagens<a class="headerlink" href="#8-erros-e-mensagens" title="Permanent link">&para;</a></h2>
 <table>
